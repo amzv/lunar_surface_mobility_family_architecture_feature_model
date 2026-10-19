@@ -162,7 +162,7 @@ def audit_sysml_model(sysml_path: Path):
 
 
 def main():
-    root_dir = Path(__file__).resolve().parent.parent
+    root_dir = Path(__file__).resolve().parent.parent.parent
     references_dir = root_dir / "References"
 
     csv_candidates = list(references_dir.glob("*.csv"))

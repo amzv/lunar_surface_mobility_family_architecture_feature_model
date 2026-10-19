@@ -110,7 +110,7 @@ def audit_sysml_model(sysml_path: Path):
     return found_ids
 
 def main():
-    root_dir = Path(__file__).resolve().parent.parent
+    root_dir = Path(__file__).resolve().parent.parent.parent
     references_dir = root_dir / "References"
     
     # Locate the active CSV in References

@@ -85,6 +85,7 @@ def generate_sysml_model(use_cases: dict, output_sysml_path: Path):
         "//",
         "",
         "package MoonToMarsUseCases {",
+        "\tprivate import CoSMAPackage::*;",
         "\tprivate import MoonToMarsObjectives::*;",
         "",
         "\tdoc",
@@ -98,7 +99,7 @@ def generate_sysml_model(use_cases: dict, output_sysml_path: Path):
 
     for uc_id, data in sorted(use_cases.items()):
         desc = sanitize_doc(data["desc"])
-        lines.append(f"\tuse case def '{uc_id}' {{")
+        lines.append(f"\tuse case def '{uc_id}' :> Uses {{")
         if desc:
             lines.append(f"\t\tdoc /* {desc} */")
         lines.append("\t}")
@@ -127,7 +128,7 @@ def audit_sysml_model(sysml_path: Path):
     with open(sysml_path, "r", encoding="utf-8") as f:
         content = f.read()
 
-    uc_pattern = re.compile(r"use\s+case\s+def\s+(?:'([^']+)'|(\w+))")
+    uc_pattern = re.compile(r"use\s+case\s+def\s+(?:'([^']+)'|(\w+))")  # also matches '... :> Uses'
     dep_pattern = re.compile(r"dependency\s+from\s+'([^']+)'\s+to\s+([^;]+);")
 
     uc_matches = uc_pattern.findall(content)
@@ -143,7 +144,7 @@ def audit_sysml_model(sysml_path: Path):
 
 
 def main():
-    root_dir = Path(__file__).resolve().parent.parent
+    root_dir = Path(__file__).resolve().parent.parent.parent
     references_dir = root_dir / "References"
 
     csv_candidates = list(references_dir.glob("*.csv"))
