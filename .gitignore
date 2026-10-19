@@ -1,1 +1,6 @@
 .agents/AGENTS.md
+.nomograph
+.svg
+
+__pycache__
+UTILITY/scripts/output
