@@ -47,9 +47,15 @@ library package CoSMAPackage {
 		attribute powerLoad :> ISQ::power;	
 	}
 	
-	part def Program {
+	abstract part def SubArchitecture {
 		part missions[1..*] : Mission;
+		requirement goals[1..*] : Goal;
+		part requiredCapabilities[0..*];
+		abstract connection capabilityToGoals[*] : CapabilityToGoalDerivation;
+		use case SubArchitectureUses[*] : Uses;
 	}
+	
+	use case def Uses;
 
 	state def Phase :> StateAction;
 
@@ -66,7 +72,7 @@ library package CoSMAPackage {
 		part system : System;
 		part context : Context;
 		exhibit state phases : StateAction;
-		part requiredCapabilites[0..*];
+		part requiredCapabilities[0..*];
 		abstract connection capabilityToGoals[*] : CapabilityToGoalDerivation;
 		attribute plannedDuration :> ISQ::duration;
 
@@ -75,6 +81,7 @@ library package CoSMAPackage {
 		attribute operationsCost :> currency;
 		attribute personnelCost :> currency;		
 	}
+
 
 	abstract connection def CapabilityToGoalDerivation {
 		ref part capability[1] : Capability :> participant; 
