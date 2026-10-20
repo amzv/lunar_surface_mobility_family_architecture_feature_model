@@ -18,7 +18,7 @@ Usage:
     python scripts/validate_model.py
     python scripts/validate_model.py --dry-run
     python scripts/validate_model.py --repo-path . --output-dir scripts/output
-    python scripts/validate_model.py --viz-elements SaturnV,Apollo11Mission
+    python scripts/validate_model.py --viz-elements 
     python scripts/validate_model.py --no-continue-on-error
 
 Author:

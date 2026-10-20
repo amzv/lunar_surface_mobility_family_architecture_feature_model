@@ -21,9 +21,9 @@ import subprocess
 from collections import defaultdict
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2] if (Path(__file__).resolve().parents[2] / "Product Line Context").exists() else Path(__file__).resolve().parents[1]
 CTX = ROOT / "Product Line Context"
-OUT = Path(__file__).resolve().parent / "output" / "viz"
+OUT = ROOT / "UTILITY" / "output" / "viz"
 INDEX = OUT / "index.json"
 SOURCES = [
     CTX / "MoonToMarsObjectives.sysml",
