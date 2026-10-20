@@ -55,7 +55,23 @@ library package CoSMAPackage {
 		use case SubArchitectureUses[*] : Uses;
 	}
 	
-	use case def Uses;
+	enum def OperationModeKind {
+		enum crewed;
+		enum uncrewed;
+		enum crewAssisted;
+	}
+
+	enum def RangeKind {
+		enum local;
+		enum regional;
+		enum global;
+		enum inSpace;
+	}
+
+	use case def Uses {
+		attribute mode : OperationModeKind;
+		attribute range : RangeKind;
+	}
 
 	state def Phase :> StateAction;
 
