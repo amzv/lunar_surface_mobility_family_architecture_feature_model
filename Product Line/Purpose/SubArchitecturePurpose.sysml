@@ -1,4 +1,4 @@
-package SubArchitecturePackage {
+package SubArchitecturePurpose {
 
     private import CoSMAPackage::*;
     private import CoSMAQuantitiesAndUnitsPackage::*;
@@ -12,7 +12,6 @@ package SubArchitecturePackage {
     part MobilitySubArchitecture : SubArchitecture {
         doc /*
         This sub-architecture comprises capabilities that convey crew and/or cargo on and around a destination,including EVA systems. 
-        It spans robotic and crewed systems with both pressurized and unpressurizedcapabilities that extend exploration and utilization ranges.
         */
 
         // ==========================================================================
@@ -1027,46 +1026,93 @@ package SubArchitecturePackage {
         // 4. Mobility Use Cases as variants of SubArchitectureUses (Total: 10)
         // ==========================================================================
         variation use case mobilityUses : Uses :> SubArchitectureUses {
-            variant use case 'UC-M-101 L' : MoonToMarsUseCases::'UC-M-101 L' {
+            doc /*
+             * This sub-architecture comprises capabilities that convey crew and/or cargo on and around a destination,including EVA systems. 
+             * It spans robotic and crewed systems with both pressurized and unpressurized capabilities that extend exploration and utilization ranges.
+             */
+            variant use case <'UC-M-101L'> eVAonLunarSurface : MoonToMarsUseCases::'UC-M-101 L' {
                 attribute :>> mode = OperationModeKind::crewed;
                 attribute :>> range = RangeKind::local;
             }
-            variant use case 'UC-M-102 L' : MoonToMarsUseCases::'UC-M-102 L' {
+            variant use case <'UC-M-102L'> eVAinSpace : MoonToMarsUseCases::'UC-M-102 L' {
                 attribute :>> mode = OperationModeKind::crewed;
                 attribute :>> range = RangeKind::inSpace;
             }
-            variant use case 'UC-M-103 L' : MoonToMarsUseCases::'UC-M-103 L' {
+            variant use case <'UC-M-103L'> crewToolUse : MoonToMarsUseCases::'UC-M-103 L' {
                 attribute :>> mode = OperationModeKind::crewed;
                 attribute :>> range = RangeKind::local;
             }
-            variant use case 'UC-M-301 L' : MoonToMarsUseCases::'UC-M-301 L' {
+            variant use case <'UC-M-301L'> excursionsOutofSouthPole  : MoonToMarsUseCases::'UC-M-301 L' {
                 attribute :>> mode = OperationModeKind::crewed;
                 attribute :>> range = RangeKind::regional;
             }
-            variant use case 'UC-M-302 L' : MoonToMarsUseCases::'UC-M-302 L' {
+            variant use case <'UC-M-302L'>  excursionsInSouthPole : MoonToMarsUseCases::'UC-M-302 L' {
                 attribute :>> mode = OperationModeKind::crewed;
                 attribute :>> range = RangeKind::local;
             }
-            variant use case 'UC-M-303 L' : MoonToMarsUseCases::'UC-M-303 L' {
+            variant use case <'UC-M-303L'> excursionsinPSR : MoonToMarsUseCases::'UC-M-303 L' {
                 attribute :>> mode = OperationModeKind::crewed;
                 attribute :>> range = RangeKind::local;
             }
-            variant use case 'UC-M-401 L' : MoonToMarsUseCases::'UC-M-401 L' {
+            variant use case <'UC-M-401L'> LargeCargoUnloading : MoonToMarsUseCases::'UC-M-401 L' {
                 attribute :>> mode = OperationModeKind::uncrewed;
                 attribute :>> range = RangeKind::local;
             }
-            variant use case 'UC-M-402 L' : MoonToMarsUseCases::'UC-M-402 L' {
+            variant use case <'UC-M-402L'> SmallCargoUnloading : MoonToMarsUseCases::'UC-M-402 L' {
                 attribute :>> mode = OperationModeKind::crewAssisted;
                 attribute :>> range = RangeKind::local;
             }
-            variant use case 'UC-M-601 L' : MoonToMarsUseCases::'UC-M-601 L' {
+            variant use case <'UC-M-601L'> RelocationinSouthPole : MoonToMarsUseCases::'UC-M-601 L' {
                 attribute :>> mode = OperationModeKind::uncrewed;
                 attribute :>> range = RangeKind::regional;
             }
-            variant use case 'UC-M-602 L' : MoonToMarsUseCases::'UC-M-602 L' {
+            variant use case <'UC-M-602L'> RelocationoutSouthPole : MoonToMarsUseCases::'UC-M-602 L' {
                 attribute :>> mode = OperationModeKind::uncrewed;
                 attribute :>> range = RangeKind::global;
             }
+            variant use case <'UC-U-102L'> RoboticSurveySouthPole : MoonToMarsUseCases::'UC-U-102 L' {
+                attribute :>> mode = OperationModeKind::uncrewed;
+                attribute :>> range = RangeKind::local;
+            }
+            variant use case <'UC-U-105L'> RoboticSurveyDistributed : MoonToMarsUseCases::'UC-U-105 L' {
+                attribute :>> mode = OperationModeKind::uncrewed;
+                attribute :>> range = RangeKind::local;
+            }
+            variant use case <'UC-U-106L'> RoboticSurveyFarSide : MoonToMarsUseCases::'UC-U-106 L' {
+                attribute :>> mode = OperationModeKind::uncrewed;
+                attribute :>> range = RangeKind::local;
+            }
+            variant use case <'UC-U-204L'> SetupUtilization : MoonToMarsUseCases::'UC-U-204 L' {
+                attribute :>> mode = OperationModeKind::uncrewed;
+                attribute :>> range = RangeKind::local;
+                doc /* 
+                There are similar use cases that are related that define a specific type of payload that needs to be deployed.
+                For mobility purposes all these are grouped in this use case. 
+                 */
+            }
+            variant use case <'UC-U-726L'> DeploymentRepairAssets : MoonToMarsUseCases::'UC-U-726 L' {
+                attribute :>> mode = OperationModeKind::uncrewed;
+                attribute :>> range = RangeKind::local;
+            }
+            variant use case <'UC-U-803L'> PathErosionControl : MoonToMarsUseCases::'UC-U-803 L' {
+                attribute :>> mode = OperationModeKind::uncrewed;
+                attribute :>> range = RangeKind::local;
+            }
+            variant use case <'UC-U-804L'> DustControl : MoonToMarsUseCases::'UC-U-804 L' {
+                attribute :>> mode = OperationModeKind::uncrewed;
+                attribute :>> range = RangeKind::local;
+            }
+            variant use case <'UC-U-805L'> TraversePlanning : MoonToMarsUseCases::'UC-U-805 L' {
+                attribute :>> mode = OperationModeKind::uncrewed;
+                attribute :>> range = RangeKind::local;
+            }
+
+            variant use case <'UC-H-101L'> ShortMobileHabitation : MoonToMarsUseCases::'UC-H-101 L' {
+                attribute :>> mode = OperationModeKind::crewAssisted;
+                attribute :>> range = RangeKind::local;
+            }
+            
+
         }
 
     }
