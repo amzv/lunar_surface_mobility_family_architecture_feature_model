@@ -23,7 +23,20 @@ library package CoSMAPackage {
         attribute totalMass :> ISQ::mass = mass + sum(subcomponents.totalMass);
     }
 
-	abstract action def Operation;
+	abstract use case def OperationalScenario{
+		use case referredUses[0..*] : Uses;
+		subject vehicle:VehicleMember;
+		actor controller:Controller;
+		requirement goals[1..*] : Goal;
+		
+		
+	}
+
+	abstract part def VehicleMember;
+
+	abstract part def Controller;
+
+
 	
 	abstract action def Function {
 		action subfunctions[*] : Function :>> subactions;

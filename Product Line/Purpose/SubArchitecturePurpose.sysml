@@ -39,7 +39,7 @@ package SubArchitecturePurpose {
         requirement 'OP-03 LM' : MoonToMarsObjectives::'OP-03 LM' :> goals;
         requirement 'OP-05 LM' : MoonToMarsObjectives::'OP-05 LM' :> goals;
         requirement 'OP-06 L' : MoonToMarsObjectives::'OP-06 L' :> goals;
-        requirement 'OP-11 LM' : MoonToMarsObjectives::'OP-11 LM' :> goals;
+        requirement 'OP-10 LM' : MoonToMarsObjectives::'OP-10 LM' :> goals;
         requirement 'OP-12 LM' : MoonToMarsObjectives::'OP-12 LM' :> goals;
         requirement 'PPS-01 L' : MoonToMarsObjectives::'PPS-01 L' :> goals;
         requirement 'PPS-02 LM' : MoonToMarsObjectives::'PPS-02 LM' :> goals;
@@ -49,6 +49,7 @@ package SubArchitecturePurpose {
         requirement 'TH-02 L' : MoonToMarsObjectives::'TH-02 L' :> goals;
         requirement 'TH-03 L' : MoonToMarsObjectives::'TH-03 L' :> goals;
         requirement 'TH-04 LM' : MoonToMarsObjectives::'TH-04 LM' :> goals;
+        requirement 'TH-09 L' : MoonToMarsObjectives::'TH-09 L' :> goals;
         requirement 'TH-11 L' : MoonToMarsObjectives::'TH-11 L' :> goals;
 
         // ==========================================================================
@@ -162,10 +163,6 @@ package SubArchitecturePurpose {
         connection : CapabilityToGoalDerivation {
             end capa ::> 'FN-M-101 L';
             end goal ::> 'OP-05 LM';
-        } :> capabilityToGoals;
-        connection : CapabilityToGoalDerivation {
-            end capa ::> 'FN-M-101 L';
-            end goal ::> 'OP-11 LM';
         } :> capabilityToGoals;
         connection : CapabilityToGoalDerivation {
             end capa ::> 'FN-M-101 L';
@@ -477,10 +474,6 @@ package SubArchitecturePurpose {
         } :> capabilityToGoals;
         connection : CapabilityToGoalDerivation {
             end capa ::> 'FN-M-401 L';
-            end goal ::> 'OP-11 LM';
-        } :> capabilityToGoals;
-        connection : CapabilityToGoalDerivation {
-            end capa ::> 'FN-M-401 L';
             end goal ::> 'OP-12 LM';
         } :> capabilityToGoals;
         connection : CapabilityToGoalDerivation {
@@ -575,10 +568,6 @@ package SubArchitecturePurpose {
         } :> capabilityToGoals;
         connection : CapabilityToGoalDerivation {
             end capa ::> 'FN-M-402 L';
-            end goal ::> 'OP-11 LM';
-        } :> capabilityToGoals;
-        connection : CapabilityToGoalDerivation {
-            end capa ::> 'FN-M-402 L';
             end goal ::> 'SE-06 LM';
         } :> capabilityToGoals;
         connection : CapabilityToGoalDerivation {
@@ -668,10 +657,6 @@ package SubArchitecturePurpose {
         connection : CapabilityToGoalDerivation {
             end capa ::> 'FN-M-501 L';
             end goal ::> 'OP-06 L';
-        } :> capabilityToGoals;
-        connection : CapabilityToGoalDerivation {
-            end capa ::> 'FN-M-501 L';
-            end goal ::> 'OP-11 LM';
         } :> capabilityToGoals;
         connection : CapabilityToGoalDerivation {
             end capa ::> 'FN-M-501 L';
@@ -772,10 +757,6 @@ package SubArchitecturePurpose {
         connection : CapabilityToGoalDerivation {
             end capa ::> 'FN-M-503 L';
             end goal ::> 'OP-06 L';
-        } :> capabilityToGoals;
-        connection : CapabilityToGoalDerivation {
-            end capa ::> 'FN-M-503 L';
-            end goal ::> 'OP-11 LM';
         } :> capabilityToGoals;
         connection : CapabilityToGoalDerivation {
             end capa ::> 'FN-M-503 L';
@@ -1054,35 +1035,35 @@ package SubArchitecturePurpose {
                 attribute :>> mode = OperationModeKind::crewed;
                 attribute :>> range = RangeKind::local;
             }
-            variant use case <'UC-M-401L'> LargeCargoUnloading : MoonToMarsUseCases::'UC-M-401 L' {
+            variant use case <'UC-M-401L'> largeCargoUnloading : MoonToMarsUseCases::'UC-M-401 L' {
                 attribute :>> mode = OperationModeKind::uncrewed;
                 attribute :>> range = RangeKind::local;
             }
-            variant use case <'UC-M-402L'> SmallCargoUnloading : MoonToMarsUseCases::'UC-M-402 L' {
+            variant use case <'UC-M-402L'> smallCargoUnloading : MoonToMarsUseCases::'UC-M-402 L' {
                 attribute :>> mode = OperationModeKind::crewAssisted;
                 attribute :>> range = RangeKind::local;
             }
-            variant use case <'UC-M-601L'> RelocationinSouthPole : MoonToMarsUseCases::'UC-M-601 L' {
+            variant use case <'UC-M-601L'> relocationinSouthPole : MoonToMarsUseCases::'UC-M-601 L' {
                 attribute :>> mode = OperationModeKind::uncrewed;
                 attribute :>> range = RangeKind::regional;
             }
-            variant use case <'UC-M-602L'> RelocationoutSouthPole : MoonToMarsUseCases::'UC-M-602 L' {
+            variant use case <'UC-M-602L'> relocationoutSouthPole : MoonToMarsUseCases::'UC-M-602 L' {
                 attribute :>> mode = OperationModeKind::uncrewed;
                 attribute :>> range = RangeKind::global;
             }
-            variant use case <'UC-U-102L'> RoboticSurveySouthPole : MoonToMarsUseCases::'UC-U-102 L' {
+            variant use case <'UC-U-102L'> roboticSurveySouthPole : MoonToMarsUseCases::'UC-U-102 L' {
                 attribute :>> mode = OperationModeKind::uncrewed;
                 attribute :>> range = RangeKind::local;
             }
-            variant use case <'UC-U-105L'> RoboticSurveyDistributed : MoonToMarsUseCases::'UC-U-105 L' {
+            variant use case <'UC-U-105L'> roboticSurveyDistributed : MoonToMarsUseCases::'UC-U-105 L' {
                 attribute :>> mode = OperationModeKind::uncrewed;
                 attribute :>> range = RangeKind::local;
             }
-            variant use case <'UC-U-106L'> RoboticSurveyFarSide : MoonToMarsUseCases::'UC-U-106 L' {
+            variant use case <'UC-U-106L'> roboticSurveyFarSide : MoonToMarsUseCases::'UC-U-106 L' {
                 attribute :>> mode = OperationModeKind::uncrewed;
                 attribute :>> range = RangeKind::local;
             }
-            variant use case <'UC-U-204L'> SetupUtilization : MoonToMarsUseCases::'UC-U-204 L' {
+            variant use case <'UC-U-204L'> setupUtilization : MoonToMarsUseCases::'UC-U-204 L' {
                 attribute :>> mode = OperationModeKind::uncrewed;
                 attribute :>> range = RangeKind::local;
                 doc /* 
@@ -1090,24 +1071,20 @@ package SubArchitecturePurpose {
                 For mobility purposes all these are grouped in this use case. 
                  */
             }
-            variant use case <'UC-U-726L'> DeploymentRepairAssets : MoonToMarsUseCases::'UC-U-726 L' {
+            variant use case <'UC-U-726L'> deploymentRepairAssets : MoonToMarsUseCases::'UC-U-726 L' {
                 attribute :>> mode = OperationModeKind::uncrewed;
                 attribute :>> range = RangeKind::local;
             }
-            variant use case <'UC-U-803L'> PathErosionControl : MoonToMarsUseCases::'UC-U-803 L' {
+            variant use case <'UC-U-803L'> pathErosionControl : MoonToMarsUseCases::'UC-U-803 L' {
                 attribute :>> mode = OperationModeKind::uncrewed;
                 attribute :>> range = RangeKind::local;
             }
-            variant use case <'UC-U-804L'> DustControl : MoonToMarsUseCases::'UC-U-804 L' {
-                attribute :>> mode = OperationModeKind::uncrewed;
-                attribute :>> range = RangeKind::local;
-            }
-            variant use case <'UC-U-805L'> TraversePlanning : MoonToMarsUseCases::'UC-U-805 L' {
+            variant use case <'UC-U-804L'> dustControl : MoonToMarsUseCases::'UC-U-804 L' {
                 attribute :>> mode = OperationModeKind::uncrewed;
                 attribute :>> range = RangeKind::local;
             }
 
-            variant use case <'UC-H-101L'> ShortMobileHabitation : MoonToMarsUseCases::'UC-H-101 L' {
+            variant use case <'UC-H-101L'> mobileHabitation : MoonToMarsUseCases::'UC-H-101 L' {
                 attribute :>> mode = OperationModeKind::crewAssisted;
                 attribute :>> range = RangeKind::local;
             }
