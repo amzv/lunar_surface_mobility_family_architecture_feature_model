@@ -480,4 +480,80 @@ package OperationsDefinitions {
             }
         }
     }
+
+    enum def ConstructionActivityKind {
+        enum siteGrading;
+        enum excavation;
+        enum bermBuilding;
+        enum landingPadConstruction;
+        enum pathConstruction;
+        enum dustMitigation;
+    }
+
+    item def ConstructionWorkZone {
+        doc /* Surface area designated for construction or site-preparation work. */
+        attribute activity : ConstructionActivityKind;
+    }
+
+    item def ConstructionImplement {
+        doc /* Tool or attachment used for construction work (blade, bucket, compactor, sintering head, etc.). */
+    }
+
+    use case def ConstructionActivity :> OperationalScenario {
+        doc /* Surface construction and site-preparation activities that modify lunar terrain
+               to enable sustained presence infrastructure. */
+        subject constructionVehicle : VehicleMember;
+        actor constructionOps : Controller;
+
+        requirement <'LI-04 L'> AdvancedConstruction :> SubArchitecturePurpose::MobilitySubArchitecture.'LI-04 L' :> goals {
+            doc /* Demonstrate autonomous construction capabilities that modify the lunar surface for infrastructure. */
+        }
+
+        use case pathErosionControl :> SubArchitecturePurpose::MobilitySubArchitecture.mobilityUses::pathErosionControl :> referredUses;
+        use case dustControl :> SubArchitecturePurpose::MobilitySubArchitecture.mobilityUses::dustControl :> referredUses;
+
+        attribute isAutonomousNavigation : Boolean;
+        attribute workLimitsReached : Boolean;
+        ref item workZones : ConstructionWorkZone[*];
+        ref item implement : ConstructionImplement;
+
+        first start;
+
+        then action prepareForConstruction {
+            action surveyAndPlanWorksite {
+                doc /* Map terrain and plan work sequence for each zone. */
+            }
+            then action attachImplement {
+                doc /* Attach and calibrate the required construction implement. */
+            }
+        }
+
+        then action constructionWorkLoop for zone in workZones {
+            action travelToWorkZone {
+                doc /* Navigate to the designated work zone. */
+            }
+            then action excavateOrCollectRegolith {
+                doc /* Excavate, collect, or scrape lunar regolith. */
+            }
+            then action haulAndPlaceMaterial {
+                doc /* Haul and place material at designated berm or foundation site. */
+            }
+            then action compactAndShapeSurface {
+                doc /* Compact, grade, or shape the surface to target engineering specifications. */
+            }
+            then action verifyWorkQuality {
+                doc /* Inspect and verify surface topography against design tolerances. */
+            }
+            then action checkWorkLimits if workLimitsReached {
+                action ceaseWork {
+                    doc /* Thermal, battery, or tool wear limits reached; suspend operations. */
+                }
+            }
+        }
+
+        then action returnToStagingArea {
+            doc /* Return to base staging, recharge, or tool-depot area. */
+        }
+    }
+
 }
