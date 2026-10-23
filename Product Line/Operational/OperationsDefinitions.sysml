@@ -33,12 +33,12 @@ package OperationsDefinitions {
             doc /* Leverage astronauts to conduct scientific exploration of the lunar surface for lunar environmental effects */
         }
 
-        requirement ScienceCharacterization :> SubArchitecturePurpose::MobilitySubArchitecture.'LPS-02 LM' :> goals {
+        requirement GeologicCharacterization :> SubArchitecturePurpose::MobilitySubArchitecture.'LPS-02 LM' :> goals {
             doc /* Leverage astronauts to conduct scientific exploration of the lunar surface for geological studies */
         }
 
-        requirement Demonstration :> SubArchitecturePurpose::MobilitySubArchitecture.'LI-06 L' :> goals {
-            doc /* Demonstrate the capabilities of the lunar surface mobility system */
+        requirement LocalMobility :> SubArchitecturePurpose::MobilitySubArchitecture.'LI-06 L' :> goals {
+            doc /* Demonstrate the capabilities of the lunar surface mobility system locally */
         }
 
         use case excursionInSouthPole :> SubArchitecturePurpose::MobilitySubArchitecture.mobilityUses::excursionsInSouthPole :> referredUses;
@@ -70,7 +70,7 @@ package OperationsDefinitions {
             doc /* Astronauts get on the vehicle in their spacesuits. */
         }
 
-        then action exploreDesignatedSites for site in designatedSites {
+        then action siteExplorationLoop for site in designatedSites {
             action travelToDesignatedSite {
                 doc /* Astronauts travel to a designated site where they can walk-back. */
             }
@@ -137,7 +137,7 @@ package OperationsDefinitions {
             doc /* Astronauts get on the vehicle in their spacesuits. */
         }
 
-        then action serviceDesignatedSites for site in designatedSites {
+        then action utilityServiceLoop for site in designatedSites {
             action travelToDesignatedSite {
                 doc /* Astronauts travel to a designated site where they can walk-back. */
             }
@@ -167,7 +167,7 @@ package OperationsDefinitions {
             doc /* Leverage astronauts to conduct scientific exploration and characterization of the lunar surface environment. */
         }
 
-        requirement <'LPS-02 LM'> PlanetaryGeology :> SubArchitecturePurpose::MobilitySubArchitecture.'LPS-02 LM' :> goals {
+        requirement <'LPS-02 LM'> GeologicCharacterization :> SubArchitecturePurpose::MobilitySubArchitecture.'LPS-02 LM' :> goals {
             doc /* Conduct geological field studies and in-situ sample investigations across varied lunar terrains. */
         }
 
@@ -221,7 +221,7 @@ package OperationsDefinitions {
         }
 
         // Phase 2: Multi-Day Exploration Traverse across Designated Science Sites
-        then action conductMultiDayExploration for site in designatedSites {
+        then action multiDayExplorationLoop for site in designatedSites {
             doc /* Daily operational cycle covering intravehicular living, transit, surface EVA, and onboard science. */
 
             // Intravehicular Habitation: Morning Routine
@@ -364,6 +364,7 @@ package OperationsDefinitions {
         requirement <'LI-08 L'> AutonomousConstruction :> SubArchitecturePurpose::MobilitySubArchitecture.'LI-08 L' :> goals {
             doc /* Moving resources on the lunar surface supports the construction of artifacts that support sustained presence */    
         }
+
 
         requirement <'LI-09 L'> EnvironmentalMonitoringDeployment :> SubArchitecturePurpose::MobilitySubArchitecture.'LI-09 L' :> goals {
             doc /* Supports the deployment of assets that support the monitoring capability */    
