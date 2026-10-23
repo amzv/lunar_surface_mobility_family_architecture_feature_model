@@ -28,8 +28,7 @@ library package CoSMAPackage {
 		subject vehicle:VehicleMember;
 		actor controller:Controller;
 		requirement goals[1..*] : Goal;
-		
-		
+		part requiredCapabilities[0..*];
 	}
 
 	abstract part def VehicleMember;
