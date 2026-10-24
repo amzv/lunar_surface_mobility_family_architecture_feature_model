@@ -27,7 +27,7 @@ library package CoSMAPackage {
 		use case referredUses[0..*] : Uses;
 		subject vehicle:VehicleMember;
 		actor controller:Controller;
-		requirement goals[1..*] : Goal;
+		satisfy requirement goals[0..*] : Goal;
 		part requiredCapabilities[0..*];
 	}
 
