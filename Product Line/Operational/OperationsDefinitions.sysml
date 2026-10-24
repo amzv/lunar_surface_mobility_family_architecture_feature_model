@@ -29,15 +29,15 @@ package OperationsDefinitions {
         actor astronaut : Controller;
   
 
-        requirement ScienceCharacterization :> SubArchitecturePurpose::MobilitySubArchitecture.'AS-01 LM' :> goals {
+        satisfy SubArchitecturePurpose::MobilitySubArchitecture.'AS-01 LM' {
             doc /* Leverage astronauts to conduct scientific exploration of the lunar surface for lunar environmental effects */
         }
 
-        requirement GeologicCharacterization :> SubArchitecturePurpose::MobilitySubArchitecture.'LPS-02 LM' :> goals {
+        satisfy SubArchitecturePurpose::MobilitySubArchitecture.'LPS-02 LM' {
             doc /* Leverage astronauts to conduct scientific exploration of the lunar surface for geological studies */
         }
 
-        requirement LocalMobility :> SubArchitecturePurpose::MobilitySubArchitecture.'LI-06 L' :> goals {
+        satisfy SubArchitecturePurpose::MobilitySubArchitecture.'LI-06 L' {
             doc /* Demonstrate the capabilities of the lunar surface mobility system locally */
         }
 
@@ -101,7 +101,7 @@ package OperationsDefinitions {
         subject crewedVehicle : VehicleMember;
         actor astronaut : Controller;
 
-        requirement HabitationDevelopment :> SubArchitecturePurpose::MobilitySubArchitecture.'TH-03 L' :> goals {
+        satisfy SubArchitecturePurpose::MobilitySubArchitecture.'TH-03 L' {
             doc /* Leverage astronauts to support the depleoyment of habitation and infrastructure assets */
         }
 
@@ -163,19 +163,19 @@ package OperationsDefinitions {
         subject crewedVehicle : VehicleMember;
         actor astronaut : Controller;
 
-        requirement <'AS-01 LM'> ScienceCharacterization :> SubArchitecturePurpose::MobilitySubArchitecture.'AS-01 LM' :> goals {
+        satisfy SubArchitecturePurpose::MobilitySubArchitecture.'AS-01 LM' {
             doc /* Leverage astronauts to conduct scientific exploration and characterization of the lunar surface environment. */
         }
 
-        requirement <'LPS-02 LM'> GeologicCharacterization :> SubArchitecturePurpose::MobilitySubArchitecture.'LPS-02 LM' :> goals {
+        satisfy SubArchitecturePurpose::MobilitySubArchitecture.'LPS-02 LM' {
             doc /* Conduct geological field studies and in-situ sample investigations across varied lunar terrains. */
         }
 
-        requirement <'LI-06 L'> GlobalMobility :> SubArchitecturePurpose::MobilitySubArchitecture.'LI-06 L' :> goals {
+        satisfy SubArchitecturePurpose::MobilitySubArchitecture.'LI-06 L' {
             doc /* Demonstrate extended-duration multi-day mobility and habitation capabilities on the lunar surface. */
         }
 
-        requirement <'TH-03 L'> HabitabilityAndExploration :> SubArchitecturePurpose::MobilitySubArchitecture.'TH-03 L' :> goals {
+        satisfy SubArchitecturePurpose::MobilitySubArchitecture.'TH-03 L' {
             doc /* Allow crew to live, operate, and conduct sustained scientific exploration on the lunar surface. */
         }
 
@@ -357,16 +357,15 @@ package OperationsDefinitions {
         subject uncrewedVehicle : VehicleMember;
         actor autonomousOps : Controller;
         
-        requirement <'TH-03 L'> HabitabilityAndExploration :> SubArchitecturePurpose::MobilitySubArchitecture.'TH-03 L' :> goals {
+        satisfy SubArchitecturePurpose::MobilitySubArchitecture.'TH-03 L' {
             doc /* Allow crew to live, operate, and conduct sustained scientific exploration on the lunar surface. */
         }
 
-        requirement <'LI-08 L'> AutonomousConstruction :> SubArchitecturePurpose::MobilitySubArchitecture.'LI-08 L' :> goals {
+        satisfy SubArchitecturePurpose::MobilitySubArchitecture.'LI-08 L' {
             doc /* Moving resources on the lunar surface supports the construction of artifacts that support sustained presence */    
         }
 
-
-        requirement <'LI-09 L'> EnvironmentalMonitoringDeployment :> SubArchitecturePurpose::MobilitySubArchitecture.'LI-09 L' :> goals {
+        satisfy SubArchitecturePurpose::MobilitySubArchitecture.'LI-09 L' {
             doc /* Supports the deployment of assets that support the monitoring capability */    
         }
 
@@ -495,7 +494,7 @@ package OperationsDefinitions {
         attribute activity : ConstructionActivityKind;
     }
 
-    item def ConstructionImplement {
+    part def ConstructionImplement {
         doc /* Tool or attachment used for construction work (blade, bucket, compactor, sintering head, etc.). */
     }
 
@@ -503,9 +502,9 @@ package OperationsDefinitions {
         doc /* Surface construction and site-preparation activities that modify lunar terrain
                to enable sustained presence infrastructure. */
         subject constructionVehicle : VehicleMember;
-        actor constructionOps : Controller;
+        actor autonomous : Controller;
 
-        requirement <'LI-04 L'> AdvancedConstruction :> SubArchitecturePurpose::MobilitySubArchitecture.'LI-04 L' :> goals {
+        satisfy SubArchitecturePurpose::MobilitySubArchitecture.'LI-04 L' {
             doc /* Demonstrate autonomous construction capabilities that modify the lunar surface for infrastructure. */
         }
 
@@ -532,7 +531,7 @@ package OperationsDefinitions {
             action travelToWorkZone {
                 doc /* Navigate to the designated work zone. */
             }
-            then action excavateOrCollectRegolith {
+            then action manipulateRegolith {
                 doc /* Excavate, collect, or scrape lunar regolith. */
             }
             then action haulAndPlaceMaterial {
