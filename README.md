@@ -46,7 +46,15 @@ Captures the external boundary conditions, operational objectives, and capabilit
 * **[MoonToMarsCapabilities.sysml](Product%20Line%20Context/MoonToMarsCapabilities.sysml)**: 208 campaign capabilities modeled as `part def :> Capability` with 656 dependencies to use cases.
 * For complete data ingestion algorithms, forward-filling details, and typing rationale, see the dedicated **[Product Line Context README](Product%20Line%20Context/README.md)**.
 
-*(Note: Levels 2 and 3—encompassing the 150% reference architecture, vehicle-level functional actions, feature models, and specific asset variants—will be established in subsequent modeling phases).*
+### Level 2: Surface Mobility Product Line Architecture (`Product Line/`)
+Defines the reference architecture, purpose, and operational concept for the surface mobility system family:
+* **Purpose Layer (`Product Line/Purpose/`)**: Defines the [SubArchitecturePurpose.sysml](Product%20Line/Purpose/SubArchitecturePurpose.sysml) allocating 33 exploration goals, 28 capabilities, 220 derivation connections, and 18 specialized mobility uses to the `MobilitySubArchitecture`.
+* **Operational Layer (`Product Line/Operational/`)**: Encodes the operational architecture separating base definitions from variant mission usages:
+  * **[OperationsDefinitions.sysml](Product%20Line/Operational/OperationsDefinitions.sysml)**: Reusable domain items, parts, and 6 parameterized operational scenario use case definitions with end-to-end action flows.
+  * **[SubArchitectureOps.sysml](Product%20Line/Operational/SubArchitectureOps.sysml)**: 11 concrete variant operational scenario usages realizing missions across crewed exploration, multi-day pressurized traverses, autonomous logistics, civil construction, and robotic prospecting.
+  * For full action flow diagrams, attribute bindings, and traceability matrices, see the dedicated **[Operational Architecture README](Product%20Line/Operational/README.md)**.
+
+*(Note: Level 3—encompassing vehicle-level functional actions, feature models, and physical asset variants—will be established in subsequent modeling phases).*
 
 ---
 
@@ -66,7 +74,14 @@ surface_mobility_family_architecture/
 │   ├── MoonToMarsUseCases.sysml   # 163 NASA use cases
 │   └── MoonToMarsCapabilities.sysml # 208 campaign capabilities
 │
-├── Product Line/                  # Level 2 & 3: Surface mobility reference architecture (Planned)
+├── Product Line/                  # Level 2: Surface mobility reference architecture
+│   ├── Purpose/                   # Sub-architecture purpose & allocations
+│   │   └── SubArchitecturePurpose.sysml
+│   ├── Operational/               # Operational scenarios & mission usages
+│   │   ├── README.md              # Level 2 operational technical documentation
+│   │   ├── OperationsDefinitions.sysml # 6 scenario use case definitions & flows
+│   │   └── SubArchitectureOps.sysml    # 11 variant scenario usages
+│   └── Functional/                # Level 3: Vehicle functional decomposition (Planned)
 │
 ├── References/                    # Ingestion source tables & reference specifications
 │   └── NASA_MoonMars_ObjectivesUseCaseFunctions_Table.csv
