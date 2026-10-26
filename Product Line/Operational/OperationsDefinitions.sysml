@@ -555,4 +555,133 @@ package OperationsDefinitions {
         }
     }
 
+    part def ScientificInstrument {
+        doc /* Science instrument or payload package installed on the rover (e.g., spectrometers, imaging systems, regolith drills, environmental sensors). */
+    }
+
+    use case def UncrewedScientificTraverse :> OperationalScenario {
+        doc /* Uncrewed robotic scientific traverse scenario where an instrumented vehicle is deployed from a lander, 
+               conducts automated or teleoperated exploration and science experiments across designated sites, 
+               and operates until reaching its end of life. */
+
+        subject uncrewedVehicle : VehicleMember;
+        actor autonomousOps : Controller;
+
+        satisfy SubArchitecturePurpose::MobilitySubArchitecture.'AS-03 LM' {
+            doc /* Perform preliminary surface scientific field observations and initial regolith characterization. */
+        }
+
+        satisfy SubArchitecturePurpose::MobilitySubArchitecture.'LPS-02 LM' {
+            doc /* Conduct geological field studies and in-situ analytical experiments across lunar terrains. */
+        }
+
+        satisfy SubArchitecturePurpose::MobilitySubArchitecture.'LI-06 L' {
+            doc /* Demonstrate robotic lunar surface mobility operational endurance and capabilities locally. */
+        }
+
+        satisfy SubArchitecturePurpose::MobilitySubArchitecture.'OP-05 LM' {
+            doc /* Validate autonomous navigation and teleoperated control operations during surface mobility. */
+        }
+
+        use case roboticSurvey :> SubArchitecturePurpose::MobilitySubArchitecture.mobilityUses::roboticSurveySouthPole :> referredUses;
+
+        // Operational parameters, navigation mode, and state configuration
+        attribute isAutonomousNavigation : Boolean;
+        attribute endOfLifeReached : Boolean;
+        ref item landerSite : LogisticsSite;
+        ref item designatedSites : ExplorationSite[*];
+        ref part scientificPayload : ScientificInstrument[*];
+
+        // =========================================================================
+        // Action Flow: Uncrewed Scientific Traverse
+        // =========================================================================
+
+        first start;
+
+        // Phase 1: Deployment from the Lander
+        then action deployFromLander {
+            doc /* Vehicle is released, activated, and deployed from the delivery lander onto the lunar surface. */
+
+            action releaseLanderRestraints {
+                doc /* Release mechanical launch and landing tiedowns, launch locks, and restraint latches on the lander deck. */
+            }
+
+            then action activateRoverSubsystems {
+                doc /* Power up rover avionics, boot flight computers, establish communications link, and verify subsystem health. */
+            }
+
+            then action deployEgressMechanism {
+                doc /* Command lander or rover egress mechanism (ramps, winch, or lowering lift) to establish pathway to surface. */
+            }
+
+            then action egressToSurface if isAutonomousNavigation {
+                action autonomousEgress {
+                    doc /* Rover autonomously maneuvers down the egress ramp onto lunar regolith using hazard detection cameras and wheels. */
+                }
+            } else {
+                action teleoperatedEgress {
+                    doc /* Rover egress is driven under ground or orbital teleoperated command down the ramp onto the lunar surface. */
+                }
+            }
+
+            then action performPostDeploymentCheckouts {
+                doc /* Deploy instrument masts, calibrate mobility drive actuators and navigation sensors, and clear lander perimeter. */
+            }
+        }
+
+        // Phase 2: Scientific Traverse and In-Situ Experiments Loop
+        then action scientificTraverseLoop for site in designatedSites {
+            doc /* Rover navigates across lunar terrain from site to site, conducting scientific investigations until reaching end of life. */
+
+            action navigateToSite if isAutonomousNavigation {
+                action autonomousPathNavigation {
+                    doc /* Rover autonomously plans path, avoids obstacles/hazards, and traverses terrain to designated exploration site. */
+                }
+            } else {
+                action teleoperatedPathNavigation {
+                    doc /* Rover executes waypoints and drive sequences commanded through teleoperation with human-in-the-loop oversight. */
+                }
+            }
+
+            then action conductScienceExperiments {
+                doc /* Execute the suite of scientific experiments the rover is instrumented to perform at the target site. */
+
+                action surveySiteAndSurroundings {
+                    doc /* Capture stereo multispectral imagery, panoramic terrain mapping, and local environmental context observations. */
+                }
+
+                then action positionScientificInstruments {
+                    doc /* Articulate robotic arm, deploy contact sensors, or align optical spectrometers toward target regolith/rocks. */
+                }
+
+                then action executeInSituAnalysis {
+                    doc /* Perform subsurface sounding, drilling, active spectroscopy, chemical assays, or volatile detection experiments. */
+                }
+
+                then action transmitScienceDataAndTelemetry {
+                    doc /* Downlink processed experimental data, high-resolution imagery, and rover health telemetry to Earth or relay orbiter. */
+                }
+            }
+
+            then action checkEndOfLife if endOfLifeReached {
+                action ceaseTraverseOperations {
+                    doc /* End of life reached due to consumable depletion, thermal limit, or mission completion; cease traverse loop. */
+                }
+            }
+        }
+
+        // Phase 3: End of Life Operations
+        then action endOfLifeDisposition {
+            doc /* Vehicle reaches end of life and transitions into permanent terminal configuration on the lunar surface. */
+
+            action transmitFinalDiagnosticDump {
+                doc /* Downlink final complete science telemetry archive and engineering health diagnostics. */
+            }
+
+            then action safeRoverSystems {
+                doc /* Safely discharge or isolate batteries, disable active RF transmitters, and place vehicle in passive permanent state. */
+            }
+        }
+    }
+
 }

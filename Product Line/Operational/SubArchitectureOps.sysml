@@ -296,6 +296,10 @@ package SubArchitectureOps {
                 doc /* Execute emergency medical evacuation or system-fault return protocols from regional exploration ranges assisted by robots. */
             }
 
+            satisfy SubArchitecturePurpose::MobilitySubArchitecture.'LPS-01 LM' {
+                doc /* Gather evidence to understand the origins of the solar system */
+            }
+
             // Allocated Capabilities
             part <'FN-M-101 L'> eVAinSunlitAreas :> SubArchitecturePurpose::MobilitySubArchitecture.'FN-M-101 L' :> requiredCapabilities;
             part <'FN-M-103 L'> eVAatFarSide :> SubArchitecturePurpose::MobilitySubArchitecture.'FN-M-103 L' :> requiredCapabilities;
@@ -527,6 +531,76 @@ package SubArchitectureOps {
             use case roboticSurveySouthPole :> SubArchitecturePurpose::MobilitySubArchitecture.mobilityUses::roboticSurveySouthPole :> referredUses;
         }
 
+        // =========================================================================
+        // 11. polarVolatilesProspecting 
+        // =========================================================================
+        variant use case polarVolatilesProspecting : UncrewedScientificTraverse {
+            doc /* Robotic field-prospecting and in-situ volatile characterization platform in the lunar polar region. 
+                   Deployed from a lander, the rover surveys the terrain, navigates sunlit ridges and shadowed cold traps, 
+                   and drills into cryogenic, ice-cemented regolith to characterize volatiles and map resources until end of life. */
+
+            // Operational parameters & state
+            attribute :>> isAutonomousNavigation = true;
+            attribute :>> endOfLifeReached = false;
+            ref item :>> landerSite {
+                doc /* Polar delivery lander touchdown location serving as initial staging and egress base. */
+            }
+            ref item :>> designatedSites {
+                doc /* High-priority polar prospecting stations, crater rim vantage points, and permanently shadowed cold traps. */
+            }
+            ref part :>> scientificPayload {
+                doc /* Surface prospecting and volatile analytical suite, including a 1-meter rotary-percussive cryogenic drill, neutron spectrometer, near-infrared spectrometer, and mass spectrometer. */
+            }
+
+            // Action redefinitions
+            action :>> deployFromLander {
+                doc /* Deploy prospecting rover from the polar lander via ramps to the surface, initialize communications, and perform functional checkout and calibration of the drill and volatile spectrometers. */
+            }
+            action :>> scientificTraverseLoop {
+                doc /* Navigate polar terrain to prospect for volatiles, conduct surface imaging and neutron spectroscopy, and drill into cryogenic, ice-cemented regolith to extract and analyze volatile concentrations in-situ. */
+            }
+            action :>> endOfLifeDisposition {
+                doc /* Transmit comprehensive subsurface volatile database and geochemical maps, then safe and transition platform to permanent polar monitoring monument. */
+            }
+
+            // Allocated Objectives / Goals Satisfied by this Scenario
+            satisfy SubArchitecturePurpose::MobilitySubArchitecture.'LPS-03 LM' {
+                doc /* Reveal inner solar system volatile origin and delivery processes by determining the distribution, abundance, and physical state of polar volatiles and ice-cemented regolith. */
+            }
+            satisfy SubArchitecturePurpose::MobilitySubArchitecture.'SE-03 LM' {
+                doc /* Locate, drill, and characterize core samples of frozen volatiles and ice-cemented regolith from polar regions and permanently shadowed cold traps. */
+            }
+            satisfy SubArchitecturePurpose::MobilitySubArchitecture.'LI-07 L' {
+                doc /* Perform precursor field-prospecting and resource mapping of lunar volatile deposits to establish resource potential for future industrial-scale ISRU. */
+            }
+            satisfy SubArchitecturePurpose::MobilitySubArchitecture.'AS-03 LM' {
+                doc /* Conduct in-situ surface scientific field observations and initial polar regolith characterization. */
+            }
+            satisfy SubArchitecturePurpose::MobilitySubArchitecture.'LPS-02 LM' {
+                doc /* Advance understanding of geological processes and volatile retention mechanisms modifying lunar polar surfaces. */
+            }
+            satisfy SubArchitecturePurpose::MobilitySubArchitecture.'LI-06 L' {
+                doc /* Demonstrate uncrewed surface mobility, polar terrain navigation, and deep subsurface drilling endurance in lunar polar environments. */
+            }
+            satisfy SubArchitecturePurpose::MobilitySubArchitecture.'OP-05 LM' {
+                doc /* Validate tactical autonomous path planning and ground-commanded teleoperated driving across extreme polar lighting and shadows. */
+            }
+
+            // Allocated Capabilities
+            part <'FN-M-302 L'> localSouthPoleMobility :> SubArchitecturePurpose::MobilitySubArchitecture.'FN-M-302 L' :> requiredCapabilities;
+            part <'FN-M-304 L'> localPSRSouthPoleMobility :> SubArchitecturePurpose::MobilitySubArchitecture.'FN-M-304 L' :> requiredCapabilities;
+            part <'FN-M-504 L'> smallUnconditionedSamples :> SubArchitecturePurpose::MobilitySubArchitecture.'FN-M-504 L' :> requiredCapabilities;
+            part <'FN-M-508 L'> smallFrozenSamples :> SubArchitecturePurpose::MobilitySubArchitecture.'FN-M-508 L' :> requiredCapabilities;
+            part <'FN-M-701 L'> autonomousReposition :> SubArchitecturePurpose::MobilitySubArchitecture.'FN-M-701 L' :> requiredCapabilities;
+
+            // Allocated Referred Use Cases
+            use case :>> roboticSurvey {
+                doc /* Robotic surveillance, prospecting, and volatile mapping in the lunar south pole region. */
+            }
+            use case psrExcursion :> SubArchitecturePurpose::MobilitySubArchitecture.mobilityUses::excursionsinPSR :> referredUses;
+        }
+
     }
 
 }
+
