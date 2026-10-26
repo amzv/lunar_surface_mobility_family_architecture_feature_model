@@ -21,6 +21,11 @@ import subprocess
 from collections import defaultdict
 from pathlib import Path
 
+try:
+    from dashboard_theme import THEME_HEAD_SNIPPET, THEME_CSS, THEME_TOGGLE_JS, render_suite_navbar
+except ImportError:
+    from UTILITY.scripts.dashboard_theme import THEME_HEAD_SNIPPET, THEME_CSS, THEME_TOGGLE_JS, render_suite_navbar
+
 ROOT = Path(__file__).resolve().parents[2] if (Path(__file__).resolve().parents[2] / "Product Line Context").exists() else Path(__file__).resolve().parents[1]
 CTX = ROOT / "Product Line Context"
 OUT = ROOT / "UTILITY" / "output" / "viz"
@@ -89,20 +94,19 @@ def colors(keys):
 
 
 STYLE = """
-body{margin:0;background:#0b1020;color:#e6e9f5;font-family:Inter,Segoe UI,sans-serif;-webkit-font-smoothing:antialiased}
-h1{font-weight:600;margin:0;padding:18px 24px 4px;font-size:22px;letter-spacing:-0.3px}
-.sub{padding:0 24px 12px;color:#8a93b8;font-size:13.5px;line-height:1.5}
+h1{font-weight:700;margin:0;padding:18px 24px 4px;font-size:22px;letter-spacing:-0.3px;color:var(--text-primary)}
+.sub{padding:0 24px 14px;color:var(--text-secondary);font-size:13.5px;line-height:1.5}
 .stats-bar{display:flex;flex-wrap:wrap;gap:12px;margin:0 24px 16px}
-.stat-card{background:#10162e;border:1px solid #1f2a52;padding:10px 16px;border-radius:8px;font-size:12.5px;display:flex;align-items:center;gap:8px}
-.stat-val{font-size:16px;font-weight:700;color:#4cc9f0}
-.stat-lbl{color:#8a93b8}
+.stat-card{background:var(--bg-surface);border:1px solid var(--border-subtle);padding:10px 16px;border-radius:var(--radius-sm);font-size:12.5px;display:flex;align-items:center;gap:8px;box-shadow:var(--shadow-sm);transition:all 0.2s ease}
+.stat-val{font-size:16px;font-weight:700;color:var(--accent-cyan)}
+.stat-lbl{color:var(--text-secondary)}
 .controls{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:0 24px 14px}
-input{padding:8px 14px;background:#10162e;color:#fff;border:1px solid #2a3566;border-radius:6px;width:320px;font-size:13px;transition:border-color 0.2s}
-input:focus{outline:none;border-color:#4cc9f0;box-shadow:0 0 0 2px rgba(76,201,240,0.15)}
-.tab-btns{display:flex;gap:4px;background:#10162e;padding:4px;border-radius:8px;border:1px solid #1f2a52}
-.tab-btn{background:transparent;border:none;color:#8a93b8;padding:6px 14px;border-radius:6px;font-size:12.5px;font-weight:600;cursor:pointer;transition:all 0.2s}
-.tab-btn.active{background:#1d274e;color:#fff;box-shadow:0 2px 8px rgba(0,0,0,0.3)}
-.tab-btn:hover:not(.active){color:#e6e9f5}
+input{padding:8px 14px;background:var(--input-bg);color:var(--text-primary);border:1px solid var(--input-border);border-radius:var(--radius-sm);width:320px;font-size:13px;font-family:var(--font-sans);transition:border-color 0.2s,box-shadow 0.2s}
+input:focus{outline:none;border-color:var(--input-focus);box-shadow:0 0 0 2px var(--accent-cyan-subtle)}
+.tab-btns{display:flex;gap:4px;background:var(--bg-surface-elevated);padding:4px;border-radius:var(--radius-md);border:1px solid var(--border-subtle)}
+.tab-btn{background:transparent;border:none;color:var(--text-secondary);padding:6px 14px;border-radius:var(--radius-sm);font-size:12.5px;font-weight:600;cursor:pointer;transition:all 0.2s ease}
+.tab-btn.active{background:var(--nav-tab-active-bg);color:var(--nav-tab-active-color);box-shadow:var(--shadow-sm)}
+.tab-btn:hover:not(.active){color:var(--text-primary)}
 """
 
 
@@ -239,46 +243,44 @@ def matrix_html(caps, ucs, objs, deps, docs):
     uncovered_objs = [o for o in objs if len(obj_to_ucs[o]) == 0]
     total_cap_uc_deps = sum(len(v) for v in uc_to_caps.values())
     total_uc_obj_deps = sum(len(v) for v in uc_to_objs.values())
+    navbar_html = render_suite_navbar("matrix", "..")
 
-    return f"""<!doctype html><html><head><meta charset="utf-8"><title>Moon to Mars Traceability Matrix</title>
-<style>{STYLE}
-table{{border-collapse:collapse;margin:0 24px 24px;font-size:11px}}
-td{{width:16px;height:14px;border:1px solid #1a2140;background:#10162e}}
-td.on{{background:linear-gradient(135deg,#4cc9f0,#f72585);cursor:pointer}}
-td.on:hover{{outline:2px solid #fff;filter:brightness(1.3);z-index:10}}
-th.r{{text-align:left;padding:0 8px;white-space:nowrap;background:#10162e;position:sticky;left:90px;cursor:help;z-index:5}}
-th.r:hover{{background:#1b2447}}
-th.r span{{color:#8a93b8;margin-left:6px;font-weight:normal}}
-td.cap-cell{{position:sticky;left:0;width:80px;min-width:80px;max-width:80px;background:#0d1329;border:1px solid #1a2140;padding:0 6px;text-align:center;cursor:help;z-index:6}}
-td.cap-cell:hover{{background:#161f42}}
+    return f"""<!doctype html><html><head><meta charset="utf-8"><title>RACER — Architecture Purpose Traceability Matrix (Phase 1)</title>
+{THEME_HEAD_SNIPPET}
+<style>
+{THEME_CSS}
+{STYLE}
+table{{border-collapse:separate;border-spacing:0;margin:0 24px 24px;font-size:11px}}
+td{{width:16px;height:14px;border:1px solid var(--matrix-cell-border);background:var(--matrix-cell-empty)}}
+td.on{{background:var(--matrix-active-gradient);cursor:pointer}}
+td.on:hover{{outline:2px solid var(--text-primary);filter:brightness(1.25);z-index:10}}
+th.r{{text-align:left;padding:0 8px;white-space:nowrap;background:var(--table-bg);color:var(--text-primary);border-bottom:1px solid var(--table-border);border-right:1px solid var(--table-border);position:sticky;left:90px;cursor:help;z-index:5}}
+th.r:hover{{background:var(--table-row-hover)}}
+th.r span{{color:var(--text-secondary);margin-left:6px;font-weight:normal}}
+td.cap-cell{{position:sticky;left:0;width:80px;min-width:80px;max-width:80px;background:var(--table-bg);border:1px solid var(--table-border);padding:0 6px;text-align:center;cursor:help;z-index:6}}
+td.cap-cell:hover{{background:var(--table-row-hover)}}
 .cap-badge{{display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:2px 6px;border-radius:10px;font-size:10px;font-weight:700;white-space:nowrap}}
 .cap-count{{font-size:11px}}
-.cap-lbl{{opacity:0.75;font-size:9.5px}}
-th.cap-head{{position:sticky;left:0;top:0;width:80px;background:#0b1020;z-index:20;font-size:11px;color:#a5b2e0;text-align:center;padding:8px 4px;vertical-align:bottom;border-bottom:2px solid #2a3566}}
-th.uc-head{{position:sticky;left:90px;top:0;background:#0b1020;z-index:19;font-size:11px;color:#a5b2e0;text-align:left;padding:8px 8px;vertical-align:bottom;border-bottom:2px solid #2a3566}}
-th.c{{height:96px;vertical-align:bottom;position:sticky;top:0;background:#0b1020;cursor:help;z-index:4;border-bottom:2px solid #2a3566}}
-th.c:hover{{background:#151d3b}}
+.cap-lbl{{opacity:0.85;font-size:9.5px}}
+th.cap-head{{position:sticky;left:0;top:45px;width:80px;background:var(--table-header-bg);z-index:20;font-size:11px;color:var(--table-header-text);text-align:center;padding:8px 4px;vertical-align:bottom;border-bottom:2px solid var(--border-active)}}
+th.uc-head{{position:sticky;left:90px;top:45px;background:var(--table-header-bg);z-index:19;font-size:11px;color:var(--table-header-text);text-align:left;padding:8px 8px;vertical-align:bottom;border-bottom:2px solid var(--border-active)}}
+th.c{{height:96px;vertical-align:bottom;position:sticky;top:45px;background:var(--table-header-bg);color:var(--table-header-text);cursor:help;z-index:4;border-bottom:2px solid var(--border-active)}}
+th.c:hover{{background:var(--table-row-hover)}}
 th.c div{{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;padding:4px 0}}
 .view-panel{{display:none}}
 .view-panel.active{{display:block}}
 /* E2E Table */
 .e2e-table{{width:calc(100% - 48px);border-collapse:collapse;margin:0 24px 24px;font-size:12px}}
-.e2e-table th{{background:#10162e;padding:10px 14px;text-align:left;color:#a5b2e0;border-bottom:2px solid #2a3566;position:sticky;top:0;z-index:10}}
-.e2e-table td{{height:auto;padding:8px 12px;border:1px solid #1a2140;background:#10162e;vertical-align:top;width:auto}}
-.e2e-desc{{color:#8a93b8;font-size:11px;margin-top:3px;line-height:1.35}}
-.e2e-row:hover td{{background:#172042}}
-.links-bar{{margin:0 24px 10px;display:flex;gap:16px;font-size:13px}}
-.links-bar a{{color:#4cc9f0;text-decoration:none;font-weight:600}}
-.links-bar a:hover{{text-decoration:underline}}
+.e2e-table th{{background:var(--table-header-bg);padding:10px 14px;text-align:left;color:var(--table-header-text);border-bottom:2px solid var(--border-active);position:sticky;top:45px;z-index:10}}
+.e2e-table td{{height:auto;padding:8px 12px;border:1px solid var(--table-border);background:var(--table-bg);color:var(--text-primary);vertical-align:top;width:auto}}
+.e2e-desc{{color:var(--text-secondary);font-size:11px;margin-top:3px;line-height:1.35}}
+.e2e-row:hover td{{background:var(--table-row-hover)}}
 </style></head><body>
-<h1>NASA Moon to Mars Architecture Traceability Matrix</h1>
+{navbar_html}
+<h1>RACER: Architecture Purpose Traceability Matrix</h1>
 <div class="sub">
-  Multi-tier traceability across Capabilities (NASA 'Functions'), Use Cases, and Objectives.
+  Phase 1 Purpose Architecture: Multi-tier traceability across Capabilities (NASA 'Functions'), Use Cases, and Objectives.
   Hover cells or headers for definitions and mappings.
-</div>
-
-<div class="links-bar">
-  <span>Switch to: <a href="dependency_graph.html">📊 Interactive 3-Column Dependency Graph →</a></span>
 </div>
 
 <div class="stats-bar">
@@ -377,6 +379,7 @@ document.getElementById('matrixSearch').oninput = function(e){{
   }});
 }};
 </script>
+{THEME_TOGGLE_JS}
 </body></html>"""
 
 
@@ -391,34 +394,32 @@ def graph_html(caps, ucs, objs, deps, docs):
         "objs": [{"id": o, "color": occ[item_cat(o)], "doc": docs.get(o, "")} for o in sorted(objs)],
         "edges": deps,
     }
+    navbar_html = render_suite_navbar("graph", "..")
 
-    return f"""<!doctype html><html><head><meta charset="utf-8"><title>Moon to Mars Dependency Graph</title>
-<style>{STYLE}
-canvas{{display:block}}
-#info{{position:fixed;right:24px;top:24px;background:#10162eee;backdrop-filter:blur(10px);
-padding:16px 18px;border-radius:10px;width:380px;max-height:82vh;overflow-y:auto;
-font-size:13px;display:none;border:1px solid #3b487e;box-shadow:0 12px 36px rgba(0,0,0,0.6);line-height:1.45;z-index:100}}
+    return f"""<!doctype html><html><head><meta charset="utf-8"><title>RACER — Architecture Purpose Dendrogram Graph (Phase 1)</title>
+{THEME_HEAD_SNIPPET}
+<style>
+{THEME_CSS}
+{STYLE}
+canvas{{display:block;background:var(--canvas-bg)}}
+#info{{position:fixed;right:24px;top:60px;background:var(--bg-surface);backdrop-filter:blur(12px);
+padding:16px 18px;border-radius:var(--radius-md);width:380px;max-height:82vh;overflow-y:auto;
+font-size:13px;display:none;border:1px solid var(--border-active);box-shadow:var(--shadow-lg);line-height:1.45;z-index:100;color:var(--text-primary)}}
 #info .tag{{display:inline-block;padding:3px 9px;border-radius:4px;font-weight:700;font-size:11px;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.5px}}
-#info .title{{font-size:17px;font-weight:700;color:#fff;margin-bottom:6px}}
-#info .doc{{color:#cdd5f5;background:#0d1226;border-left:3px solid #4cc9f0;padding:8px 10px;border-radius:4px;margin:8px 0;font-size:12px;line-height:1.42}}
-#info .links-header{{font-weight:600;color:#a5b2e0;margin-top:12px;margin-bottom:4px;font-size:11.5px;text-transform:uppercase;letter-spacing:0.5px}}
+#info .title{{font-size:17px;font-weight:700;color:var(--text-primary);margin-bottom:6px}}
+#info .doc{{color:var(--text-secondary);background:var(--bg-surface-elevated);border-left:3px solid var(--accent-cyan);padding:8px 10px;border-radius:4px;margin:8px 0;font-size:12px;line-height:1.42}}
+#info .links-header{{font-weight:600;color:var(--text-secondary);margin-top:12px;margin-bottom:4px;font-size:11.5px;text-transform:uppercase;letter-spacing:0.5px}}
 #info .links-list{{display:flex;flex-wrap:wrap;gap:4px;max-height:140px;overflow-y:auto;padding-right:4px}}
-#info .link-chip{{background:#1c254b;padding:3px 7px;border-radius:4px;font-size:11px;color:#9ec2ff;border:1px solid #2e3c75}}
-.col-labels{{position:sticky;top:0;background:#0b1020f0;backdrop-filter:blur(6px);position:sticky;top:0;height:38px;border-bottom:1px solid #1a2140;font-size:12px;font-weight:700;color:#8a93b8;text-transform:uppercase;letter-spacing:0.8px;z-index:20}}
+#info .link-chip{{background:var(--bg-surface-elevated);padding:3px 7px;border-radius:4px;font-size:11px;color:var(--accent-cyan);border:1px solid var(--border-subtle)}}
+.col-labels{{position:sticky;top:45px;background:var(--bg-surface);backdrop-filter:blur(6px);height:38px;border-bottom:1px solid var(--border-subtle);font-size:12px;font-weight:700;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.8px;z-index:20}}
 .col-header{{position:absolute;top:9px;display:flex;align-items:center;gap:6px}}
-.col-pill{{padding:2px 8px;border-radius:12px;font-size:11px;background:#161f42;color:#4cc9f0}}
-.links-bar{{margin:0 24px 8px;display:flex;gap:16px;font-size:13px}}
-.links-bar a{{color:#4cc9f0;text-decoration:none;font-weight:600}}
-.links-bar a:hover{{text-decoration:underline}}
+.col-pill{{padding:2px 8px;border-radius:12px;font-size:11px;background:var(--accent-cyan-subtle);color:var(--accent-cyan)}}
 </style></head><body>
-<h1>NASA Moon to Mars 3-Tier Dependency Graph</h1>
+{navbar_html}
+<h1>RACER: Architecture Purpose Dendrogram Graph</h1>
 <div class="sub">
-  Interactive tripartite dependency graph across Capabilities (NASA 'Functions'), Use Cases, and Objectives.
+  Phase 1 Purpose Architecture: Interactive tripartite dependency dendrogram across Capabilities (NASA 'Functions'), Use Cases, and Objectives.
   Hover any node or label to trace upstream and downstream paths.
-</div>
-
-<div class="links-bar">
-  <span>Switch to: <a href="traceability_matrix.html">📋 Traceability Matrix with Capabilities Column →</a></span>
 </div>
 
 <div class="controls">
@@ -542,6 +543,8 @@ function draw() {{
   x.clearRect(0, 0, c.width, c.height);
   x.font = '10px Inter, Segoe UI, sans-serif';
 
+  const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+
   let conn = null;
   if (hot) {{
     conn = getConnected(hot);
@@ -555,13 +558,13 @@ function draw() {{
     const isHotEdge = conn && conn.activeEdges.has(key);
 
     if (hot && !isHotEdge) {{
-      x.strokeStyle = 'rgba(100, 120, 180, 0.035)';
+      x.strokeStyle = isLight ? 'rgba(100, 116, 139, 0.04)' : 'rgba(100, 120, 180, 0.035)';
       x.lineWidth = 0.5;
     }} else if (isHotEdge) {{
       x.strokeStyle = A.color;
-      x.lineWidth = 2.2;
+      x.lineWidth = 2.4;
     }} else {{
-      x.strokeStyle = 'rgba(110, 130, 200, 0.12)';
+      x.strokeStyle = isLight ? 'rgba(71, 85, 105, 0.20)' : 'rgba(110, 130, 200, 0.14)';
       x.lineWidth = 0.6;
     }}
 
@@ -589,7 +592,11 @@ function draw() {{
     x.fill();
 
     // Node Text
-    x.fillStyle = (isHot || isMatch) ? '#ffffff' : (isConn ? '#ffffff' : '#b2beea');
+    if (isLight) {{
+      x.fillStyle = (isHot || isMatch) ? '#0f172a' : (isConn ? '#0f172a' : '#475569');
+    }} else {{
+      x.fillStyle = (isHot || isMatch) ? '#ffffff' : (isConn ? '#ffffff' : '#b2beea');
+    }}
     x.font = (isHot || isMatch || isConn) ? 'bold 10.5px Inter, Segoe UI' : '9.5px Inter, Segoe UI';
 
     if (n.type === 'Capability') {{
@@ -606,6 +613,10 @@ function draw() {{
     x.globalAlpha = 1;
   }});
 }}
+
+window.onThemeChanged = function() {{
+  draw();
+}};
 
 c.onmousemove = e => {{
   const r = c.getBoundingClientRect();
@@ -682,7 +693,9 @@ window.onresize = () => {{
 }};
 
 draw();
-</script></body></html>"""
+</script>
+{THEME_TOGGLE_JS}
+</body></html>"""
 
 
 def main():

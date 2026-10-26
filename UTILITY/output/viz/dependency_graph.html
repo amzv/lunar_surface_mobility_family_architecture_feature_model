@@ -1,45 +1,420 @@
-<!doctype html><html><head><meta charset="utf-8"><title>Moon to Mars Dependency Graph</title>
+<!doctype html><html><head><meta charset="utf-8"><title>RACER — Architecture Purpose Dendrogram Graph (Phase 1)</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    (function() {
+      const savedTheme = localStorage.getItem('smfa-theme');
+      if (savedTheme === 'light' || (!savedTheme && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches)) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+
 <style>
-body{margin:0;background:#0b1020;color:#e6e9f5;font-family:Inter,Segoe UI,sans-serif;-webkit-font-smoothing:antialiased}
-h1{font-weight:600;margin:0;padding:18px 24px 4px;font-size:22px;letter-spacing:-0.3px}
-.sub{padding:0 24px 12px;color:#8a93b8;font-size:13.5px;line-height:1.5}
+
+/* ==========================================================================
+   Surface Mobility Architecture — Unified Design System & Tokens
+   ========================================================================== */
+
+:root {
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', Consolas, Monaco, monospace;
+
+  /* Theme Tokens: Default NASA Deep Space Dark */
+  --bg-primary: #0a0e1a;
+  --bg-surface: #10162a;
+  --bg-surface-elevated: #161f3a;
+  --bg-surface-hover: #1c2748;
+  --bg-active: #24335c;
+  --border-subtle: #1e2a4a;
+  --border-active: #2f4374;
+  --border-highlight: #38bdf8;
+  
+  --text-primary: #e6edf8;
+  --text-secondary: #94a3b8;
+  --text-tertiary: #64748b;
+  --text-inverse: #0a0e1a;
+  
+  --accent-cyan: #38bdf8;
+  --accent-cyan-subtle: rgba(56, 189, 248, 0.14);
+  --accent-purple: #c084fc;
+  --accent-purple-subtle: rgba(192, 132, 252, 0.14);
+  --accent-emerald: #34d399;
+  --accent-emerald-subtle: rgba(52, 211, 153, 0.14);
+  --accent-amber: #fbbf24;
+  --accent-amber-subtle: rgba(251, 191, 36, 0.14);
+  --accent-rose: #f87171;
+  --accent-rose-subtle: rgba(248, 113, 113, 0.14);
+  --accent-blue: #60a5fa;
+  --accent-blue-subtle: rgba(96, 165, 250, 0.14);
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.65);
+
+  --header-bg: linear-gradient(180deg, #131b34 0%, #0d1222 100%);
+  --nav-bar-bg: #0b1022;
+  --nav-bar-border: #1c2646;
+  --nav-tab-active-bg: #1c274c;
+  --nav-tab-active-color: #ffffff;
+  
+  --table-bg: #10162e;
+  --table-border: #1a2140;
+  --table-header-bg: #0b1020;
+  --table-header-text: #a5b2e0;
+  --table-row-hover: #172042;
+  --matrix-cell-empty: #0e142b;
+  --matrix-cell-border: #182042;
+  --matrix-active-gradient: linear-gradient(135deg, #38bdf8, #ec4899);
+  
+  --input-bg: #10162e;
+  --input-border: #2a3566;
+  --input-focus: #38bdf8;
+  --tab-bg: #10162e;
+  --tab-btn-active: #1d274e;
+  --tooltip-bg: #121933;
+  --canvas-bg: #0a0e1a;
+  
+  --graph-node-text-dim: #b2beea;
+  --graph-node-text-hot: #ffffff;
+  --graph-edge-idle: rgba(110, 130, 200, 0.14);
+  --graph-edge-dim: rgba(100, 120, 180, 0.035);
+}
+
+[data-theme="light"] {
+  /* Theme Tokens: Clean Technical Paper Light Mode */
+  --bg-primary: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-surface-elevated: #f1f5f9;
+  --bg-surface-hover: #e2e8f0;
+  --bg-active: #e2e8f0;
+  --border-subtle: #cbd5e1;
+  --border-active: #94a3b8;
+  --border-highlight: #0284c7;
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-tertiary: #64748b;
+  --text-inverse: #ffffff;
+
+  --accent-cyan: #0284c7;
+  --accent-cyan-subtle: rgba(2, 132, 199, 0.12);
+  --accent-purple: #9333ea;
+  --accent-purple-subtle: rgba(147, 51, 234, 0.12);
+  --accent-emerald: #059669;
+  --accent-emerald-subtle: rgba(5, 150, 105, 0.12);
+  --accent-amber: #d97706;
+  --accent-amber-subtle: rgba(217, 119, 6, 0.12);
+  --accent-rose: #e11d48;
+  --accent-rose-subtle: rgba(225, 29, 72, 0.12);
+  --accent-blue: #2563eb;
+  --accent-blue-subtle: rgba(37, 99, 235, 0.12);
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.12);
+
+  --header-bg: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  --nav-bar-bg: #ffffff;
+  --nav-bar-border: #cbd5e1;
+  --nav-tab-active-bg: #0f172a;
+  --nav-tab-active-color: #ffffff;
+
+  --table-bg: #ffffff;
+  --table-border: #e2e8f0;
+  --table-header-bg: #f1f5f9;
+  --table-header-text: #1e293b;
+  --table-row-hover: #f8fafc;
+  --matrix-cell-empty: #f8fafc;
+  --matrix-cell-border: #e2e8f0;
+  --matrix-active-gradient: linear-gradient(135deg, #0284c7, #db2777);
+
+  --input-bg: #ffffff;
+  --input-border: #cbd5e1;
+  --input-focus: #0284c7;
+  --tab-bg: #f1f5f9;
+  --tab-btn-active: #ffffff;
+  --tooltip-bg: #ffffff;
+  --canvas-bg: #f8fafc;
+
+  --graph-node-text-dim: #475569;
+  --graph-node-text-hot: #0f172a;
+  --graph-edge-idle: rgba(71, 85, 105, 0.18);
+  --graph-edge-dim: rgba(71, 85, 105, 0.04);
+}
+
+/* Base resets & typography */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* ==========================================================================
+   Suite Top Navigation Bar
+   ========================================================================== */
+.smfa-suite-nav {
+  background: var(--nav-bar-bg);
+  border-bottom: 1px solid var(--nav-bar-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 24px;
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-sm);
+  transition: all 0.25s ease;
+}
+
+.smfa-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--text-primary);
+}
+
+.smfa-brand-logo {
+  padding: 0 9px;
+  height: 28px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #0284c7 0%, #38bdf8 45%, #9333ea 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: 0.8px;
+  box-shadow: 0 2px 8px rgba(56, 189, 248, 0.35);
+}
+
+.smfa-brand-title {
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 0.2px;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.smfa-brand-title span {
+  color: var(--text-secondary);
+  font-weight: 400;
+  font-size: 11px;
+  letter-spacing: normal;
+}
+
+/* Phase Grouped Tabs */
+.smfa-suite-groups {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.smfa-nav-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg-surface-elevated);
+  padding: 3px 6px 3px 10px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-sm);
+}
+
+.smfa-group-label {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--accent-cyan);
+  white-space: nowrap;
+}
+
+.smfa-nav-group:nth-child(3) .smfa-group-label {
+  color: var(--accent-purple);
+}
+
+.smfa-group-tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.smfa-tab-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 11.5px;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--text-secondary);
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.smfa-tab-link:hover {
+  color: var(--text-primary);
+  background: var(--bg-surface-hover);
+}
+
+.smfa-tab-link.active {
+  background: var(--nav-tab-active-bg);
+  color: var(--nav-tab-active-color);
+  box-shadow: var(--shadow-sm);
+}
+
+.smfa-group-divider {
+  width: 1px;
+  height: 22px;
+  background: var(--border-subtle);
+}
+
+.smfa-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.smfa-theme-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  padding: 6px 12px;
+  border-radius: var(--radius-md);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+.smfa-theme-btn:hover {
+  background: var(--bg-surface-hover);
+  border-color: var(--border-active);
+}
+
+.smfa-badge-link {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  background: var(--accent-cyan-subtle);
+  color: var(--accent-cyan);
+  border: 1px solid var(--border-subtle);
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.smfa-badge-link:hover {
+  background: var(--accent-cyan);
+  color: var(--text-inverse);
+}
+
+
+h1{font-weight:700;margin:0;padding:18px 24px 4px;font-size:22px;letter-spacing:-0.3px;color:var(--text-primary)}
+.sub{padding:0 24px 14px;color:var(--text-secondary);font-size:13.5px;line-height:1.5}
 .stats-bar{display:flex;flex-wrap:wrap;gap:12px;margin:0 24px 16px}
-.stat-card{background:#10162e;border:1px solid #1f2a52;padding:10px 16px;border-radius:8px;font-size:12.5px;display:flex;align-items:center;gap:8px}
-.stat-val{font-size:16px;font-weight:700;color:#4cc9f0}
-.stat-lbl{color:#8a93b8}
+.stat-card{background:var(--bg-surface);border:1px solid var(--border-subtle);padding:10px 16px;border-radius:var(--radius-sm);font-size:12.5px;display:flex;align-items:center;gap:8px;box-shadow:var(--shadow-sm);transition:all 0.2s ease}
+.stat-val{font-size:16px;font-weight:700;color:var(--accent-cyan)}
+.stat-lbl{color:var(--text-secondary)}
 .controls{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:0 24px 14px}
-input{padding:8px 14px;background:#10162e;color:#fff;border:1px solid #2a3566;border-radius:6px;width:320px;font-size:13px;transition:border-color 0.2s}
-input:focus{outline:none;border-color:#4cc9f0;box-shadow:0 0 0 2px rgba(76,201,240,0.15)}
-.tab-btns{display:flex;gap:4px;background:#10162e;padding:4px;border-radius:8px;border:1px solid #1f2a52}
-.tab-btn{background:transparent;border:none;color:#8a93b8;padding:6px 14px;border-radius:6px;font-size:12.5px;font-weight:600;cursor:pointer;transition:all 0.2s}
-.tab-btn.active{background:#1d274e;color:#fff;box-shadow:0 2px 8px rgba(0,0,0,0.3)}
-.tab-btn:hover:not(.active){color:#e6e9f5}
+input{padding:8px 14px;background:var(--input-bg);color:var(--text-primary);border:1px solid var(--input-border);border-radius:var(--radius-sm);width:320px;font-size:13px;font-family:var(--font-sans);transition:border-color 0.2s,box-shadow 0.2s}
+input:focus{outline:none;border-color:var(--input-focus);box-shadow:0 0 0 2px var(--accent-cyan-subtle)}
+.tab-btns{display:flex;gap:4px;background:var(--bg-surface-elevated);padding:4px;border-radius:var(--radius-md);border:1px solid var(--border-subtle)}
+.tab-btn{background:transparent;border:none;color:var(--text-secondary);padding:6px 14px;border-radius:var(--radius-sm);font-size:12.5px;font-weight:600;cursor:pointer;transition:all 0.2s ease}
+.tab-btn.active{background:var(--nav-tab-active-bg);color:var(--nav-tab-active-color);box-shadow:var(--shadow-sm)}
+.tab-btn:hover:not(.active){color:var(--text-primary)}
 
-canvas{display:block}
-#info{position:fixed;right:24px;top:24px;background:#10162eee;backdrop-filter:blur(10px);
-padding:16px 18px;border-radius:10px;width:380px;max-height:82vh;overflow-y:auto;
-font-size:13px;display:none;border:1px solid #3b487e;box-shadow:0 12px 36px rgba(0,0,0,0.6);line-height:1.45;z-index:100}
+canvas{display:block;background:var(--canvas-bg)}
+#info{position:fixed;right:24px;top:60px;background:var(--bg-surface);backdrop-filter:blur(12px);
+padding:16px 18px;border-radius:var(--radius-md);width:380px;max-height:82vh;overflow-y:auto;
+font-size:13px;display:none;border:1px solid var(--border-active);box-shadow:var(--shadow-lg);line-height:1.45;z-index:100;color:var(--text-primary)}
 #info .tag{display:inline-block;padding:3px 9px;border-radius:4px;font-weight:700;font-size:11px;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.5px}
-#info .title{font-size:17px;font-weight:700;color:#fff;margin-bottom:6px}
-#info .doc{color:#cdd5f5;background:#0d1226;border-left:3px solid #4cc9f0;padding:8px 10px;border-radius:4px;margin:8px 0;font-size:12px;line-height:1.42}
-#info .links-header{font-weight:600;color:#a5b2e0;margin-top:12px;margin-bottom:4px;font-size:11.5px;text-transform:uppercase;letter-spacing:0.5px}
+#info .title{font-size:17px;font-weight:700;color:var(--text-primary);margin-bottom:6px}
+#info .doc{color:var(--text-secondary);background:var(--bg-surface-elevated);border-left:3px solid var(--accent-cyan);padding:8px 10px;border-radius:4px;margin:8px 0;font-size:12px;line-height:1.42}
+#info .links-header{font-weight:600;color:var(--text-secondary);margin-top:12px;margin-bottom:4px;font-size:11.5px;text-transform:uppercase;letter-spacing:0.5px}
 #info .links-list{display:flex;flex-wrap:wrap;gap:4px;max-height:140px;overflow-y:auto;padding-right:4px}
-#info .link-chip{background:#1c254b;padding:3px 7px;border-radius:4px;font-size:11px;color:#9ec2ff;border:1px solid #2e3c75}
-.col-labels{position:sticky;top:0;background:#0b1020f0;backdrop-filter:blur(6px);position:sticky;top:0;height:38px;border-bottom:1px solid #1a2140;font-size:12px;font-weight:700;color:#8a93b8;text-transform:uppercase;letter-spacing:0.8px;z-index:20}
+#info .link-chip{background:var(--bg-surface-elevated);padding:3px 7px;border-radius:4px;font-size:11px;color:var(--accent-cyan);border:1px solid var(--border-subtle)}
+.col-labels{position:sticky;top:45px;background:var(--bg-surface);backdrop-filter:blur(6px);height:38px;border-bottom:1px solid var(--border-subtle);font-size:12px;font-weight:700;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.8px;z-index:20}
 .col-header{position:absolute;top:9px;display:flex;align-items:center;gap:6px}
-.col-pill{padding:2px 8px;border-radius:12px;font-size:11px;background:#161f42;color:#4cc9f0}
-.links-bar{margin:0 24px 8px;display:flex;gap:16px;font-size:13px}
-.links-bar a{color:#4cc9f0;text-decoration:none;font-weight:600}
-.links-bar a:hover{text-decoration:underline}
+.col-pill{padding:2px 8px;border-radius:12px;font-size:11px;background:var(--accent-cyan-subtle);color:var(--accent-cyan)}
 </style></head><body>
-<h1>NASA Moon to Mars 3-Tier Dependency Graph</h1>
-<div class="sub">
-  Interactive tripartite dependency graph across Capabilities (NASA 'Functions'), Use Cases, and Objectives.
-  Hover any node or label to trace upstream and downstream paths.
-</div>
 
-<div class="links-bar">
-  <span>Switch to: <a href="traceability_matrix.html">📋 Traceability Matrix with Capabilities Column →</a></span>
+<nav class="smfa-suite-nav" aria-label="RACER Suite Navigation">
+  <a href="traceability_matrix.html" class="smfa-brand">
+    <div class="smfa-brand-logo">RACER</div>
+    <div class="smfa-brand-title">
+      RACER
+      <span>Rover Architecture &amp; Commonality Engineering Resource</span>
+    </div>
+  </a>
+
+  <div class="smfa-suite-groups">
+    <!-- Category 1: Phase 1 — Architecture Purpose -->
+    <div class="smfa-nav-group" title="Phase 1: Architecture Purpose &amp; Capabilities">
+      <span class="smfa-group-label">Phase 1: Purpose</span>
+      <div class="smfa-group-tabs">
+        <a href="traceability_matrix.html" class="smfa-tab-link" title="Traceability Matrix: Capabilities × Use Cases × Objectives">
+          <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 3h18v18H3V3zm6 0v18M15 3v18M3 9h18M3 15h18"></path></svg>
+          Traceability Matrix
+        </a>
+        <a href="dependency_graph.html" class="smfa-tab-link active" title="Interactive Tripartite Dependency Dendrogram">
+          <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="5" cy="6" r="3"></circle><circle cx="19" cy="6" r="3"></circle><circle cx="12" cy="18" r="3"></circle><path d="M5 9v3a3 3 0 003 3h4m7-6v3a3 3 0 01-3 3h-4"></path></svg>
+          Dendrogram Graph
+        </a>
+      </div>
+    </div>
+
+    <div class="smfa-group-divider"></div>
+
+    <!-- Category 2: Phase 2 — Operational Architecture -->
+    <div class="smfa-nav-group" title="Phase 2: Operational Architecture Traceability">
+      <span class="smfa-group-label">Phase 2: Operations</span>
+      <div class="smfa-group-tabs">
+        <a href="../traceability_report.html" class="smfa-tab-link" title="Operations Traceability: Variant Scenarios ↔ Purpose &amp; Capabilities">
+          <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+          Operations Traceability
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="smfa-nav-actions">
+    <button id="smfaThemeBtn" class="smfa-theme-btn" onclick="toggleTheme()" title="Toggle Dark/Light Mode">
+      <span>☀️ Light Mode</span>
+    </button>
+    <a href="https://gitlab.com/nomograph/sysml" target="_blank" rel="noopener noreferrer" class="smfa-badge-link" title="SysML v2 CLI &amp; Knowledge Graph by Nomograph Labs">
+      Nomograph SysML ↗
+    </a>
+  </div>
+</nav>
+
+<h1>RACER: Architecture Purpose Dendrogram Graph</h1>
+<div class="sub">
+  Phase 1 Purpose Architecture: Interactive tripartite dependency dendrogram across Capabilities (NASA 'Functions'), Use Cases, and Objectives.
+  Hover any node or label to trace upstream and downstream paths.
 </div>
 
 <div class="controls">
@@ -163,6 +538,8 @@ function draw() {
   x.clearRect(0, 0, c.width, c.height);
   x.font = '10px Inter, Segoe UI, sans-serif';
 
+  const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+
   let conn = null;
   if (hot) {
     conn = getConnected(hot);
@@ -176,13 +553,13 @@ function draw() {
     const isHotEdge = conn && conn.activeEdges.has(key);
 
     if (hot && !isHotEdge) {
-      x.strokeStyle = 'rgba(100, 120, 180, 0.035)';
+      x.strokeStyle = isLight ? 'rgba(100, 116, 139, 0.04)' : 'rgba(100, 120, 180, 0.035)';
       x.lineWidth = 0.5;
     } else if (isHotEdge) {
       x.strokeStyle = A.color;
-      x.lineWidth = 2.2;
+      x.lineWidth = 2.4;
     } else {
-      x.strokeStyle = 'rgba(110, 130, 200, 0.12)';
+      x.strokeStyle = isLight ? 'rgba(71, 85, 105, 0.20)' : 'rgba(110, 130, 200, 0.14)';
       x.lineWidth = 0.6;
     }
 
@@ -210,7 +587,11 @@ function draw() {
     x.fill();
 
     // Node Text
-    x.fillStyle = (isHot || isMatch) ? '#ffffff' : (isConn ? '#ffffff' : '#b2beea');
+    if (isLight) {
+      x.fillStyle = (isHot || isMatch) ? '#0f172a' : (isConn ? '#0f172a' : '#475569');
+    } else {
+      x.fillStyle = (isHot || isMatch) ? '#ffffff' : (isConn ? '#ffffff' : '#b2beea');
+    }
     x.font = (isHot || isMatch || isConn) ? 'bold 10.5px Inter, Segoe UI' : '9.5px Inter, Segoe UI';
 
     if (n.type === 'Capability') {
@@ -227,6 +608,10 @@ function draw() {
     x.globalAlpha = 1;
   });
 }
+
+window.onThemeChanged = function() {
+  draw();
+};
 
 c.onmousemove = e => {
   const r = c.getBoundingClientRect();
@@ -303,4 +688,37 @@ window.onresize = () => {
 };
 
 draw();
-</script></body></html>
+</script>
+
+<script>
+  function toggleTheme() {
+    const root = document.documentElement;
+    const current = root.getAttribute('data-theme') || 'dark';
+    const next = current === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    localStorage.setItem('smfa-theme', next);
+    updateThemeButtonText(next);
+    if (typeof window.onThemeChanged === 'function') {
+      window.onThemeChanged(next);
+    }
+  }
+
+  function updateThemeButtonText(theme) {
+    const btn = document.getElementById('smfaThemeBtn');
+    if (!btn) return;
+    if (theme === 'light') {
+      btn.innerHTML = '<span>🌙 Dark Mode</span>';
+      btn.setAttribute('title', 'Switch to NASA Deep Space Dark Mode');
+    } else {
+      btn.innerHTML = '<span>☀️ Light Mode</span>';
+      btn.setAttribute('title', 'Switch to Clean Technical Light Mode');
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const current = document.documentElement.getAttribute('data-theme') || 'dark';
+    updateThemeButtonText(current);
+  });
+</script>
+
+</body></html>
