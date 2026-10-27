@@ -53,8 +53,8 @@ Assess whether each delineated function is:
 
 ### Step 4: Model the PLEML Feature Tree & Constraints
 Using the constructs defined in `Auxiliary_Models/PLEML.sysml`:
-1. Define a `FeatureTree` or extend existing functional feature trees.
-2. Group related functions under feature nodes typed by `Feature`.
+1. Define a `#featureTree` occurrence (typed by `FeatureTree`) or extend existing functional feature trees.
+2. Group related functions under feature nodes prefixed by `#feature` (typed by `Feature`).
 3. Apply `assert constraint : XORConstraint` to declare mutually exclusive functional options.
 4. Apply `assert constraint : RequiresConstraint` to declare functional prerequisites.
 5. Set `bindingTime` (`LifeCycleKind::Development`, `LifeCycleKind::Production`, or `LifeCycleKind::Operation`).
@@ -63,14 +63,13 @@ Using the constructs defined in `Auxiliary_Models/PLEML.sysml`:
 Organize functional models under `Product Line/Functional/`:
 1. **`FunctionalDefinitions.sysml`**: Define reusable `action def` elements specifying input/output parameters and internal action flows.
 2. **`SubArchitectureFunctional.sysml`**:
-   - Define `variation action def` or `variation action` variation points.
-   - Define `variant action` alternatives.
-   - Annotate functional elements with `@<FB> FeatureBinding` metadata referencing corresponding PLEML features.
+   - Define `variation action def` variation points and `variant action` alternatives.
+   - Annotate functional elements with `@FB FeatureBinding` metadata referencing corresponding PLEML features.
 
 ### Step 6: Validation
 Validate all created or modified SysML v2 files with the project validator using the configured Python environment:
 ```powershell
-& 'C:\Users\amzv3\AppData\Local\anaconda3\envs\chrono_test\python.exe' UTILITY/validate_model.py <path_to_sysml_file>
+& 'C:\Users\amzv3\AppData\Local\anaconda3\envs\chrono_test\python.exe' UTILITY/scripts/validate_model.py --repo-path . --target-package <PackageNameOrPath>
 ```
 Verify that validation passes with zero errors before concluding.
 
@@ -80,18 +79,17 @@ Verify that validation passes with zero errors before concluding.
 
 ### Pattern A: PLEML Feature Tree with Constraints
 ```sysml
-package FunctionalFeatureModel {
+package AnimalFunctionalFeatureModel {
     private import PLEML::*;
 
-    @<featureTree>
-    occurrence functionalFeatureTree : FeatureTree {
+    #featureTree occurrence functionalFeatureTree : FeatureTree {
 
-        @<feature> occurrence coreMobilityFeature : Feature;
+        #feature occurrence coreMobilityFeature : Feature;
 
-        @<feature> occurrence mobilityModeFeature : Feature {
-            @<feature> occurrence terrestrialMode : Feature;
-            @<feature> occurrence aerialMode : Feature;
-            @<feature> occurrence aquaticMode : Feature;
+        #feature occurrence mobilityModeFeature : Feature {
+            #feature occurrence terrestrialMode : Feature;
+            #feature occurrence aerialMode : Feature;
+            #feature occurrence aquaticMode : Feature;
 
             assert constraint mobilityModeXOR : XORConstraint {
                 in owningFeature = that;
@@ -99,9 +97,9 @@ package FunctionalFeatureModel {
             }
         }
 
-        @<feature> occurrence materialProcessingFeature : Feature {
-            @<feature> occurrence shearingProcessing : Feature;
-            @<feature> occurrence grindingProcessing : Feature;
+        #feature occurrence foodProcessingFeature : Feature {
+            #feature occurrence shearingProcessing : Feature;
+            #feature occurrence grindingProcessing : Feature;
 
             assert constraint processingXOR : XORConstraint {
                 in owningFeature = that;
@@ -109,22 +107,23 @@ package FunctionalFeatureModel {
             }
         }
 
-        @<feature> occurrence specializedAssimilationFeature : Feature {
-            @<feature> occurrence ruminantAssimilation : Feature;
+        #feature occurrence specializedAssimilationFeature : Feature {
+            #feature occurrence ruminantAssimilation : Feature;
 
             assert constraint ruminantRequiresGrinding : RequiresConstraint {
                 in owningFeature = ruminantAssimilation;
-                in requiredFeatures = (materialProcessingFeature.grindingProcessing);
+                in requiredFeatures = (foodProcessingFeature.grindingProcessing);
             }
         }
     }
 }
 ```
 
-### Pattern B: SysML v2 Functional Variation Points
+### Pattern B: SysML v2 Functional Variation Points with Feature Bindings
 ```sysml
-package FunctionalDefinitions {
+package AnimalFunctionalDefinitions {
     private import PLEML::*;
+    private import AnimalFunctionalFeatureModel::*;
 
     action def ProvideMobility {
         in targetLocation : ScalarValues::String;
@@ -135,26 +134,34 @@ package FunctionalDefinitions {
     action def AquaticSwimming :> ProvideMobility;
 
     variation action def MobilityVariationPoint {
+        @FB { featureName = "terrestrialMode"; featureModel = "AnimalFunctionalFeatureModel"; }
         variant action terrestrial : TerrestrialLocomotion;
+
+        @FB { featureName = "aerialMode"; featureModel = "AnimalFunctionalFeatureModel"; }
         variant action aerial : AerialFlight;
+
+        @FB { featureName = "aquaticMode"; featureModel = "AnimalFunctionalFeatureModel"; }
         variant action aquatic : AquaticSwimming;
     }
 
-    action def ProcessMaterial {
+    action def ProcessFood {
         in rawItem : ScalarValues::String;
     }
 
-    action def ShearingAction :> ProcessMaterial;
-    action def GrindingAction :> ProcessMaterial;
+    action def ShearingAction :> ProcessFood;
+    action def GrindingAction :> ProcessFood;
 
-    variation action def MaterialProcessingVariationPoint {
+    variation action def FoodProcessingVariationPoint {
+        @FB { featureName = "shearingProcessing"; featureModel = "AnimalFunctionalFeatureModel"; }
         variant action shearing : ShearingAction;
+
+        @FB { featureName = "grindingProcessing"; featureModel = "AnimalFunctionalFeatureModel"; }
         variant action grinding : GrindingAction;
     }
 
     action def RealizeSurvivalOperation {
-        then variation action mobility : MobilityVariationPoint;
-        then variation action process : MaterialProcessingVariationPoint;
+        action mobility : MobilityVariationPoint;
+        then action process : FoodProcessingVariationPoint;
     }
 }
 ```

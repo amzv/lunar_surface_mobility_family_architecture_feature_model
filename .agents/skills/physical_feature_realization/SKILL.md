@@ -42,9 +42,9 @@ For each function, determine the alternative physical structures that can realiz
 
 ### Step 3: Define the Physical PLEML Feature Tree
 Using `PLEML.sysml`:
-1. Define a physical `FeatureTree` (e.g., `occurrence physicalFeatureTree : FeatureTree`).
+1. Define a physical `FeatureTree` using `#featureTree occurrence physicalFeatureTree : FeatureTree`.
 2. Group physical features by physical system / organ category (e.g., `locomotionOrganFeature`, `masticationOrganFeature`).
-3. Model realization alternatives as child features annotated with `@<feature>`.
+3. Model realization alternatives as child features annotated with `#feature`.
 4. Apply `assert constraint : XORConstraint` to declare mutually exclusive physical alternatives when applicable:
    ```sysml
    assert constraint locomotionOrganXOR : XORConstraint {
@@ -66,16 +66,16 @@ Define lean `part def` components representing each physical structure:
 ### Step 5: Define Physical Variation Points & Feature Bindings
 1. Define `variation part def` elements representing the variation points in the physical architecture.
 2. Declare `variant part` elements for each realization alternative.
-3. Bind each variant part to its corresponding PLEML feature using the `@<FB> FeatureBinding` metadata annotation:
+3. Bind each variant part to its corresponding PLEML feature using the `@FB FeatureBinding` metadata annotation:
    ```sysml
    variation part def LocomotionOrganVariationPoint {
-       @<FB> { featureName = "legsRealization"; featureModel = "AnimalPhysicalFeatureModel"; }
+       @FB { featureName = "legsRealization"; featureModel = "AnimalPhysicalFeatureModel"; }
        variant part legs : Leg;
 
-       @<FB> { featureName = "finsRealization"; featureModel = "AnimalPhysicalFeatureModel"; }
+       @FB { featureName = "finsRealization"; featureModel = "AnimalPhysicalFeatureModel"; }
        variant part fins : Fin;
 
-       @<FB> { featureName = "wingsRealization"; featureModel = "AnimalPhysicalFeatureModel"; }
+       @FB { featureName = "wingsRealization"; featureModel = "AnimalPhysicalFeatureModel"; }
        variant part wings : Wing;
    }
    ```
@@ -83,7 +83,7 @@ Define lean `part def` components representing each physical structure:
 ### Step 6: Validation
 Validate all created or modified SysML v2 files using the configured Python environment:
 ```powershell
-& 'C:\Users\amzv3\AppData\Local\anaconda3\envs\chrono_test\python.exe' UTILITY/scripts/validate_model.py <path_to_sysml_file>
+& 'C:\Users\amzv3\AppData\Local\anaconda3\envs\chrono_test\python.exe' UTILITY/scripts/validate_model.py --repo-path . --target-package <PackageNameOrPath>
 ```
 Verify that validation passes with zero errors before concluding.
 
@@ -96,13 +96,12 @@ Verify that validation passes with zero errors before concluding.
 package AnimalPhysicalFeatureModel {
     private import PLEML::*;
 
-    @<featureTree>
-    occurrence physicalFeatureTree : FeatureTree {
+    #featureTree occurrence physicalFeatureTree : FeatureTree {
 
-        @<feature> occurrence locomotionOrganFeature : Feature {
-            @<feature> occurrence legsRealization : Feature;
-            @<feature> occurrence finsRealization : Feature;
-            @<feature> occurrence wingsRealization : Feature;
+        #feature occurrence locomotionOrganFeature : Feature {
+            #feature occurrence legsRealization : Feature;
+            #feature occurrence finsRealization : Feature;
+            #feature occurrence wingsRealization : Feature;
 
             assert constraint locomotionOrganXOR : XORConstraint {
                 in owningFeature = that;
@@ -110,9 +109,9 @@ package AnimalPhysicalFeatureModel {
             }
         }
 
-        @<feature> occurrence foodProcessingOrganFeature : Feature {
-            @<feature> occurrence teethRealization : Feature;
-            @<feature> occurrence beakRealization : Feature;
+        #feature occurrence foodProcessingOrganFeature : Feature {
+            #feature occurrence teethRealization : Feature;
+            #feature occurrence beakRealization : Feature;
 
             assert constraint foodProcessingOrganXOR : XORConstraint {
                 in owningFeature = that;
@@ -152,7 +151,7 @@ package AnimalPhysicalDefinitions {
 }
 ```
 
-### Pattern C: Physical Variation Points with `@<FB>` Feature Bindings
+### Pattern C: Physical Variation Points with `@FB` Feature Bindings
 ```sysml
 package AnimalPhysicalVariability {
     private import PLEML::*;
@@ -160,27 +159,27 @@ package AnimalPhysicalVariability {
     private import AnimalPhysicalFeatureModel::*;
 
     variation part def LocomotionOrganVariationPoint {
-        @<FB> { featureName = "legsRealization"; featureModel = "AnimalPhysicalFeatureModel"; }
+        @FB { featureName = "legsRealization"; featureModel = "AnimalPhysicalFeatureModel"; }
         variant part legs : Leg;
 
-        @<FB> { featureName = "finsRealization"; featureModel = "AnimalPhysicalFeatureModel"; }
+        @FB { featureName = "finsRealization"; featureModel = "AnimalPhysicalFeatureModel"; }
         variant part fins : Fin;
 
-        @<FB> { featureName = "wingsRealization"; featureModel = "AnimalPhysicalFeatureModel"; }
+        @FB { featureName = "wingsRealization"; featureModel = "AnimalPhysicalFeatureModel"; }
         variant part wings : Wing;
     }
 
     variation part def FoodProcessingOrganVariationPoint {
-        @<FB> { featureName = "teethRealization"; featureModel = "AnimalPhysicalFeatureModel"; }
+        @FB { featureName = "teethRealization"; featureModel = "AnimalPhysicalFeatureModel"; }
         variant part teeth : Teeth;
 
-        @<FB> { featureName = "beakRealization"; featureModel = "AnimalPhysicalFeatureModel"; }
+        @FB { featureName = "beakRealization"; featureModel = "AnimalPhysicalFeatureModel"; }
         variant part beak : Beak;
     }
 
     part def AnimalBody {
-        variation part locomotionOrgan : LocomotionOrganVariationPoint;
-        variation part feedingOrgan : FoodProcessingOrganVariationPoint;
+        part locomotionOrgan : LocomotionOrganVariationPoint;
+        part feedingOrgan : FoodProcessingOrganVariationPoint;
     }
 }
 ```
