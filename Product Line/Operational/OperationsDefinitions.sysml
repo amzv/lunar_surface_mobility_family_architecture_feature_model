@@ -9,6 +9,7 @@ package OperationsDefinitions {
     private import ScalarValues::*;
     private import ISQ::*;
     private import SI::*;
+    private import functional_features::*;
 
     item def ExplorationSite {
         doc /* Designated scientific exploration site on the lunar surface. */
@@ -25,7 +26,14 @@ package OperationsDefinitions {
 
 
     use case def BasicCrewedScientificTraverse :> OperationalScenario {        
-        subject crewedVehicle : VehicleMember;
+        subject crewedVehicle : VehicleMember {
+            perform action sortieMobility : functional_features::ExecuteLocalSortieMobility;
+            perform action crewPiloting : functional_features::NavigateViaCrewManualPiloting;
+            perform action autonomousWayfinding : functional_features::NavigateViaAutonomousWayfinding;
+            perform action evaSupport : functional_features::SupportUnpressurizedCrewEVA;
+            perform action surfaceSampling : functional_features::CollectSurfaceGeologicalSamples;
+            perform action stepAccess : functional_features::IngressEgressUnpressurizedStation;
+        }
         actor astronaut : Controller;
   
 
@@ -98,7 +106,13 @@ package OperationsDefinitions {
 
     use case def BasicCrewedUtilityTraverse :> OperationalScenario{
 
-        subject crewedVehicle : VehicleMember;
+        subject crewedVehicle : VehicleMember {
+            perform action sortieMobility : functional_features::ExecuteLocalSortieMobility;
+            perform action autonomousWayfinding : functional_features::NavigateViaAutonomousWayfinding;
+            perform action evaSupport : functional_features::SupportUnpressurizedCrewEVA;
+            perform action palletHandling : functional_features::TransferAndStowPalletizedCargo;
+            perform action stepAccess : functional_features::IngressEgressUnpressurizedStation;
+        }
         actor astronaut : Controller;
 
         satisfy SubArchitecturePurpose::MobilitySubArchitecture.'TH-03 L' {
@@ -160,7 +174,17 @@ package OperationsDefinitions {
 
     use case def ExtendedCrewedScientificTraverse :> OperationalScenario {
 
-        subject crewedVehicle : VehicleMember;
+        subject crewedVehicle : VehicleMember {
+            perform action regionalMobility : functional_features::ExecuteRegionalHabitationMobility;
+            perform action psrMobility : functional_features::ExecuteExtremeColdPSRMobility;
+            perform action crewPiloting : functional_features::NavigateViaCrewManualPiloting;
+            perform action autonomousWayfinding : functional_features::NavigateViaAutonomousWayfinding;
+            perform action cabinECLSS : functional_features::SustainPressurizedCabinHabitation;
+            perform action surfaceSampling : functional_features::CollectSurfaceGeologicalSamples;
+            perform action cryoPreservation : functional_features::PreserveCryogenicVolatileSamples;
+            perform action onboardLabTriage : functional_features::TriageAndAnalyzeSamplesInOnboardLab;
+            perform action airlockAccess : functional_features::IngressEgressPressurizedAirlockSuitport;
+        }
         actor astronaut : Controller;
 
         satisfy SubArchitecturePurpose::MobilitySubArchitecture.'AS-01 LM' {
@@ -354,7 +378,13 @@ package OperationsDefinitions {
     }
 
     use case def BasicLogisticsTransport :> OperationalScenario {
-        subject uncrewedVehicle : VehicleMember;
+        subject uncrewedVehicle : VehicleMember {
+            perform action haulageMobility : functional_features::ExecuteHeavyCargoHaulageMobility;
+            perform action autonomousWayfinding : functional_features::NavigateViaAutonomousWayfinding;
+            perform action teleoperation : functional_features::NavigateViaRemoteTeleoperation;
+            perform action palletHandling : functional_features::TransferAndStowPalletizedCargo;
+            perform action heavyAssetOffloading : functional_features::OffloadHeavyAssetAndConnectUmbilicals;
+        }
         actor autonomousOps : Controller;
         
         satisfy SubArchitecturePurpose::MobilitySubArchitecture.'TH-03 L' {
@@ -501,7 +531,12 @@ package OperationsDefinitions {
     use case def ConstructionActivity :> OperationalScenario {
         doc /* Surface construction and site-preparation activities that modify lunar terrain
                to enable sustained presence infrastructure. */
-        subject constructionVehicle : VehicleMember;
+        subject constructionVehicle : VehicleMember {
+            perform action civilMobility : functional_features::ExecuteCivilTerrainManipulationMobility;
+            perform action autonomousWayfinding : functional_features::NavigateViaAutonomousWayfinding;
+            perform action teleoperation : functional_features::NavigateViaRemoteTeleoperation;
+            perform action regolithModification : functional_features::ExcavateGradeAndCompactRegolith;
+        }
         actor autonomous : Controller;
 
         satisfy SubArchitecturePurpose::MobilitySubArchitecture.'LI-04 L' {
@@ -564,7 +599,14 @@ package OperationsDefinitions {
                conducts automated or teleoperated exploration and science experiments across designated sites, 
                and operates until reaching its end of life. */
 
-        subject uncrewedVehicle : VehicleMember;
+        subject uncrewedVehicle : VehicleMember {
+            perform action prospectingMobility : functional_features::ExecuteRoboticProspectingMobility;
+            perform action autonomousWayfinding : functional_features::NavigateViaAutonomousWayfinding;
+            perform action teleoperation : functional_features::NavigateViaRemoteTeleoperation;
+            perform action cryoDrilling : functional_features::DrillDeepSubsurfaceCryogenicCore;
+            perform action inSituSpectrometry : functional_features::PerformInSituAnalyticalSpectrometry;
+            perform action cryoPreservation : functional_features::PreserveCryogenicVolatileSamples;
+        }
         actor autonomousOps : Controller;
 
         satisfy SubArchitecturePurpose::MobilitySubArchitecture.'AS-03 LM' {
