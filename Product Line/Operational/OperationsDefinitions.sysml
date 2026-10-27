@@ -9,6 +9,7 @@ package OperationsDefinitions {
     private import ScalarValues::*;
     private import ISQ::*;
     private import SI::*;
+    private import functional_features::*;
 
     item def ExplorationSite {
         doc /* Designated scientific exploration site on the lunar surface. */
@@ -25,7 +26,13 @@ package OperationsDefinitions {
 
 
     use case def BasicCrewedScientificTraverse :> OperationalScenario {        
-        subject crewedVehicle : VehicleMember;
+        subject crewedVehicle : VehicleMember {
+            perform action navigate : NavigateAstronautPiloted;
+            perform action drive : PerformWheelDriveLocomotion;
+            perform action accommodateCrew : AccommodateUnpressurizedCrew;
+            perform action survey : SurveySurfaceTerrain;
+            perform action preserveSamples : PreserveAmbientSamples;
+        }
         actor astronaut : Controller;
   
 
@@ -98,7 +105,12 @@ package OperationsDefinitions {
 
     use case def BasicCrewedUtilityTraverse :> OperationalScenario{
 
-        subject crewedVehicle : VehicleMember;
+        subject crewedVehicle : VehicleMember {
+            perform action navigate : NavigateAstronautPiloted;
+            perform action drive : PerformWheelDriveLocomotion;
+            perform action accommodateCrew : AccommodateUnpressurizedCrew;
+            perform action transferCargo : TransferAndSecureCargo;
+        }
         actor astronaut : Controller;
 
         satisfy SubArchitecturePurpose::MobilitySubArchitecture.'TH-03 L' {
@@ -160,7 +172,16 @@ package OperationsDefinitions {
 
     use case def ExtendedCrewedScientificTraverse :> OperationalScenario {
 
-        subject crewedVehicle : VehicleMember;
+        subject crewedVehicle : VehicleMember {
+            perform action navigateAutonomous : NavigateAutonomous;
+            perform action drive : PerformWheelDriveLocomotion;
+            perform action liveInCabin : SupportMobileHabitationECLSS;
+            perform action airlockCycle : ExecuteAirlockIngressEgress;
+            perform action manageAtmosphere : ManageCabinAtmosphere;
+            perform action manageHydrationAndWaste : ManageCabinHydrationAndWaste;
+            perform action conductScience : ProcessOnboardLaboratorySamples;
+            perform action freezeVolatiles : PreserveCryogenicVolatiles;
+        }
         actor astronaut : Controller;
 
         satisfy SubArchitecturePurpose::MobilitySubArchitecture.'AS-01 LM' {
@@ -354,7 +375,13 @@ package OperationsDefinitions {
     }
 
     use case def BasicLogisticsTransport :> OperationalScenario {
-        subject uncrewedVehicle : VehicleMember;
+        subject uncrewedVehicle : VehicleMember {
+            perform action navigateAutonomous : NavigateAutonomous;
+            perform action drive : PerformWheelDriveLocomotion;
+            perform action loadCargo : EngageAndLoadCargo;
+            perform action offloadCargo : OffloadAndDeployCargo;
+            perform action connectUmbilical : ConnectInfrastructureUmbilical;
+        }
         actor autonomousOps : Controller;
         
         satisfy SubArchitecturePurpose::MobilitySubArchitecture.'TH-03 L' {
@@ -501,7 +528,13 @@ package OperationsDefinitions {
     use case def ConstructionActivity :> OperationalScenario {
         doc /* Surface construction and site-preparation activities that modify lunar terrain
                to enable sustained presence infrastructure. */
-        subject constructionVehicle : VehicleMember;
+        subject constructionVehicle : VehicleMember {
+            perform action navigateAutonomous : NavigateAutonomous;
+            perform action drive : PerformTrackedDriveLocomotion;
+            perform action gradeSurface : GradeAndBermRegolith;
+            perform action compactGround : CompactAndStabilizeSurface;
+            perform action excavateRegolith : ExcavateAndHaulRegolith;
+        }
         actor autonomous : Controller;
 
         satisfy SubArchitecturePurpose::MobilitySubArchitecture.'LI-04 L' {
@@ -564,7 +597,14 @@ package OperationsDefinitions {
                conducts automated or teleoperated exploration and science experiments across designated sites, 
                and operates until reaching its end of life. */
 
-        subject uncrewedVehicle : VehicleMember;
+        subject uncrewedVehicle : VehicleMember {
+            perform action navigateAutonomous : NavigateAutonomous;
+            perform action drive : PerformWheelDriveLocomotion;
+            perform action surveyTerrain : SurveySurfaceTerrain;
+            perform action drillSubsurface : ExecutePercussiveDrilling;
+            perform action inSituSpectrometry : ExecuteInSituSpectrometry;
+            perform action preserveVolatiles : PreserveCryogenicVolatiles;
+        }
         actor autonomousOps : Controller;
 
         satisfy SubArchitecturePurpose::MobilitySubArchitecture.'AS-03 LM' {
