@@ -50,15 +50,15 @@ The modeling methodology follows three sequential stages:
 |   [Target 1: Product Line/Functional/functional_features.sysml]               |
 |     - Canonical PLEML #featureModel with #featureTree :> featureTrees         |
 |     - Multiplicities, specialization (:>), default null                       |
-|     - Lightweight SysML v2 `variation action def` / `variant action def`      |
-|     - Link actions to features via mandatory `#FB dependency to <Feature>;`   |
+|     - Action definitions with SysML v2 `variation action` / `variant action`  |
+|     - Link actions to features via `#FeatureBinding dependency from ... to ...`|
 |                                                                               |
 |   [Target 2: Product Line/Physical/physical_features.sysml]                   |
 |     - Canonical PLEML #featureModel organizing physical realizations          |
 |       (Legs vs. Fins vs. Wings; Canine Teeth vs. Beaks vs. Molars)            |
-|     - Lightweight SysML v2 150% platform: `variation part def` / variant part |
-|     - Link parts to features via mandatory `#FB dependency to <Feature>;`     |
-|     - Allocate physical variants to functional features via `perform`         |
+|     - 150% platform `part def` with `variation part` / `variant part` usages  |
+|     - Link parts to features via `#FeatureBinding dependency from ... to ...`  |
+|     - Allocate physical variants to functional actions via `perform action`   |
 +-------------------------------------------------------------------------------+
 ```
 
@@ -77,7 +77,7 @@ The modeling methodology follows three sequential stages:
 ### Step 2: Feasible Function Identification via Traceability
 1. Different operational environments demand different functional capabilities.
 2. **Establish Feasibility via SysML v2 / CoSMA Traceability Constructs**:
-   - **`perform`**: The operational subject (e.g., `subject vehicle : VehicleMember`) performs the candidate function.
+   - **`perform`**: The operational subject (e.g., `subject vehicle : VehicleMember`) performs the candidate function (`perform action <name> : <ActionDef>;`).
    - **`allocate`**: Allocate operational actions or required capabilities (`part requiredCapabilities : Capability`) to functional actions.
 3. Traceability explicitly identifies which functional variants are **feasible** for the specific operational context.
 
@@ -86,12 +86,10 @@ The modeling methodology follows three sequential stages:
 #### Target File 1: `Product Line/Functional/functional_features.sysml`
 - Encapsulates the complete functional feature space of the system family.
 - Uses canonical PLEML syntax (`#featureModel`, `#featureTree`, `#feature`, specialization `:>`, `default null`).
-- Declares lightweight SysML v2 `variation action def` and `variant action def` skeletons.
-- **Mandatory Feature Binding**: Each action variant declares an `#FB` dependency to its corresponding feature in the tree:
+- Declares lightweight SysML v2 action definitions and variation points (`variation action` / `variant action`).
+- **Mandatory Feature Binding**: Each action variant is bound to its corresponding feature in the tree via a `#FeatureBinding` (or `#FB`) dependency:
   ```sysml
-  variant action def TerrestrialPursuit {
-      #FB dependency to NutritionFunctionalFeatureModel::functionalFeatureTree::terrestrialMobility;
-  }
+  #FeatureBinding dependency from IngestNutritionFunction::mobilizeTowardTarget::terrestrialPursuit to NutritionFunctionalFeatureModel::functionalFeatureTree::terrestrialMobility;
   ```
 
 #### Target File 2: `Product Line/Physical/physical_features.sysml`
@@ -99,9 +97,12 @@ The modeling methodology follows three sequential stages:
 - Structures physical features using canonical PLEML syntax:
   - *Mobility Apparatus*: Legs vs. Fins vs. Wings.
   - *Food Ingestion Apparatus*: Canine Teeth vs. Horned Beak vs. Grinding Molars.
-- Declares lightweight SysML v2 `variation part def` and `variant part def` skeletons.
-- **Mandatory Feature Binding**: Each physical part variant declares an `#FB` dependency to its corresponding physical feature.
-- **Functional Allocation**: Each physical part variant allocates the realized function via `perform FunctionalFeatures::<Action>;`.
+- Declares lightweight SysML v2 platform parts with variation points (`variation part` / `variant part`).
+- **Mandatory Feature Binding**: Each physical part variant declares a `#FeatureBinding` (or `#FB`) dependency to its corresponding physical feature:
+  ```sysml
+  #FeatureBinding dependency from OrganismPlatform::locomotionOrgan::quadrupedLegs to OrganismPhysicalFeatureModel::physicalRealizationTree::quadrupedLegs;
+  ```
+- **Functional Allocation**: Each physical part variant allocates the realized function via `perform action <name> : FunctionalFeatures::<ActionDef>;`.
 
 ---
 
@@ -113,13 +114,13 @@ package BiologicalOperations {
     private import CoSMAPackage::*;
     private import FunctionalFeatures::*;
     
-    // Operational Scenario tracing feasibility via perform and allocate
+    // Operational Scenario tracing feasibility via perform
     abstract use case def IngestNutritionScenario :> OperationalScenario {
         subject organism : VehicleMember {
             // Feasibility established: operational subject performs the functional actions
-            perform FunctionalFeatures::DetectTargetFood;
-            perform FunctionalFeatures::MobilizeTowardTarget;
-            perform FunctionalFeatures::ChopAndIngestFood;
+            perform action detectTargetFood : DetectTargetFood;
+            perform action terrestrialPursuit : TerrestrialPursuit;
+            perform action masticateFood : MasticateFood;
         }
     }
 }
@@ -151,28 +152,36 @@ package FunctionalFeatures {
         }
     }
     
-    // Lightweight Functional Action Skeletons (focus on naming and #FB traceability)
-    action def DetectTargetFood :> Function {
-        #FB dependency to NutritionFunctionalFeatureModel::functionalFeatureTree::targetDetectionFeature;
+    // Lightweight Functional Action Definitions
+    action def DetectTargetFood :> Function;
+    
+    action def TerrestrialPursuit :> Function;
+    action def AquaticPursuit :> Function;
+    
+    action def MasticateFood :> Function;
+    action def TearAndGulpFood :> Function;
+
+    // 150% Functional Architecture with Variation Points
+    action def IngestNutritionFunction :> Function {
+        action detectTargetFood : DetectTargetFood;
+        
+        variation action mobilizeTowardTarget {
+            variant action terrestrialPursuit : TerrestrialPursuit;
+            variant action aquaticPursuit : AquaticPursuit;
+        }
+        
+        variation action chopAndIngestFood {
+            variant action masticateFood : MasticateFood;
+            variant action tearAndGulpFood : TearAndGulpFood;
+        }
     }
     
-    variation action def MobilizeTowardTarget :> Function {
-        variant action def TerrestrialPursuit {
-            #FB dependency to NutritionFunctionalFeatureModel::functionalFeatureTree::terrestrialMobility;
-        }
-        variant action def AquaticPursuit {
-            #FB dependency to NutritionFunctionalFeatureModel::functionalFeatureTree::aquaticMobility;
-        }
-    }
-    
-    variation action def ChopAndIngestFood :> Function {
-        variant action def MasticateFood {
-            #FB dependency to NutritionFunctionalFeatureModel::functionalFeatureTree::masticationHandling;
-        }
-        variant action def TearAndGulpFood {
-            #FB dependency to NutritionFunctionalFeatureModel::functionalFeatureTree::raptorialHandling;
-        }
-    }
+    // Feature Bindings linking functional variants to features
+    #FeatureBinding dependency from IngestNutritionFunction::detectTargetFood to NutritionFunctionalFeatureModel::functionalFeatureTree::targetDetectionFeature;
+    #FeatureBinding dependency from IngestNutritionFunction::mobilizeTowardTarget::terrestrialPursuit to NutritionFunctionalFeatureModel::functionalFeatureTree::terrestrialMobility;
+    #FeatureBinding dependency from IngestNutritionFunction::mobilizeTowardTarget::aquaticPursuit to NutritionFunctionalFeatureModel::functionalFeatureTree::aquaticMobility;
+    #FeatureBinding dependency from IngestNutritionFunction::chopAndIngestFood::masticateFood to NutritionFunctionalFeatureModel::functionalFeatureTree::masticationHandling;
+    #FeatureBinding dependency from IngestNutritionFunction::chopAndIngestFood::tearAndGulpFood to NutritionFunctionalFeatureModel::functionalFeatureTree::raptorialHandling;
 }
 ```
 
@@ -202,36 +211,55 @@ package PhysicalFeatures {
         }
     }
     
+    // Abstract Technical Components
+    abstract part def LocomotionApparatus :> TechnicalComponent;
+    abstract part def FoodProcessingApparatus :> TechnicalComponent;
+
+    // Concrete Physical Part Definitions with Functional Allocations
+    part def QuadrupedLegs :> LocomotionApparatus {
+        perform action pursuit : FunctionalFeatures::TerrestrialPursuit;
+    }
+    
+    part def AquaticFins :> LocomotionApparatus {
+        perform action pursuit : FunctionalFeatures::AquaticPursuit;
+    }
+
+    part def AerialWings :> LocomotionApparatus;
+    
+    part def CarnassialJaw :> FoodProcessingApparatus {
+        perform action gulpFood : FunctionalFeatures::TearAndGulpFood;
+    }
+    
+    part def HornedBeak :> FoodProcessingApparatus {
+        perform action gulpFood : FunctionalFeatures::TearAndGulpFood;
+    }
+
+    part def GrindingMolars :> FoodProcessingApparatus {
+        perform action masticate : FunctionalFeatures::MasticateFood;
+    }
+
     // 150% Reference Physical Architecture with SysML v2 Variation Points
     part def OrganismPlatform :> MassedComponent {
-        variation part locomotionOrgan : LocomotionApparatus;
-        variation part ingestionOrgan : FoodProcessingApparatus;
+        variation part locomotionOrgan {
+            variant part quadrupedLegs : QuadrupedLegs;
+            variant part aquaticFins : AquaticFins;
+            variant part aerialWings : AerialWings;
+        }
+        variation part ingestionOrgan {
+            variant part carnassialJaw : CarnassialJaw;
+            variant part hornedBeak : HornedBeak;
+            variant part grindingMolars : GrindingMolars;
+        }
     }
     
-    // Lightweight Physical Part Skeletons (focus on naming, #FB traceability, and perform allocation)
-    abstract part def LocomotionApparatus :> TechnicalComponent;
-    
-    variant part def QuadrupedLegs :> LocomotionApparatus {
-        #FB dependency to OrganismPhysicalFeatureModel::physicalRealizationTree::quadrupedLegs;
-        perform FunctionalFeatures::MobilizeTowardTarget::TerrestrialPursuit;
-    }
-    
-    variant part def AquaticFins :> LocomotionApparatus {
-        #FB dependency to OrganismPhysicalFeatureModel::physicalRealizationTree::aquaticFins;
-        perform FunctionalFeatures::MobilizeTowardTarget::AquaticPursuit;
-    }
-    
-    abstract part def FoodProcessingApparatus :> TechnicalComponent;
-    
-    variant part def CarnassialJaw :> FoodProcessingApparatus {
-        #FB dependency to OrganismPhysicalFeatureModel::physicalRealizationTree::carnassialJaw;
-        perform FunctionalFeatures::ChopAndIngestFood::TearAndGulpFood;
-    }
-    
-    variant part def HornedBeak :> FoodProcessingApparatus {
-        #FB dependency to OrganismPhysicalFeatureModel::physicalRealizationTree::hornedBeak;
-        perform FunctionalFeatures::ChopAndIngestFood::TearAndGulpFood;
-    }
+    // Feature Bindings linking physical variant parts to physical features
+    #FeatureBinding dependency from OrganismPlatform::locomotionOrgan::quadrupedLegs to OrganismPhysicalFeatureModel::physicalRealizationTree::quadrupedLegs;
+    #FeatureBinding dependency from OrganismPlatform::locomotionOrgan::aquaticFins to OrganismPhysicalFeatureModel::physicalRealizationTree::aquaticFins;
+    #FeatureBinding dependency from OrganismPlatform::locomotionOrgan::aerialWings to OrganismPhysicalFeatureModel::physicalRealizationTree::aerialWings;
+
+    #FeatureBinding dependency from OrganismPlatform::ingestionOrgan::carnassialJaw to OrganismPhysicalFeatureModel::physicalRealizationTree::carnassialJaw;
+    #FeatureBinding dependency from OrganismPlatform::ingestionOrgan::hornedBeak to OrganismPhysicalFeatureModel::physicalRealizationTree::hornedBeak;
+    #FeatureBinding dependency from OrganismPlatform::ingestionOrgan::grindingMolars to OrganismPhysicalFeatureModel::physicalRealizationTree::grindingMolars;
 }
 ```
 
