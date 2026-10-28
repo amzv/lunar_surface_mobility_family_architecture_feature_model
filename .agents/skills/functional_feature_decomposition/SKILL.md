@@ -1,9 +1,9 @@
 ---
-name: Functional Decomposition and Variability Modeling
+name: Functional Feature Decomposition & Variability Modeling
 description: Guides the decomposition of operational scenarios into SysML v2 functional architectures, classifying commonality and variability using PLEML feature trees and SysML v2 variation actions, exemplified via functional biological/engineering analogies.
 ---
 
-# Functional Decomposition & Variability Modeling Skill
+# Functional Feature Decomposition & Variability Modeling
 
 ## Purpose
 This skill establishes the standard methodology for translating operational scenarios (Level 2) into functional architectures (Level 3) using **PLEML** ([PLEML.sysml](file:///c:/Users/amzv3/Documents/Github/surface_mobility_family_architecture/Auxiliary_Models/PLEML.sysml)) and **SysML v2** variability language constructs.
