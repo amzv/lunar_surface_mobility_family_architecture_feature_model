@@ -26,10 +26,13 @@ The architecture is structured across disciplined levels of abstraction to separ
 └───────────────────────────────────▲────────────────────────────────────┘
                                     │ satisfies & realizes (Future Work)
 ┌───────────────────────────────────┴────────────────────────────────────┐
-│ Level 2 & 3: Product Line Architecture & Vehicle Family (Planned)      │
+│ Level 2, 3 & 4: Product Line Architecture & Vehicle Family             │
 │ Location: Product Line/                                                │
-│ • 150% Reference Architecture, Feature Trees & Vehicle Functions       │
-│ • Concrete Variants (LTV, Pressurized Rover, Autonomous Logistics)     │
+│ • Purpose Layer: Goal and Capability allocations                       │
+│ • Operational Layer: 6 Scenario Definitions & 11 Variant Usages       │
+│ • Functional Layer: Transformations of Energy/Info/Matter & Tree       │
+│ • Physical Layer: Physical Realization Alterns, Tree & Variation Points│
+│ • 5 Vehicle Platforms (LTV, Pressurized Rover, Cargo, Civil, Prospect) │
 └────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -54,7 +57,19 @@ Defines the reference architecture, purpose, and operational concept for the sur
   * **[SubArchitectureOps.sysml](Product%20Line/Operational/SubArchitectureOps.sysml)**: 11 concrete variant operational scenario usages realizing missions across crewed exploration, multi-day pressurized traverses, autonomous logistics, civil construction, and robotic prospecting.
   * For full action flow diagrams, attribute bindings, and traceability matrices, see the dedicated **[Operational Architecture README](Product%20Line/Operational/README.md)**.
 
-*(Note: Level 3—encompassing vehicle-level functional actions, feature models, and physical asset variants—will be established in subsequent modeling phases).*
+### Level 3: Functional Architecture (`Product Line/Functional/`)
+Decomposes operational scenarios into internal vehicle functions transforming Energy, Information, and Matter:
+* **[FunctionalFeatureModel.sysml](Product%20Line/Functional/FunctionalFeatureModel.sysml)**: PLEML functional feature tree classifying common core capabilities and variable feature groups (XOR & Requires).
+* **[FunctionalDefinitions.sysml](Product%20Line/Functional/FunctionalDefinitions.sysml)**: Parameterized action definitions modeling internal execution flows across locomotion, guidance, power, thermal, avionics, crew life support, and task payloads.
+* **[SubArchitectureFunctional.sysml](Product%20Line/Functional/SubArchitectureFunctional.sysml)**: `variation action def` variation points bound via `@FB` and synthesized into 5 vehicle functional architectures.
+* For full functional breakdown and implicit function rationale, see the dedicated **[Functional Architecture README](Product%20Line/Functional/README.md)**.
+
+### Level 4: Physical Architecture (`Product Line/Physical/`)
+Establishes morphological physical realizations implementing system functions using lean physical part definitions and variability bindings:
+* **[PhysicalFeatureModel.sysml](Product%20Line/Physical/PhysicalFeatureModel.sysml)**: PLEML physical feature tree organizing physical realization alternatives across locomotion, sensing, power sources, thermal control, habitation, and payload mechanisms with XOR constraints.
+* **[PhysicalDefinitions.sysml](Product%20Line/Physical/PhysicalDefinitions.sysml)**: Lean `part def` components allocating functions via SysML v2 `perform action`.
+* **[SubArchitecturePhysical.sysml](Product%20Line/Physical/SubArchitecturePhysical.sysml)**: `variation part def` elements with `@FB` bindings to physical features, composing the generic `SurfaceMobilityPhysicalPlatform` and 5 concrete vehicle class physical platforms.
+* For complete realization mapping tables and trade-offs, see the dedicated **[Physical Architecture README](Product%20Line/Physical/README.md)**.
 
 ---
 
@@ -74,30 +89,35 @@ surface_mobility_family_architecture/
 │   ├── MoonToMarsUseCases.sysml   # 163 NASA use cases
 │   └── MoonToMarsCapabilities.sysml # 208 campaign capabilities
 │
-├── Product Line/                  # Level 2: Surface mobility reference architecture
+├── Product Line/                  # Levels 2-4: Surface mobility reference architecture
 │   ├── Purpose/                   # Sub-architecture purpose & allocations
 │   │   └── SubArchitecturePurpose.sysml
 │   ├── Operational/               # Operational scenarios & mission usages
 │   │   ├── README.md              # Level 2 operational technical documentation
 │   │   ├── OperationsDefinitions.sysml # 6 scenario use case definitions & flows
 │   │   └── SubArchitectureOps.sysml    # 11 variant scenario usages
-│   └── Functional/                # Level 3: Vehicle functional decomposition (Planned)
+│   ├── Functional/                # Level 3: Vehicle functional decomposition & variability
+│   │   ├── README.md              # Level 3 functional technical documentation
+│   │   ├── FunctionalFeatureModel.sysml # PLEML functional feature tree
+│   │   ├── FunctionalDefinitions.sysml  # SysML v2 action definitions & flows
+│   │   └── SubArchitectureFunctional.sysml # Functional variation points & vehicle architectures
+│   └── Physical/                  # Level 4: Physical feature realization & variability
+│       ├── README.md              # Level 4 physical technical documentation
+│       ├── PhysicalFeatureModel.sysml    # PLEML physical feature tree
+│       ├── PhysicalDefinitions.sysml     # Lean part definitions with perform action
+│       └── SubArchitecturePhysical.sysml # Physical variation points & platforms
 │
 ├── References/                    # Ingestion source tables & reference specifications
 │   └── NASA_MoonMars_ObjectivesUseCaseFunctions_Table.csv
 │
 └── UTILITY/                       # Engineering automation, verification & visualization
-    ├── generate_moon_to_mars_objectives.py
-    ├── generate_moon_to_mars_use_cases.py
-    ├── generate_moon_to_mars_capabilities.py
-    ├── validate_model.py          # Jupyter SysML v2 kernel automated validator
-    ├── visualize_dependencies.py  # Nomograph-powered interactive visualization builder
-    └── output/
-        ├── validation_report.json # Automated validation report
-        ├── viz_*.svg              # Standalone package tree diagrams
-        └── viz/
-            ├── dependency_graph.html    # Interactive 3-column dependency graph
-            └── traceability_matrix.html # Multi-view traceability matrix
+    ├── scripts/
+    │   ├── validate_model.py          # Jupyter SysML v2 kernel automated validator
+    │   ├── visualize_dependencies.py  # Nomograph-powered interactive visualization builder
+    │   └── output/
+    │       ├── validation_report.json # Automated validation report
+    │       └── viz_*.svg              # Standalone package tree diagrams
+    └── ...
 ```
 
 ---
@@ -113,10 +133,10 @@ surface_mobility_family_architecture/
 The repository enforces deterministic consistency validation via the Jupyter SysML v2 Kernel. The verification driver resolves dependencies in topological order and executes all packages:
 
 ```powershell
-python UTILITY/validate_model.py --repo-path .
+python UTILITY/scripts/validate_model.py --repo-path .
 ```
 
-* Current Status: **7/7 packages validated with 0 errors**.
+* Current Status: **21/21 packages validated with 0 errors**.
 * Generates standalone SVG tree diagrams and an evaluation notebook in `UTILITY/output/`.
 
 ### Interactive Visualizations
