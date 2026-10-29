@@ -47,11 +47,11 @@ The model organizes functional capabilities into the following 5 platform archit
 | `ProvidePressurizedECLSSAndHabitation` | PressurizedMonocoqueCabin | `Product Line\Physical\PhysicalDefinitions.sysml:110` |
 | `HarvestSolarEnergy` | ArticulatingSolarArrayWing | `Product Line\Physical\PhysicalDefinitions.sysml:57` |
 | `GenerateNuclearThermalEnergy` | RadioisotopeThermoelectricGenerator | `Product Line\Physical\PhysicalDefinitions.sysml:62` |
-| `RechargeFromSurfaceGrid` | SurfaceGridRechargeInterface | `Product Line\Physical\PhysicalDefinitions.sysml:67` |
+| `RechargeFromSurfaceGrid` | SurfaceGridRechargeInterface | `Product Line\Physical\PhysicalDefinitions.sysml:67` | --> 52-67 is already assuming a form. This should just be a function related to obtaining power 
 | `ManageThermalBalance` | PassiveLoopThermalRadiator | `Product Line\Physical\PhysicalDefinitions.sysml:76` |
 | `PreserveSamplesCryogenically` | CryogenicStirlingDewarSystem | `Product Line\Physical\PhysicalDefinitions.sysml:81` |
 | `ProvideDeepPSRSurvivalHeating` | RadioisotopeHeaterLoopAssembly | `Product Line\Physical\PhysicalDefinitions.sysml:86` |
-| `RejectHighFluxSolarHeat` | SteerableRadiatorPCMSystem | `Product Line\Physical\PhysicalDefinitions.sysml:91` |
+| `RejectHighFluxSolarHeat` | SteerableRadiatorPCMSystem | `Product Line\Physical\PhysicalDefinitions.sysml:91` | --> How different is this from manage thermal balance?
 | `DrillAndAnalyzeVolatilesInSitu` | RoboticArmAndDrillRig | `Product Line\Physical\PhysicalDefinitions.sysml:120` |
 | `CollectManualEVASamplesWithCrew` | EVASampleToolRackAndCanisters | `Product Line\Physical\PhysicalDefinitions.sysml:125` |
 | `ConductOnboardLaboratoryProcessing` | IntravehicularAnalyticalGlovebox | `Product Line\Physical\PhysicalDefinitions.sysml:130` |
