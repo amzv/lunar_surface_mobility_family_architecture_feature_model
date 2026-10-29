@@ -1,0 +1,873 @@
+{
+  "metadata": {
+    "timestamp_utc": "2026-10-29T18:36:30.429260+00:00",
+    "git_commit": "014135b950472dc29760dc908bf8d449f1da4c9d",
+    "tool": "evaluate_internal_completeness.py",
+    "nomograph_version": "0.2.0",
+    "extractor_used": "targeted_lexical_for_perform_and_FB"
+  },
+  "summary": {
+    "C1_Operation_to_Function": {
+      "passed": 0,
+      "total": 11,
+      "ratio": 0.0,
+      "status": "FAIL"
+    },
+    "C2_Function_to_Operation": {
+      "passed": 0,
+      "total": 1,
+      "ratio": 0.0,
+      "status": "FAIL"
+    },
+    "C3_Function_to_Physical": {
+      "passed": 22,
+      "total": 22,
+      "ratio": 1.0,
+      "status": "PASS"
+    },
+    "C4_Physical_to_Function": {
+      "passed": 22,
+      "total": 23,
+      "ratio": 0.957,
+      "status": "FAIL"
+    },
+    "C5_Element_Feature_Binding": {
+      "passed": 45,
+      "total": 45,
+      "ratio": 1.0,
+      "status": "PASS"
+    },
+    "C6_Variation_Integrity": {
+      "passed": 13,
+      "total": 13,
+      "ratio": 1.0,
+      "status": "PASS"
+    },
+    "C7_Per_Architecture_Realizability": {
+      "passed": 1,
+      "total": 1,
+      "ratio": 1.0,
+      "status": "PASS"
+    }
+  },
+  "details": {
+    "c1_gaps": [
+      {
+        "item": "SubArchitectureOps::mobilitySubArchectureOperation::artemisBaseExploration",
+        "status": "MISSING_FORMAL_TRACE",
+        "details": "Operational scenario lacks machine-readable 'perform action' or 'allocate' binding to functional architecture."
+      },
+      {
+        "item": "SubArchitectureOps::mobilitySubArchectureOperation::landingSiteExploration",
+        "status": "MISSING_FORMAL_TRACE",
+        "details": "Operational scenario lacks machine-readable 'perform action' or 'allocate' binding to functional architecture."
+      },
+      {
+        "item": "SubArchitectureOps::mobilitySubArchectureOperation::basicBaseBuilding",
+        "status": "MISSING_FORMAL_TRACE",
+        "details": "Operational scenario lacks machine-readable 'perform action' or 'allocate' binding to functional architecture."
+      },
+      {
+        "item": "SubArchitectureOps::mobilitySubArchectureOperation::permanentlyShadowedRegionExploration",
+        "status": "MISSING_FORMAL_TRACE",
+        "details": "Operational scenario lacks machine-readable 'perform action' or 'allocate' binding to functional architecture."
+      },
+      {
+        "item": "SubArchitectureOps::mobilitySubArchectureOperation::longTraverse",
+        "status": "MISSING_FORMAL_TRACE",
+        "details": "Operational scenario lacks machine-readable 'perform action' or 'allocate' binding to functional architecture."
+      },
+      {
+        "item": "SubArchitectureOps::mobilitySubArchectureOperation::lightChasing",
+        "status": "MISSING_FORMAL_TRACE",
+        "details": "Operational scenario lacks machine-readable 'perform action' or 'allocate' binding to functional architecture."
+      },
+      {
+        "item": "SubArchitectureOps::mobilitySubArchectureOperation::isruDemo",
+        "status": "MISSING_FORMAL_TRACE",
+        "details": "Operational scenario lacks machine-readable 'perform action' or 'allocate' binding to functional architecture."
+      },
+      {
+        "item": "SubArchitectureOps::mobilitySubArchectureOperation::isruDeployment",
+        "status": "MISSING_FORMAL_TRACE",
+        "details": "Operational scenario lacks machine-readable 'perform action' or 'allocate' binding to functional architecture."
+      },
+      {
+        "item": "SubArchitectureOps::mobilitySubArchectureOperation::moonBaseCargoMovement",
+        "status": "MISSING_FORMAL_TRACE",
+        "details": "Operational scenario lacks machine-readable 'perform action' or 'allocate' binding to functional architecture."
+      },
+      {
+        "item": "SubArchitectureOps::mobilitySubArchectureOperation::terrainPreparation",
+        "status": "MISSING_FORMAL_TRACE",
+        "details": "Operational scenario lacks machine-readable 'perform action' or 'allocate' binding to functional architecture."
+      },
+      {
+        "item": "SubArchitectureOps::mobilitySubArchectureOperation::polarVolatilesProspecting",
+        "status": "MISSING_FORMAL_TRACE",
+        "details": "Operational scenario lacks machine-readable 'perform action' or 'allocate' binding to functional architecture."
+      }
+    ],
+    "c2_gaps": [
+      {
+        "item": "functional_features::SurfaceMobilityFunction",
+        "status": "MISSING_FORMAL_TRACE",
+        "details": "Composite functional architecture references operations only in docstring, lacking formal traceability."
+      }
+    ],
+    "c3_realized": [
+      {
+        "function_variant": "localSortie",
+        "action_type": "ExecuteLocalSortieMobility",
+        "realizers": [
+          "LightweightSortieChassis"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:276"
+        ]
+      },
+      {
+        "function_variant": "regionalHabitation",
+        "action_type": "ExecuteRegionalHabitationMobility",
+        "realizers": [
+          "MultiAxleHabitationChassis"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:280"
+        ]
+      },
+      {
+        "function_variant": "extremeColdPSR",
+        "action_type": "ExecuteExtremeColdPSRMobility",
+        "realizers": [
+          "CryogenicBatteryAndActiveThermalControl"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:368"
+        ]
+      },
+      {
+        "function_variant": "heavyCargoHaulage",
+        "action_type": "ExecuteHeavyCargoHaulageMobility",
+        "realizers": [
+          "HeavyCargoHaulerChassis"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:284"
+        ]
+      },
+      {
+        "function_variant": "civilTerrainManipulation",
+        "action_type": "ExecuteCivilTerrainManipulationMobility",
+        "realizers": [
+          "ConstructionImplement",
+          "HighTractionConstructionChassis"
+        ],
+        "evidence": [
+          "Product Line\\Operational\\OperationsDefinitions.sysml:535",
+          "Product Line\\Physical\\physical_features.sysml:288"
+        ]
+      },
+      {
+        "function_variant": "roboticProspecting",
+        "action_type": "ExecuteRoboticProspectingMobility",
+        "realizers": [
+          "ScientificInstrument",
+          "RoboticProspectingChassis"
+        ],
+        "evidence": [
+          "Product Line\\Operational\\OperationsDefinitions.sysml:603",
+          "Product Line\\Physical\\physical_features.sysml:292"
+        ]
+      },
+      {
+        "function_variant": "crewPiloted",
+        "action_type": "NavigateViaCrewManualPiloting",
+        "realizers": [
+          "CrewManualCockpitSuite"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:297"
+        ]
+      },
+      {
+        "function_variant": "autonomous",
+        "action_type": "NavigateViaAutonomousWayfinding",
+        "realizers": [
+          "ConstructionImplement",
+          "ScientificInstrument",
+          "AutonomousGNCSensorSuite"
+        ],
+        "evidence": [
+          "Product Line\\Operational\\OperationsDefinitions.sysml:536",
+          "Product Line\\Operational\\OperationsDefinitions.sysml:604",
+          "Product Line\\Physical\\physical_features.sysml:301"
+        ]
+      },
+      {
+        "function_variant": "teleoperated",
+        "action_type": "NavigateViaRemoteTeleoperation",
+        "realizers": [
+          "ConstructionImplement",
+          "ScientificInstrument",
+          "TeleoperationAvionicsSuite"
+        ],
+        "evidence": [
+          "Product Line\\Operational\\OperationsDefinitions.sysml:537",
+          "Product Line\\Operational\\OperationsDefinitions.sysml:605",
+          "Product Line\\Physical\\physical_features.sysml:305"
+        ]
+      },
+      {
+        "function_variant": "unpressurizedSupport",
+        "action_type": "SupportUnpressurizedCrewEVA",
+        "realizers": [
+          "UnpressurizedCrewStation"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:310"
+        ]
+      },
+      {
+        "function_variant": "pressurizedCabinECLSS",
+        "action_type": "SustainPressurizedCabinHabitation",
+        "realizers": [
+          "PressurizedHabitationModule"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:314"
+        ]
+      },
+      {
+        "function_variant": "lightToolCarriage",
+        "action_type": "TransportLightToolsAndSamples",
+        "realizers": [
+          "SampleRackAndCarrierBracket"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:328"
+        ]
+      },
+      {
+        "function_variant": "palletHandling",
+        "action_type": "TransferAndStowPalletizedCargo",
+        "realizers": [
+          "AutomatedPalletBed"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:332"
+        ]
+      },
+      {
+        "function_variant": "heavyAssetOffloading",
+        "action_type": "OffloadHeavyAssetAndConnectUmbilicals",
+        "realizers": [
+          "HeavyLanderCraneAndUmbilicalCoupler"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:336"
+        ]
+      },
+      {
+        "function_variant": "regolithModification",
+        "action_type": "ExcavateGradeAndCompactRegolith",
+        "realizers": [
+          "ConstructionImplement",
+          "EarthmovingBladeAndCompactor"
+        ],
+        "evidence": [
+          "Product Line\\Operational\\OperationsDefinitions.sysml:538",
+          "Product Line\\Physical\\physical_features.sysml:340"
+        ]
+      },
+      {
+        "function_variant": "surfaceSampling",
+        "action_type": "CollectSurfaceGeologicalSamples",
+        "realizers": [
+          "GeologicalHandToolAndSampleBinSuite"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:345"
+        ]
+      },
+      {
+        "function_variant": "cryoDrilling",
+        "action_type": "DrillDeepSubsurfaceCryogenicCore",
+        "realizers": [
+          "ScientificInstrument",
+          "RotaryPercussiveCryoDrill"
+        ],
+        "evidence": [
+          "Product Line\\Operational\\OperationsDefinitions.sysml:606",
+          "Product Line\\Physical\\physical_features.sysml:349"
+        ]
+      },
+      {
+        "function_variant": "cryoPreservation",
+        "action_type": "PreserveCryogenicVolatileSamples",
+        "realizers": [
+          "ScientificInstrument",
+          "CryogenicFreezerContainment"
+        ],
+        "evidence": [
+          "Product Line\\Operational\\OperationsDefinitions.sysml:608",
+          "Product Line\\Physical\\physical_features.sysml:353"
+        ]
+      },
+      {
+        "function_variant": "inSituSpectrometry",
+        "action_type": "PerformInSituAnalyticalSpectrometry",
+        "realizers": [
+          "ScientificInstrument",
+          "InSituAnalyticalSpectrometerSuite"
+        ],
+        "evidence": [
+          "Product Line\\Operational\\OperationsDefinitions.sysml:607",
+          "Product Line\\Physical\\physical_features.sysml:357"
+        ]
+      },
+      {
+        "function_variant": "onboardLabTriage",
+        "action_type": "TriageAndAnalyzeSamplesInOnboardLab",
+        "realizers": [
+          "OnboardGloveboxAnalyticalStation"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:361"
+        ]
+      },
+      {
+        "function_variant": "unpressurizedSeatAccess",
+        "action_type": "IngressEgressUnpressurizedStation",
+        "realizers": [
+          "OpenBoardingSteps"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:319"
+        ]
+      },
+      {
+        "function_variant": "airlockSuitportAccess",
+        "action_type": "IngressEgressPressurizedAirlockSuitport",
+        "realizers": [
+          "SuitportAirlockModule"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:323"
+        ]
+      }
+    ],
+    "c3_gaps": [],
+    "c4_allocating": [
+      {
+        "physical_variant": "sortieChassis",
+        "part_type": "LightweightSortieChassis",
+        "allocations": [
+          "ExecuteLocalSortieMobility"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:276"
+        ]
+      },
+      {
+        "physical_variant": "habitationChassis",
+        "part_type": "MultiAxleHabitationChassis",
+        "allocations": [
+          "ExecuteRegionalHabitationMobility"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:280"
+        ]
+      },
+      {
+        "physical_variant": "haulerChassis",
+        "part_type": "HeavyCargoHaulerChassis",
+        "allocations": [
+          "ExecuteHeavyCargoHaulageMobility"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:284"
+        ]
+      },
+      {
+        "physical_variant": "constructionChassis",
+        "part_type": "HighTractionConstructionChassis",
+        "allocations": [
+          "ExecuteCivilTerrainManipulationMobility"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:288"
+        ]
+      },
+      {
+        "physical_variant": "prospectingChassis",
+        "part_type": "RoboticProspectingChassis",
+        "allocations": [
+          "ExecuteRoboticProspectingMobility"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:292"
+        ]
+      },
+      {
+        "physical_variant": "manualCockpit",
+        "part_type": "CrewManualCockpitSuite",
+        "allocations": [
+          "NavigateViaCrewManualPiloting"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:297"
+        ]
+      },
+      {
+        "physical_variant": "autonomousGNC",
+        "part_type": "AutonomousGNCSensorSuite",
+        "allocations": [
+          "NavigateViaAutonomousWayfinding"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:301"
+        ]
+      },
+      {
+        "physical_variant": "teleopAvionics",
+        "part_type": "TeleoperationAvionicsSuite",
+        "allocations": [
+          "NavigateViaRemoteTeleoperation"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:305"
+        ]
+      },
+      {
+        "physical_variant": "unpressurizedStation",
+        "part_type": "UnpressurizedCrewStation",
+        "allocations": [
+          "SupportUnpressurizedCrewEVA"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:310"
+        ]
+      },
+      {
+        "physical_variant": "pressurizedCabin",
+        "part_type": "PressurizedHabitationModule",
+        "allocations": [
+          "SustainPressurizedCabinHabitation"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:314"
+        ]
+      },
+      {
+        "physical_variant": "boardingSteps",
+        "part_type": "OpenBoardingSteps",
+        "allocations": [
+          "IngressEgressUnpressurizedStation"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:319"
+        ]
+      },
+      {
+        "physical_variant": "suitportAirlock",
+        "part_type": "SuitportAirlockModule",
+        "allocations": [
+          "IngressEgressPressurizedAirlockSuitport"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:323"
+        ]
+      },
+      {
+        "physical_variant": "lightCarrier",
+        "part_type": "SampleRackAndCarrierBracket",
+        "allocations": [
+          "TransportLightToolsAndSamples"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:328"
+        ]
+      },
+      {
+        "physical_variant": "palletBed",
+        "part_type": "AutomatedPalletBed",
+        "allocations": [
+          "TransferAndStowPalletizedCargo"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:332"
+        ]
+      },
+      {
+        "physical_variant": "heavyCrane",
+        "part_type": "HeavyLanderCraneAndUmbilicalCoupler",
+        "allocations": [
+          "OffloadHeavyAssetAndConnectUmbilicals"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:336"
+        ]
+      },
+      {
+        "physical_variant": "earthmovingBlade",
+        "part_type": "EarthmovingBladeAndCompactor",
+        "allocations": [
+          "ExcavateGradeAndCompactRegolith"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:340"
+        ]
+      },
+      {
+        "physical_variant": "samplingSuite",
+        "part_type": "GeologicalHandToolAndSampleBinSuite",
+        "allocations": [
+          "CollectSurfaceGeologicalSamples"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:345"
+        ]
+      },
+      {
+        "physical_variant": "cryoDrill",
+        "part_type": "RotaryPercussiveCryoDrill",
+        "allocations": [
+          "DrillDeepSubsurfaceCryogenicCore"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:349"
+        ]
+      },
+      {
+        "physical_variant": "cryoFreezer",
+        "part_type": "CryogenicFreezerContainment",
+        "allocations": [
+          "PreserveCryogenicVolatileSamples"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:353"
+        ]
+      },
+      {
+        "physical_variant": "spectrometerSuite",
+        "part_type": "InSituAnalyticalSpectrometerSuite",
+        "allocations": [
+          "PerformInSituAnalyticalSpectrometry"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:357"
+        ]
+      },
+      {
+        "physical_variant": "onboardGlovebox",
+        "part_type": "OnboardGloveboxAnalyticalStation",
+        "allocations": [
+          "TriageAndAnalyzeSamplesInOnboardLab"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:361"
+        ]
+      },
+      {
+        "physical_variant": "cryoPowerThermal",
+        "part_type": "CryogenicBatteryAndActiveThermalControl",
+        "allocations": [
+          "ExecuteExtremeColdPSRMobility"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:368"
+        ]
+      }
+    ],
+    "c4_gaps": [
+      {
+        "physical_variant": "solarTracking",
+        "part_type": "SolarTrackingArrayAndRegenerativeFuelCell",
+        "status": "NO_FUNCTION_ALLOCATED",
+        "file": ".\\Product Line\\Physical\\physical_features.sysml",
+        "line": 417
+      }
+    ],
+    "c5_bound": [
+      {
+        "variant": "localSortie",
+        "featureName": "localSortieMobility",
+        "featureModel": "SurfaceMobilityFunctionalFeatureModel",
+        "evidence": "Product Line\\Functional\\functional_features.sysml:203"
+      },
+      {
+        "variant": "regionalHabitation",
+        "featureName": "regionalHabitationMobility",
+        "featureModel": "SurfaceMobilityFunctionalFeatureModel",
+        "evidence": "Product Line\\Functional\\functional_features.sysml:204"
+      },
+      {
+        "variant": "extremeColdPSR",
+        "featureName": "extremeColdPSRMobility",
+        "featureModel": "SurfaceMobilityFunctionalFeatureModel",
+        "evidence": "Product Line\\Functional\\functional_features.sysml:205"
+      },
+      {
+        "variant": "heavyCargoHaulage",
+        "featureName": "heavyCargoHaulageMobility",
+        "featureModel": "SurfaceMobilityFunctionalFeatureModel",
+        "evidence": "Product Line\\Functional\\functional_features.sysml:206"
+      },
+      {
+        "variant": "civilTerrainManipulation",
+        "featureName": "civilTerrainManipulationMobility",
+        "featureModel": "SurfaceMobilityFunctionalFeatureModel",
+        "evidence": "Product Line\\Functional\\functional_features.sysml:207"
+      },
+      {
+        "variant": "roboticProspecting",
+        "featureName": "roboticProspectingMobility",
+        "featureModel": "SurfaceMobilityFunctionalFeatureModel",
+        "evidence": "Product Line\\Functional\\functional_features.sysml:208"
+      },
+      {
+        "variant": "crewPiloted",
+        "featureName": "manualCrewPilotedDriving",
+        "featureModel": "SurfaceMobilityFunctionalFeatureModel",
+        "evidence": "Product Line\\Functional\\functional_features.sysml:211"
+      },
+      {
+        "variant": "autonomous",
+        "featureName": "autonomousWayfinding",
+        "featureModel": "SurfaceMobilityFunctionalFeatureModel",
+        "evidence": "Product Line\\Functional\\functional_features.sysml:212"
+      },
+      {
+        "variant": "teleoperated",
+        "featureName": "remoteTeleoperation",
+        "featureModel": "SurfaceMobilityFunctionalFeatureModel",
+        "evidence": "Product Line\\Functional\\functional_features.sysml:213"
+      },
+      {
+        "variant": "unpressurizedSupport",
+        "featureName": "openAmbientCrewSupport",
+        "featureModel": "SurfaceMobilityFunctionalFeatureModel",
+        "evidence": "Product Line\\Functional\\functional_features.sysml:216"
+      },
+      {
+        "variant": "pressurizedCabinECLSS",
+        "featureName": "closedCabinECLSS",
+        "featureModel": "SurfaceMobilityFunctionalFeatureModel",
+        "evidence": "Product Line\\Functional\\functional_features.sysml:217"
+      },
+      {
+        "variant": "lightToolCarriage",
+        "featureName": "lightToolAndSampleCarriage",
+        "featureModel": "SurfaceMobilityFunctionalFeatureModel",
+        "evidence": "Product Line\\Functional\\functional_features.sysml:220"
+      },
+      {
+        "variant": "palletHandling",
+        "featureName": "automatedPalletHandling",
+        "featureModel": "SurfaceMobilityFunctionalFeatureModel",
+        "evidence": "Product Line\\Functional\\functional_features.sysml:221"
+      },
+      {
+        "variant": "heavyAssetOffloading",
+        "featureName": "heavyAssetOffloadingAndUmbilical",
+        "featureModel": "SurfaceMobilityFunctionalFeatureModel",
+        "evidence": "Product Line\\Functional\\functional_features.sysml:222"
+      },
+      {
+        "variant": "regolithModification",
+        "featureName": "regolithEarthmovingAndGrading",
+        "featureModel": "SurfaceMobilityFunctionalFeatureModel",
+        "evidence": "Product Line\\Functional\\functional_features.sysml:223"
+      },
+      {
+        "variant": "surfaceSampling",
+        "featureName": "surfaceSampleCollection",
+        "featureModel": "SurfaceMobilityFunctionalFeatureModel",
+        "evidence": "Product Line\\Functional\\functional_features.sysml:226"
+      },
+      {
+        "variant": "cryoDrilling",
+        "featureName": "deepSubsurfaceCryoDrilling",
+        "featureModel": "SurfaceMobilityFunctionalFeatureModel",
+        "evidence": "Product Line\\Functional\\functional_features.sysml:227"
+      },
+      {
+        "variant": "cryoPreservation",
+        "featureName": "cryogenicVolatilePreservation",
+        "featureModel": "SurfaceMobilityFunctionalFeatureModel",
+        "evidence": "Product Line\\Functional\\functional_features.sysml:228"
+      },
+      {
+        "variant": "inSituSpectrometry",
+        "featureName": "inSituAnalyticalSpectrometry",
+        "featureModel": "SurfaceMobilityFunctionalFeatureModel",
+        "evidence": "Product Line\\Functional\\functional_features.sysml:229"
+      },
+      {
+        "variant": "onboardLabTriage",
+        "featureName": "onboardLaboratoryTriage",
+        "featureModel": "SurfaceMobilityFunctionalFeatureModel",
+        "evidence": "Product Line\\Functional\\functional_features.sysml:230"
+      },
+      {
+        "variant": "unpressurizedSeatAccess",
+        "featureName": "unpressurizedStepAccess",
+        "featureModel": "SurfaceMobilityFunctionalFeatureModel",
+        "evidence": "Product Line\\Functional\\functional_features.sysml:233"
+      },
+      {
+        "variant": "airlockSuitportAccess",
+        "featureName": "pressurizedAirlockSuitportAccess",
+        "featureModel": "SurfaceMobilityFunctionalFeatureModel",
+        "evidence": "Product Line\\Functional\\functional_features.sysml:234"
+      },
+      {
+        "variant": "sortieChassis",
+        "featureName": "lightweightSortieChassis",
+        "featureModel": "SurfaceMobilityPhysicalFeatureModel",
+        "evidence": "Product Line\\Physical\\physical_features.sysml:428"
+      },
+      {
+        "variant": "habitationChassis",
+        "featureName": "multiAxleHabitationChassis",
+        "featureModel": "SurfaceMobilityPhysicalFeatureModel",
+        "evidence": "Product Line\\Physical\\physical_features.sysml:429"
+      },
+      {
+        "variant": "haulerChassis",
+        "featureName": "heavyCargoHaulerChassis",
+        "featureModel": "SurfaceMobilityPhysicalFeatureModel",
+        "evidence": "Product Line\\Physical\\physical_features.sysml:430"
+      },
+      {
+        "variant": "constructionChassis",
+        "featureName": "highTractionConstructionChassis",
+        "featureModel": "SurfaceMobilityPhysicalFeatureModel",
+        "evidence": "Product Line\\Physical\\physical_features.sysml:431"
+      },
+      {
+        "variant": "prospectingChassis",
+        "featureName": "roboticProspectingChassis",
+        "featureModel": "SurfaceMobilityPhysicalFeatureModel",
+        "evidence": "Product Line\\Physical\\physical_features.sysml:432"
+      },
+      {
+        "variant": "manualCockpit",
+        "featureName": "crewManualCockpitSuite",
+        "featureModel": "SurfaceMobilityPhysicalFeatureModel",
+        "evidence": "Product Line\\Physical\\physical_features.sysml:435"
+      },
+      {
+        "variant": "autonomousGNC",
+        "featureName": "autonomousGNCSensorSuite",
+        "featureModel": "SurfaceMobilityPhysicalFeatureModel",
+        "evidence": "Product Line\\Physical\\physical_features.sysml:436"
+      },
+      {
+        "variant": "teleopAvionics",
+        "featureName": "teleoperationAvionicsSuite",
+        "featureModel": "SurfaceMobilityPhysicalFeatureModel",
+        "evidence": "Product Line\\Physical\\physical_features.sysml:437"
+      },
+      {
+        "variant": "unpressurizedStation",
+        "featureName": "unpressurizedCrewStation",
+        "featureModel": "SurfaceMobilityPhysicalFeatureModel",
+        "evidence": "Product Line\\Physical\\physical_features.sysml:440"
+      },
+      {
+        "variant": "pressurizedCabin",
+        "featureName": "pressurizedHabitationModule",
+        "featureModel": "SurfaceMobilityPhysicalFeatureModel",
+        "evidence": "Product Line\\Physical\\physical_features.sysml:441"
+      },
+      {
+        "variant": "boardingSteps",
+        "featureName": "openBoardingSteps",
+        "featureModel": "SurfaceMobilityPhysicalFeatureModel",
+        "evidence": "Product Line\\Physical\\physical_features.sysml:444"
+      },
+      {
+        "variant": "suitportAirlock",
+        "featureName": "suitportAirlockModule",
+        "featureModel": "SurfaceMobilityPhysicalFeatureModel",
+        "evidence": "Product Line\\Physical\\physical_features.sysml:445"
+      },
+      {
+        "variant": "lightCarrier",
+        "featureName": "sampleRackAndCarrierBracket",
+        "featureModel": "SurfaceMobilityPhysicalFeatureModel",
+        "evidence": "Product Line\\Physical\\physical_features.sysml:448"
+      },
+      {
+        "variant": "palletBed",
+        "featureName": "automatedPalletBed",
+        "featureModel": "SurfaceMobilityPhysicalFeatureModel",
+        "evidence": "Product Line\\Physical\\physical_features.sysml:449"
+      },
+      {
+        "variant": "heavyCrane",
+        "featureName": "heavyLanderCraneAndUmbilicalCoupler",
+        "featureModel": "SurfaceMobilityPhysicalFeatureModel",
+        "evidence": "Product Line\\Physical\\physical_features.sysml:450"
+      },
+      {
+        "variant": "earthmovingBlade",
+        "featureName": "earthmovingBladeAndCompactor",
+        "featureModel": "SurfaceMobilityPhysicalFeatureModel",
+        "evidence": "Product Line\\Physical\\physical_features.sysml:451"
+      },
+      {
+        "variant": "samplingSuite",
+        "featureName": "geologicalHandToolAndSampleBinSuite",
+        "featureModel": "SurfaceMobilityPhysicalFeatureModel",
+        "evidence": "Product Line\\Physical\\physical_features.sysml:454"
+      },
+      {
+        "variant": "cryoDrill",
+        "featureName": "rotaryPercussiveCryoDrill",
+        "featureModel": "SurfaceMobilityPhysicalFeatureModel",
+        "evidence": "Product Line\\Physical\\physical_features.sysml:455"
+      },
+      {
+        "variant": "cryoFreezer",
+        "featureName": "cryogenicFreezerContainment",
+        "featureModel": "SurfaceMobilityPhysicalFeatureModel",
+        "evidence": "Product Line\\Physical\\physical_features.sysml:456"
+      },
+      {
+        "variant": "spectrometerSuite",
+        "featureName": "inSituAnalyticalSpectrometerSuite",
+        "featureModel": "SurfaceMobilityPhysicalFeatureModel",
+        "evidence": "Product Line\\Physical\\physical_features.sysml:457"
+      },
+      {
+        "variant": "onboardGlovebox",
+        "featureName": "onboardGloveboxAnalyticalStation",
+        "featureModel": "SurfaceMobilityPhysicalFeatureModel",
+        "evidence": "Product Line\\Physical\\physical_features.sysml:458"
+      },
+      {
+        "variant": "solarTracking",
+        "featureName": "solarTrackingArrayAndRegenerativeFuelCell",
+        "featureModel": "SurfaceMobilityPhysicalFeatureModel",
+        "evidence": "Product Line\\Physical\\physical_features.sysml:461"
+      },
+      {
+        "variant": "cryoPowerThermal",
+        "featureName": "cryogenicBatteryAndActiveThermalControl",
+        "featureModel": "SurfaceMobilityPhysicalFeatureModel",
+        "evidence": "Product Line\\Physical\\physical_features.sysml:462"
+      }
+    ],
+    "c5_gaps": [],
+    "c6_gaps": [],
+    "c7_architectures": [
+      {
+        "architecture": "SurfaceMobilityFunction",
+        "status": "REALIZABLE"
+      }
+    ]
+  }
+}

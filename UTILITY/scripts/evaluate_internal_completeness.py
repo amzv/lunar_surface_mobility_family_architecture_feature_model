@@ -59,6 +59,7 @@ def extract_targeted_sysml_constructs(product_line_path: Path):
     re_part_def = re.compile(r'^\s*(?:abstract\s+)?part\s+def\s+([A-Za-z0-9_]+)')
     re_perform = re.compile(r'^\s*perform\s+action\s+([A-Za-z0-9_]+)\s*:\s*([A-Za-z0-9_:]+)\s*;')
     re_fb = re.compile(r'@FB\s*\{\s*featureName\s*=\s*"([^"]+)"\s*;\s*featureModel\s*=\s*"([^"]+)"\s*;\s*\}')
+    re_pleml_fb = re.compile(r'#(?:FeatureBinding|FB)\s+(?:dependency\s+)?(?:from\s+)?([A-Za-z0-9_:]+)\s+to\s+([A-Za-z0-9_:]+)\s*;')
     re_variant = re.compile(r'^\s*variant\s+(?:action|part|use\s+case)\s+([A-Za-z0-9_]+)\s*:\s*([A-Za-z0-9_:]+)\s*;')
 
     for filepath in product_line_path.rglob("*.sysml"):
@@ -86,6 +87,24 @@ def extract_targeted_sysml_constructs(product_line_path: Path):
                         "file": str(filepath.relative_to(product_line_path.parent)),
                         "line": idx
                     })
+
+            # Check PLEML #FeatureBinding / #FB
+            m_pleml = re_pleml_fb.search(line)
+            if m_pleml:
+                source_qname = m_pleml.group(1)
+                target_qname = m_pleml.group(2)
+                var_name = source_qname.split("::")[-1]
+                feat_name = target_qname.split("::")[-1]
+                model_name = target_qname.split("::")[0]
+                fb_by_element[var_name].append({
+                    "featureName": feat_name,
+                    "featureModel": model_name,
+                    "file": str(filepath.relative_to(product_line_path.parent)),
+                    "line": idx,
+                    "target_element": var_name,
+                    "source_qname": source_qname,
+                    "target_qname": target_qname
+                })
 
             # Check @FB
             m_fb = re_fb.search(line)
@@ -140,59 +159,83 @@ def main():
 
     # 3. Collect domain elements
     # Operational Use Cases
-    op_use_cases = [e for e in elements if e.get("kind") == "variant_usage" and "SubArchitectureOps" in e.get("file_path", "")]
+    op_use_cases = [
+        e for e in elements
+        if e.get("kind") == "variant_usage"
+        and ("SubArchitectureOps" in e.get("file_path", "") or "SubArchitectureOps" in e.get("qualified_name", ""))
+        and ".agents" not in e.get("file_path", "")
+    ]
     if not op_use_cases:
-        op_use_cases = [e for e in elements if "SubArchitectureOps" in e.get("file_path", "") and "artemis" in e.get("qualified_name", "").lower()]
+        op_use_cases = [
+            e for e in elements
+            if "SubArchitectureOps" in e.get("file_path", "")
+            and "artemis" in e.get("qualified_name", "").lower()
+            and ".agents" not in e.get("file_path", "")
+        ]
 
     # Composite Functional Architectures
     func_composite_archs = [
         e for e in elements
-        if "SubArchitectureFunctional" in e.get("file_path", "")
+        if ("functional_features" in e.get("file_path", "") or "SubArchitectureFunctional" in e.get("file_path", ""))
         and e.get("kind") == "action_definition"
-        and "FunctionalArchitecture" in e.get("qualified_name", "")
+        and ("SurfaceMobilityFunction" in e.get("qualified_name", "") or "FunctionalArchitecture" in e.get("qualified_name", ""))
+        and ".agents" not in e.get("file_path", "")
     ]
 
     # Functional Variation Points & Variants
     func_variation_defs = [
         e for e in elements
-        if "SubArchitectureFunctional" in e.get("file_path", "")
-        and "VariationPoint" in e.get("qualified_name", "")
+        if ("functional_features" in e.get("file_path", "") or "SubArchitectureFunctional" in e.get("file_path", ""))
+        and (
+            "VariationPoint" in e.get("qualified_name", "")
+            or (e.get("kind") == "action_usage" and "SurfaceMobilityFunction::" in e.get("qualified_name", "") and e.get("members"))
+        )
+        and ".agents" not in e.get("file_path", "")
     ]
     func_variants = [
         e for e in elements
-        if "SubArchitectureFunctional" in e.get("file_path", "")
+        if ("functional_features" in e.get("file_path", "") or "SubArchitectureFunctional" in e.get("file_path", ""))
         and e.get("kind") == "variant_usage"
+        and ".agents" not in e.get("file_path", "")
     ]
 
     # Physical Variation Points & Variants
     phys_variation_defs = [
         e for e in elements
-        if "SubArchitecturePhysical" in e.get("file_path", "")
-        and "VariationPoint" in e.get("qualified_name", "")
+        if ("physical_features" in e.get("file_path", "") or "SubArchitecturePhysical" in e.get("file_path", ""))
+        and (
+            "VariationPoint" in e.get("qualified_name", "")
+            or (e.get("kind") == "part_usage" and "SurfaceMobilityPlatform::" in e.get("qualified_name", "") and e.get("members"))
+        )
+        and ".agents" not in e.get("file_path", "")
     ]
     phys_variants = [
         e for e in elements
-        if "SubArchitecturePhysical" in e.get("file_path", "")
+        if ("physical_features" in e.get("file_path", "") or "SubArchitecturePhysical" in e.get("file_path", ""))
         and e.get("kind") == "variant_usage"
+        and ".agents" not in e.get("file_path", "")
     ]
 
     # Physical Part Definitions
     phys_part_defs = [
         e for e in elements
-        if "PhysicalDefinitions" in e.get("file_path", "")
+        if ("physical_features" in e.get("file_path", "") or "PhysicalDefinitions" in e.get("file_path", ""))
         and e.get("kind") == "part_definition"
+        and ".agents" not in e.get("file_path", "")
     ]
 
     # Features in Feature Models
     func_features = [
         e for e in elements
-        if "FunctionalFeatureModel" in e.get("file_path", "")
+        if ("functional_features" in e.get("file_path", "") or "FunctionalFeatureModel" in e.get("file_path", ""))
         and e.get("kind") in ("occurrence_usage", "feature_usage")
+        and ".agents" not in e.get("file_path", "")
     ]
     phys_features = [
         e for e in elements
-        if "PhysicalFeatureModel" in e.get("file_path", "")
+        if ("physical_features" in e.get("file_path", "") or "PhysicalFeatureModel" in e.get("file_path", ""))
         and e.get("kind") in ("occurrence_usage", "feature_usage")
+        and ".agents" not in e.get("file_path", "")
     ]
 
     # Helper: resolve variant types
@@ -527,7 +570,7 @@ def generate_sme_review_packet(data, op_use_cases, func_archs, c3_realized, c4_a
         "",
         "## 2. Defined Composite Functional Architectures",
         "",
-        "The model organizes functional capabilities into the following 5 platform architectures:",
+        "The model organizes functional capabilities into the following composite functional architecture(s):",
     ])
     for fa in func_archs:
         name = fa.get("qualified_name", "").split("::")[-1]
