@@ -85,3 +85,11 @@ To determine all items active within a variant or specialized definition:
   Nomograph Labs. (2024). SysML v2 CLI and MCP server: Composable tools for AI to query, validate, and render engineering models. GitLab. https://gitlab.com/nomograph/sysml
   ```
 
+---
+
+## 6. Known Limitations (nomograph-sysml 0.2.0)
+Verified 2026-10-29:
+- `perform action <name> : <Type>;` inside `part def` bodies is not captured in `members` or relationships in `index.json` / `sysml inspect` / `sysml parse`.
+- `@FB { featureName = "..."; featureModel = "..."; }` metadata annotations are not populated in `attributes`.
+- Scripts that evaluate bidirectional traceability involving `perform` or `@FB` must use a narrowly scoped, documented extractor (such as in `UTILITY/scripts/evaluate_internal_completeness.py`), reporting every extracted link with file:line for full auditability.
+
