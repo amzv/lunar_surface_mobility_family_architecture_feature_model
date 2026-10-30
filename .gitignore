@@ -1,6 +1,6 @@
 .agents/AGENTS.md
 .nomograph
-.svg
+*.svg
+*.ipynb
 
 __pycache__
-UTILITY/scripts/output
