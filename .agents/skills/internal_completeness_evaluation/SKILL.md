@@ -44,6 +44,7 @@ Run the completeness evaluation script:
 - `sme_review_packet.md`: Human-readable summary providing full context for expert review.
 - `sme_assessment.md`: Template for human-in-the-loop sign-off (never overwritten if it already exists).
 
+When used in the generation flow, the feedback obtained in this loop should influence modifications in the generated files. The goal is full traceability. 
 ---
 
 ## Part 2: SME Qualitative Completeness Score (Human-in-the-Loop)
