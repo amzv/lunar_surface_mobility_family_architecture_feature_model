@@ -1,0 +1,1131 @@
+{
+  "metadata": {
+    "timestamp_utc": "2026-10-30T14:05:18.396270+00:00",
+    "git_commit": "df484dbd9af3b3a6b5ffbea3de7b3b3cba3d58c3",
+    "tool": "evaluate_internal_completeness.py",
+    "nomograph_version": "0.2.0",
+    "extractor_used": "targeted_lexical_for_perform_and_FB"
+  },
+  "summary": {
+    "C1_Operation_to_Function": {
+      "passed": 11,
+      "total": 11,
+      "ratio": 1.0,
+      "status": "PASS"
+    },
+    "C2_Function_to_Operation": {
+      "passed": 11,
+      "total": 11,
+      "ratio": 1.0,
+      "status": "PASS"
+    },
+    "C3_Function_to_Physical": {
+      "passed": 33,
+      "total": 33,
+      "ratio": 1.0,
+      "status": "PASS"
+    },
+    "C4_Physical_to_Function": {
+      "passed": 30,
+      "total": 30,
+      "ratio": 1.0,
+      "status": "PASS"
+    },
+    "C5_Element_Feature_Binding": {
+      "passed": 63,
+      "total": 63,
+      "ratio": 1.0,
+      "status": "PASS"
+    },
+    "C6_Variation_Integrity": {
+      "passed": 22,
+      "total": 22,
+      "ratio": 1.0,
+      "status": "PASS"
+    },
+    "C7_Per_Architecture_Realizability": {
+      "passed": 11,
+      "total": 11,
+      "ratio": 1.0,
+      "status": "PASS"
+    }
+  },
+  "details": {
+    "c1_gaps": [],
+    "c2_gaps": [],
+    "c3_realized": [
+      {
+        "function_variant": "localSortieMobility",
+        "action_type": "TraverseSurfaceViaWheels",
+        "realizers": [
+          "RockerBogieSuspension",
+          "ActiveArticulatedSuspension"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:282",
+          "Product Line\\Physical\\physical_features.sysml:286"
+        ]
+      },
+      {
+        "function_variant": "regionalHabitationMobility",
+        "action_type": "TraverseSurfaceViaWheels",
+        "realizers": [
+          "RockerBogieSuspension",
+          "ActiveArticulatedSuspension"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:282",
+          "Product Line\\Physical\\physical_features.sysml:286"
+        ]
+      },
+      {
+        "function_variant": "extremeColdPSRMobility",
+        "action_type": "TraverseSurfaceViaWheels",
+        "realizers": [
+          "RockerBogieSuspension",
+          "ActiveArticulatedSuspension"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:282",
+          "Product Line\\Physical\\physical_features.sysml:286"
+        ]
+      },
+      {
+        "function_variant": "heavyCargoHaulageMobility",
+        "action_type": "TraverseSurfaceViaWheels",
+        "realizers": [
+          "RockerBogieSuspension",
+          "ActiveArticulatedSuspension"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:282",
+          "Product Line\\Physical\\physical_features.sysml:286"
+        ]
+      },
+      {
+        "function_variant": "civilTerrainManipulationMobility",
+        "action_type": "TraverseSurfaceViaTracks",
+        "realizers": [
+          "TrackedDriveCrawler"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:290"
+        ]
+      },
+      {
+        "function_variant": "roboticProspectingMobility",
+        "action_type": "TraverseSurfaceViaWheels",
+        "realizers": [
+          "RockerBogieSuspension",
+          "ActiveArticulatedSuspension"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:282",
+          "Product Line\\Physical\\physical_features.sysml:286"
+        ]
+      },
+      {
+        "function_variant": "compliantTireContact",
+        "action_type": "ProvideCompliantGroundContact",
+        "realizers": [
+          "SuperelasticSmaMeshTire"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:295"
+        ]
+      },
+      {
+        "function_variant": "wireMeshWheelContact",
+        "action_type": "ProvideWireMeshGroundContact",
+        "realizers": [
+          "ApolloWireMeshWheel"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:299"
+        ]
+      },
+      {
+        "function_variant": "continuousTrackContact",
+        "action_type": "ProvideTrackedGroundContact",
+        "realizers": [
+          "ContinuousRubberizedSteelTracks"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:303"
+        ]
+      },
+      {
+        "function_variant": "manualCrewPilotedDriving",
+        "action_type": "ControlVehicleManuallyInSuit",
+        "realizers": [
+          "ManualSuitCockpitControls"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:361"
+        ]
+      },
+      {
+        "function_variant": "autonomousWayfinding",
+        "action_type": "NavigateAutonomouslyViaVisionLidar",
+        "realizers": [
+          "StereoNavcamPolarLidarSuite"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:357"
+        ]
+      },
+      {
+        "function_variant": "remoteTeleoperation",
+        "action_type": "TeleoperateFromRemoteConsole",
+        "realizers": [
+          "TeleoperationControlConsole"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:365"
+        ]
+      },
+      {
+        "function_variant": "solarPowerGeneration",
+        "action_type": "GenerateSolarPhotovoltaicPower",
+        "realizers": [
+          "TrackingGimbalSolarArray"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:308"
+        ]
+      },
+      {
+        "function_variant": "batteryPowerStorage",
+        "action_type": "StoreBatteryChemicalEnergy",
+        "realizers": [
+          "LithiumIonBatteryThermalEnclosure"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:313"
+        ]
+      },
+      {
+        "function_variant": "fuelCellPowerStorage",
+        "action_type": "StoreRegenerativeFuelCellEnergy",
+        "realizers": [
+          "RegenerativeFuelCellSystem"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:317"
+        ]
+      },
+      {
+        "function_variant": "heatPipeRadiativeRejection",
+        "action_type": "RejectHeatViaRadiativeVCHP",
+        "realizers": [
+          "VariableConductanceHeatPipeRadiator"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:322"
+        ]
+      },
+      {
+        "function_variant": "radioisotopeHeatingSurvival",
+        "action_type": "SustainThermalViaRHU",
+        "realizers": [
+          "RadioisotopeHeaterUnit"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:326"
+        ]
+      },
+      {
+        "function_variant": "pumpedFluidLoopCooling",
+        "action_type": "CirculateCoolantViaPumpedLoop",
+        "realizers": [
+          "MechanicallyPumpedFluidLoop"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:330"
+        ]
+      },
+      {
+        "function_variant": "electrodynamicDustShielding",
+        "action_type": "RepelDustViaElectrodynamicShield",
+        "realizers": [
+          "ElectrodynamicDustShield"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:335"
+        ]
+      },
+      {
+        "function_variant": "abrasiveDustMechanicalSealing",
+        "action_type": "SealJointsAgainstAbrasiveDust",
+        "realizers": [
+          "LabyrinthRotaryLipSeal"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:339"
+        ]
+      },
+      {
+        "function_variant": "mechanicalDustBrushing",
+        "action_type": "WipeDustViaMechanicalBrushing",
+        "realizers": [
+          "MechanicalWiperCleaningSystem"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:343"
+        ]
+      },
+      {
+        "function_variant": "directToEarthComm",
+        "action_type": "CommunicateDirectToEarth",
+        "realizers": [
+          "DirectToEarthSteerableParabolicAntenna"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:348"
+        ]
+      },
+      {
+        "function_variant": "orbitalRelayComm",
+        "action_type": "CommunicateViaOrbitalRelay",
+        "realizers": [
+          "OrbitalRelayLowGainPatchAntenna"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:352"
+        ]
+      },
+      {
+        "function_variant": "lightToolAndSampleCarriage",
+        "action_type": "CarryLightToolsAndSamples",
+        "realizers": [
+          "LightSampleCarrierBasket"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:370"
+        ]
+      },
+      {
+        "function_variant": "automatedPalletHandling",
+        "action_type": "SecurePalletsOnDeck",
+        "realizers": [
+          "CargoDeckTieDownLatchingSystem"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:374"
+        ]
+      },
+      {
+        "function_variant": "heavyAssetOffloadingAndUmbilical",
+        "action_type": "OffloadPayloadViaRoboticCrane",
+        "realizers": [
+          "RoboticManipulatorCrane"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:378"
+        ]
+      },
+      {
+        "function_variant": "regolithEarthmovingAndGrading",
+        "action_type": "ExcavateAndGradeRegolith",
+        "realizers": [
+          "RegolithExcavationGradingBlade"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:382"
+        ]
+      },
+      {
+        "function_variant": "surfaceSampleCollection",
+        "action_type": "RetrieveSurfaceGeologicalSamples",
+        "realizers": [
+          "SurfaceGeologicalSampleTongsBox"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:387"
+        ]
+      },
+      {
+        "function_variant": "deepSubsurfaceCryoDrilling",
+        "action_type": "ExtractSubsurfaceCoreViaDrill",
+        "realizers": [
+          "RotaryPercussiveSubsurfaceDrill"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:391"
+        ]
+      },
+      {
+        "function_variant": "cryogenicVolatilePreservation",
+        "action_type": "StoreSamplesCryogenically",
+        "realizers": [
+          "CryogenicVolatileSampleFreezer"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:395"
+        ]
+      },
+      {
+        "function_variant": "inSituAnalyticalSpectrometry",
+        "action_type": "AnalyzeVolatilesViaSpectrometry",
+        "realizers": [
+          "PolarVolatilesSpectrometerSuite"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:399"
+        ]
+      },
+      {
+        "function_variant": "openAmbientCrewSupport",
+        "action_type": "SupportSuitedCrewInAmbient",
+        "realizers": [
+          "UnpressurizedCrewSeatAndUmbilical"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:404"
+        ]
+      },
+      {
+        "function_variant": "closedCabinECLSS",
+        "action_type": "MaintainCabinAtmosphereECLSS",
+        "realizers": [
+          "PressurizedCabinLifeSupportModule"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:408"
+        ]
+      }
+    ],
+    "c3_gaps": [],
+    "c4_allocating": [
+      {
+        "physical_variant": "rockerBogieSuspension",
+        "part_type": "RockerBogieSuspension",
+        "allocations": [
+          "TraverseSurfaceViaWheels"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:282"
+        ]
+      },
+      {
+        "physical_variant": "activeArticulatedSuspension",
+        "part_type": "ActiveArticulatedSuspension",
+        "allocations": [
+          "TraverseSurfaceViaWheels"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:286"
+        ]
+      },
+      {
+        "physical_variant": "trackedDriveCrawler",
+        "part_type": "TrackedDriveCrawler",
+        "allocations": [
+          "TraverseSurfaceViaTracks"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:290"
+        ]
+      },
+      {
+        "physical_variant": "superelasticSmaMeshTire",
+        "part_type": "SuperelasticSmaMeshTire",
+        "allocations": [
+          "ProvideCompliantGroundContact"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:295"
+        ]
+      },
+      {
+        "physical_variant": "apolloWireMeshWheel",
+        "part_type": "ApolloWireMeshWheel",
+        "allocations": [
+          "ProvideWireMeshGroundContact"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:299"
+        ]
+      },
+      {
+        "physical_variant": "continuousRubberizedSteelTrack",
+        "part_type": "ContinuousRubberizedSteelTracks",
+        "allocations": [
+          "ProvideTrackedGroundContact"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:303"
+        ]
+      },
+      {
+        "physical_variant": "trackingGimbalSolarArray",
+        "part_type": "TrackingGimbalSolarArray",
+        "allocations": [
+          "GenerateSolarPhotovoltaicPower"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:308"
+        ]
+      },
+      {
+        "physical_variant": "lithiumIonBatteryThermalEnclosure",
+        "part_type": "LithiumIonBatteryThermalEnclosure",
+        "allocations": [
+          "StoreBatteryChemicalEnergy"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:313"
+        ]
+      },
+      {
+        "physical_variant": "regenerativeFuelCellSystem",
+        "part_type": "RegenerativeFuelCellSystem",
+        "allocations": [
+          "StoreRegenerativeFuelCellEnergy"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:317"
+        ]
+      },
+      {
+        "physical_variant": "variableConductanceHeatPipeRadiator",
+        "part_type": "VariableConductanceHeatPipeRadiator",
+        "allocations": [
+          "RejectHeatViaRadiativeVCHP"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:322"
+        ]
+      },
+      {
+        "physical_variant": "radioisotopeHeaterUnit",
+        "part_type": "RadioisotopeHeaterUnit",
+        "allocations": [
+          "SustainThermalViaRHU"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:326"
+        ]
+      },
+      {
+        "physical_variant": "mechanicallyPumpedFluidLoop",
+        "part_type": "MechanicallyPumpedFluidLoop",
+        "allocations": [
+          "CirculateCoolantViaPumpedLoop"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:330"
+        ]
+      },
+      {
+        "physical_variant": "electrodynamicDustShield",
+        "part_type": "ElectrodynamicDustShield",
+        "allocations": [
+          "RepelDustViaElectrodynamicShield"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:335"
+        ]
+      },
+      {
+        "physical_variant": "labyrinthRotaryLipSeal",
+        "part_type": "LabyrinthRotaryLipSeal",
+        "allocations": [
+          "SealJointsAgainstAbrasiveDust"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:339"
+        ]
+      },
+      {
+        "physical_variant": "mechanicalWiperCleaningSystem",
+        "part_type": "MechanicalWiperCleaningSystem",
+        "allocations": [
+          "WipeDustViaMechanicalBrushing"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:343"
+        ]
+      },
+      {
+        "physical_variant": "directToEarthSteerableParabolicAntenna",
+        "part_type": "DirectToEarthSteerableParabolicAntenna",
+        "allocations": [
+          "CommunicateDirectToEarth"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:348"
+        ]
+      },
+      {
+        "physical_variant": "orbitalRelayLowGainPatchAntenna",
+        "part_type": "OrbitalRelayLowGainPatchAntenna",
+        "allocations": [
+          "CommunicateViaOrbitalRelay"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:352"
+        ]
+      },
+      {
+        "physical_variant": "stereoNavcamPolarLidarSuite",
+        "part_type": "StereoNavcamPolarLidarSuite",
+        "allocations": [
+          "NavigateAutonomouslyViaVisionLidar"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:357"
+        ]
+      },
+      {
+        "physical_variant": "manualSuitCockpitControls",
+        "part_type": "ManualSuitCockpitControls",
+        "allocations": [
+          "ControlVehicleManuallyInSuit"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:361"
+        ]
+      },
+      {
+        "physical_variant": "teleoperationControlConsole",
+        "part_type": "TeleoperationControlConsole",
+        "allocations": [
+          "TeleoperateFromRemoteConsole"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:365"
+        ]
+      },
+      {
+        "physical_variant": "lightSampleCarrierBasket",
+        "part_type": "LightSampleCarrierBasket",
+        "allocations": [
+          "CarryLightToolsAndSamples"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:370"
+        ]
+      },
+      {
+        "physical_variant": "cargoDeckTieDownLatchingSystem",
+        "part_type": "CargoDeckTieDownLatchingSystem",
+        "allocations": [
+          "SecurePalletsOnDeck"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:374"
+        ]
+      },
+      {
+        "physical_variant": "roboticManipulatorCrane",
+        "part_type": "RoboticManipulatorCrane",
+        "allocations": [
+          "OffloadPayloadViaRoboticCrane"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:378"
+        ]
+      },
+      {
+        "physical_variant": "regolithExcavationGradingBlade",
+        "part_type": "RegolithExcavationGradingBlade",
+        "allocations": [
+          "ExcavateAndGradeRegolith"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:382"
+        ]
+      },
+      {
+        "physical_variant": "surfaceGeologicalSampleTongsBox",
+        "part_type": "SurfaceGeologicalSampleTongsBox",
+        "allocations": [
+          "RetrieveSurfaceGeologicalSamples"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:387"
+        ]
+      },
+      {
+        "physical_variant": "rotaryPercussiveSubsurfaceDrill",
+        "part_type": "RotaryPercussiveSubsurfaceDrill",
+        "allocations": [
+          "ExtractSubsurfaceCoreViaDrill"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:391"
+        ]
+      },
+      {
+        "physical_variant": "cryogenicVolatileSampleFreezer",
+        "part_type": "CryogenicVolatileSampleFreezer",
+        "allocations": [
+          "StoreSamplesCryogenically"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:395"
+        ]
+      },
+      {
+        "physical_variant": "polarVolatilesSpectrometerSuite",
+        "part_type": "PolarVolatilesSpectrometerSuite",
+        "allocations": [
+          "AnalyzeVolatilesViaSpectrometry"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:399"
+        ]
+      },
+      {
+        "physical_variant": "unpressurizedCrewSeatAndUmbilical",
+        "part_type": "UnpressurizedCrewSeatAndUmbilical",
+        "allocations": [
+          "SupportSuitedCrewInAmbient"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:404"
+        ]
+      },
+      {
+        "physical_variant": "pressurizedCabinLifeSupportModule",
+        "part_type": "PressurizedCabinLifeSupportModule",
+        "allocations": [
+          "MaintainCabinAtmosphereECLSS"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\physical_features.sysml:408"
+        ]
+      }
+    ],
+    "c4_gaps": [],
+    "c5_bound": [
+      {
+        "variant": "localSortieMobility",
+        "featureName": "localSortieMobility",
+        "featureModel": "SurfaceMobilityFunctionalFeatureModel",
+        "evidence": "Product Line\\Functional\\functional_features.sysml:134"
+      },
+      {
+        "variant": "regionalHabitationMobility",
+        "featureName": "regionalHabitationMobility",
+        "featureModel": "SurfaceMobilityFunctionalFeatureModel",
+        "evidence": "Product Line\\Functional\\functional_features.sysml:137"
+      },
+      {
+        "variant": "extremeColdPSRMobility",
+        "featureName": "extremeColdPSRMobility",
+        "featureModel": "SurfaceMobilityFunctionalFeatureModel",
+        "evidence": "Product Line\\Functional\\functional_features.sysml:140"
+      },
+      {
+        "variant": "heavyCargoHaulageMobility",
+        "featureName": "heavyCargoHaulageMobility",
+        "featureModel": "SurfaceMobilityFunctionalFeatureModel",
+        "evidence": "Product Line\\Functional\\functional_features.sysml:143"
+      },
+      {
+        "variant": "civilTerrainManipulationMobility",
+        "featureName": "civilTerrainManipulationMobility",
+        "featureModel": "SurfaceMobilityFunctionalFeatureModel",
+        "evidence": "Product Line\\Functional\\functional_features.sysml:146"
+      },
+      {
+        "variant": "roboticProspectingMobility",
+        "featureName": "roboticProspectingMobility",
+        "featureModel": "SurfaceMobilityFunctionalFeatureModel",
+        "evidence": "Product Line\\Functional\\functional_features.sysml:149"
+      },
+      {
+        "variant": "compliantTireContact",
+        "featureName": "compliantTireContact",
+        "featureModel": "SurfaceMobilityFunctionalFeatureModel",
+        "evidence": "Product Line\\Functional\\functional_features.sysml:155"
+      },
+      {
+        "variant": "wireMeshWheelContact",
+        "featureName": "wireMeshWheelContact",
+        "featureModel": "SurfaceMobilityFunctionalFeatureModel",
+        "evidence": "Product Line\\Functional\\functional_features.sysml:158"
+      },
+      {
+        "variant": "continuousTrackContact",
+        "featureName": "continuousTrackContact",
+        "featureModel": "SurfaceMobilityFunctionalFeatureModel",
+        "evidence": "Product Line\\Functional\\functional_features.sysml:161"
+      },
+      {
+        "variant": "manualCrewPilotedDriving",
+        "featureName": "manualCrewPilotedDriving",
+        "featureModel": "SurfaceMobilityFunctionalFeatureModel",
+        "evidence": "Product Line\\Functional\\functional_features.sysml:167"
+      },
+      {
+        "variant": "autonomousWayfinding",
+        "featureName": "autonomousWayfinding",
+        "featureModel": "SurfaceMobilityFunctionalFeatureModel",
+        "evidence": "Product Line\\Functional\\functional_features.sysml:170"
+      },
+      {
+        "variant": "remoteTeleoperation",
+        "featureName": "remoteTeleoperation",
+        "featureModel": "SurfaceMobilityFunctionalFeatureModel",
+        "evidence": "Product Line\\Functional\\functional_features.sysml:173"
+      },
+      {
+        "variant": "solarPowerGeneration",
+        "featureName": "solarPowerGeneration",
+        "featureModel": "SurfaceMobilityFunctionalFeatureModel",
+        "evidence": "Product Line\\Functional\\functional_features.sysml:179"
+      },
+      {
+        "variant": "batteryPowerStorage",
+        "featureName": "batteryPowerStorage",
+        "featureModel": "SurfaceMobilityFunctionalFeatureModel",
+        "evidence": "Product Line\\Functional\\functional_features.sysml:185"
+      },
+      {
+        "variant": "fuelCellPowerStorage",
+        "featureName": "fuelCellPowerStorage",
+        "featureModel": "SurfaceMobilityFunctionalFeatureModel",
+        "evidence": "Product Line\\Functional\\functional_features.sysml:188"
+      },
+      {
+        "variant": "heatPipeRadiativeRejection",
+        "featureName": "heatPipeRadiativeRejection",
+        "featureModel": "SurfaceMobilityFunctionalFeatureModel",
+        "evidence": "Product Line\\Functional\\functional_features.sysml:194"
+      },
+      {
+        "variant": "radioisotopeHeatingSurvival",
+        "featureName": "radioisotopeHeatingSurvival",
+        "featureModel": "SurfaceMobilityFunctionalFeatureModel",
+        "evidence": "Product Line\\Functional\\functional_features.sysml:197"
+      },
+      {
+        "variant": "pumpedFluidLoopCooling",
+        "featureName": "pumpedFluidLoopCooling",
+        "featureModel": "SurfaceMobilityFunctionalFeatureModel",
+        "evidence": "Product Line\\Functional\\functional_features.sysml:200"
+      },
+      {
+        "variant": "electrodynamicDustShielding",
+        "featureName": "electrodynamicDustShielding",
+        "featureModel": "SurfaceMobilityFunctionalFeatureModel",
+        "evidence": "Product Line\\Functional\\functional_features.sysml:206"
+      },
+      {
+        "variant": "abrasiveDustMechanicalSealing",
+        "featureName": "abrasiveDustMechanicalSealing",
+        "featureModel": "SurfaceMobilityFunctionalFeatureModel",
+        "evidence": "Product Line\\Functional\\functional_features.sysml:209"
+      },
+      {
+        "variant": "mechanicalDustBrushing",
+        "featureName": "mechanicalDustBrushing",
+        "featureModel": "SurfaceMobilityFunctionalFeatureModel",
+        "evidence": "Product Line\\Functional\\functional_features.sysml:212"
+      },
+      {
+        "variant": "directToEarthComm",
+        "featureName": "directToEarthComm",
+        "featureModel": "SurfaceMobilityFunctionalFeatureModel",
+        "evidence": "Product Line\\Functional\\functional_features.sysml:218"
+      },
+      {
+        "variant": "orbitalRelayComm",
+        "featureName": "orbitalRelayComm",
+        "featureModel": "SurfaceMobilityFunctionalFeatureModel",
+        "evidence": "Product Line\\Functional\\functional_features.sysml:221"
+      },
+      {
+        "variant": "lightToolAndSampleCarriage",
+        "featureName": "lightToolAndSampleCarriage",
+        "featureModel": "SurfaceMobilityFunctionalFeatureModel",
+        "evidence": "Product Line\\Functional\\functional_features.sysml:227"
+      },
+      {
+        "variant": "automatedPalletHandling",
+        "featureName": "automatedPalletHandling",
+        "featureModel": "SurfaceMobilityFunctionalFeatureModel",
+        "evidence": "Product Line\\Functional\\functional_features.sysml:230"
+      },
+      {
+        "variant": "heavyAssetOffloadingAndUmbilical",
+        "featureName": "heavyAssetOffloadingAndUmbilical",
+        "featureModel": "SurfaceMobilityFunctionalFeatureModel",
+        "evidence": "Product Line\\Functional\\functional_features.sysml:233"
+      },
+      {
+        "variant": "regolithEarthmovingAndGrading",
+        "featureName": "regolithEarthmovingAndGrading",
+        "featureModel": "SurfaceMobilityFunctionalFeatureModel",
+        "evidence": "Product Line\\Functional\\functional_features.sysml:236"
+      },
+      {
+        "variant": "surfaceSampleCollection",
+        "featureName": "surfaceSampleCollection",
+        "featureModel": "SurfaceMobilityFunctionalFeatureModel",
+        "evidence": "Product Line\\Functional\\functional_features.sysml:242"
+      },
+      {
+        "variant": "deepSubsurfaceCryoDrilling",
+        "featureName": "deepSubsurfaceCryoDrilling",
+        "featureModel": "SurfaceMobilityFunctionalFeatureModel",
+        "evidence": "Product Line\\Functional\\functional_features.sysml:245"
+      },
+      {
+        "variant": "cryogenicVolatilePreservation",
+        "featureName": "cryogenicVolatilePreservation",
+        "featureModel": "SurfaceMobilityFunctionalFeatureModel",
+        "evidence": "Product Line\\Functional\\functional_features.sysml:248"
+      },
+      {
+        "variant": "inSituAnalyticalSpectrometry",
+        "featureName": "inSituAnalyticalSpectrometry",
+        "featureModel": "SurfaceMobilityFunctionalFeatureModel",
+        "evidence": "Product Line\\Functional\\functional_features.sysml:251"
+      },
+      {
+        "variant": "openAmbientCrewSupport",
+        "featureName": "openAmbientCrewSupport",
+        "featureModel": "SurfaceMobilityFunctionalFeatureModel",
+        "evidence": "Product Line\\Functional\\functional_features.sysml:257"
+      },
+      {
+        "variant": "closedCabinECLSS",
+        "featureName": "closedCabinECLSS",
+        "featureModel": "SurfaceMobilityFunctionalFeatureModel",
+        "evidence": "Product Line\\Functional\\functional_features.sysml:260"
+      },
+      {
+        "variant": "rockerBogieSuspension",
+        "featureName": "rockerBogieSuspension",
+        "featureModel": "SurfaceMobilityPhysicalFeatureModel",
+        "evidence": "Product Line\\Physical\\physical_features.sysml:419"
+      },
+      {
+        "variant": "activeArticulatedSuspension",
+        "featureName": "activeArticulatedSuspension",
+        "featureModel": "SurfaceMobilityPhysicalFeatureModel",
+        "evidence": "Product Line\\Physical\\physical_features.sysml:422"
+      },
+      {
+        "variant": "trackedDriveCrawler",
+        "featureName": "trackedDriveCrawler",
+        "featureModel": "SurfaceMobilityPhysicalFeatureModel",
+        "evidence": "Product Line\\Physical\\physical_features.sysml:425"
+      },
+      {
+        "variant": "superelasticSmaMeshTire",
+        "featureName": "superelasticSmaMeshTire",
+        "featureModel": "SurfaceMobilityPhysicalFeatureModel",
+        "evidence": "Product Line\\Physical\\physical_features.sysml:430"
+      },
+      {
+        "variant": "apolloWireMeshWheel",
+        "featureName": "apolloWireMeshWheel",
+        "featureModel": "SurfaceMobilityPhysicalFeatureModel",
+        "evidence": "Product Line\\Physical\\physical_features.sysml:433"
+      },
+      {
+        "variant": "continuousRubberizedSteelTrack",
+        "featureName": "continuousRubberizedSteelTrack",
+        "featureModel": "SurfaceMobilityPhysicalFeatureModel",
+        "evidence": "Product Line\\Physical\\physical_features.sysml:436"
+      },
+      {
+        "variant": "trackingGimbalSolarArray",
+        "featureName": "trackingGimbalSolarArray",
+        "featureModel": "SurfaceMobilityPhysicalFeatureModel",
+        "evidence": "Product Line\\Physical\\physical_features.sysml:441"
+      },
+      {
+        "variant": "lithiumIonBatteryThermalEnclosure",
+        "featureName": "lithiumIonBatteryThermalEnclosure",
+        "featureModel": "SurfaceMobilityPhysicalFeatureModel",
+        "evidence": "Product Line\\Physical\\physical_features.sysml:446"
+      },
+      {
+        "variant": "regenerativeFuelCellSystem",
+        "featureName": "regenerativeFuelCellSystem",
+        "featureModel": "SurfaceMobilityPhysicalFeatureModel",
+        "evidence": "Product Line\\Physical\\physical_features.sysml:449"
+      },
+      {
+        "variant": "variableConductanceHeatPipeRadiator",
+        "featureName": "variableConductanceHeatPipeRadiator",
+        "featureModel": "SurfaceMobilityPhysicalFeatureModel",
+        "evidence": "Product Line\\Physical\\physical_features.sysml:454"
+      },
+      {
+        "variant": "radioisotopeHeaterUnit",
+        "featureName": "radioisotopeHeaterUnit",
+        "featureModel": "SurfaceMobilityPhysicalFeatureModel",
+        "evidence": "Product Line\\Physical\\physical_features.sysml:457"
+      },
+      {
+        "variant": "mechanicallyPumpedFluidLoop",
+        "featureName": "mechanicallyPumpedFluidLoop",
+        "featureModel": "SurfaceMobilityPhysicalFeatureModel",
+        "evidence": "Product Line\\Physical\\physical_features.sysml:460"
+      },
+      {
+        "variant": "electrodynamicDustShield",
+        "featureName": "electrodynamicDustShield",
+        "featureModel": "SurfaceMobilityPhysicalFeatureModel",
+        "evidence": "Product Line\\Physical\\physical_features.sysml:465"
+      },
+      {
+        "variant": "labyrinthRotaryLipSeal",
+        "featureName": "labyrinthRotaryLipSeal",
+        "featureModel": "SurfaceMobilityPhysicalFeatureModel",
+        "evidence": "Product Line\\Physical\\physical_features.sysml:468"
+      },
+      {
+        "variant": "mechanicalWiperCleaningSystem",
+        "featureName": "mechanicalWiperCleaningSystem",
+        "featureModel": "SurfaceMobilityPhysicalFeatureModel",
+        "evidence": "Product Line\\Physical\\physical_features.sysml:471"
+      },
+      {
+        "variant": "directToEarthSteerableParabolicAntenna",
+        "featureName": "directToEarthSteerableParabolicAntenna",
+        "featureModel": "SurfaceMobilityPhysicalFeatureModel",
+        "evidence": "Product Line\\Physical\\physical_features.sysml:476"
+      },
+      {
+        "variant": "orbitalRelayLowGainPatchAntenna",
+        "featureName": "orbitalRelayLowGainPatchAntenna",
+        "featureModel": "SurfaceMobilityPhysicalFeatureModel",
+        "evidence": "Product Line\\Physical\\physical_features.sysml:479"
+      },
+      {
+        "variant": "stereoNavcamPolarLidarSuite",
+        "featureName": "stereoNavcamPolarLidarSuite",
+        "featureModel": "SurfaceMobilityPhysicalFeatureModel",
+        "evidence": "Product Line\\Physical\\physical_features.sysml:484"
+      },
+      {
+        "variant": "manualSuitCockpitControls",
+        "featureName": "manualSuitCockpitControls",
+        "featureModel": "SurfaceMobilityPhysicalFeatureModel",
+        "evidence": "Product Line\\Physical\\physical_features.sysml:487"
+      },
+      {
+        "variant": "teleoperationControlConsole",
+        "featureName": "teleoperationControlConsole",
+        "featureModel": "SurfaceMobilityPhysicalFeatureModel",
+        "evidence": "Product Line\\Physical\\physical_features.sysml:490"
+      },
+      {
+        "variant": "lightSampleCarrierBasket",
+        "featureName": "lightSampleCarrierBasket",
+        "featureModel": "SurfaceMobilityPhysicalFeatureModel",
+        "evidence": "Product Line\\Physical\\physical_features.sysml:495"
+      },
+      {
+        "variant": "cargoDeckTieDownLatchingSystem",
+        "featureName": "cargoDeckTieDownLatchingSystem",
+        "featureModel": "SurfaceMobilityPhysicalFeatureModel",
+        "evidence": "Product Line\\Physical\\physical_features.sysml:498"
+      },
+      {
+        "variant": "roboticManipulatorCrane",
+        "featureName": "roboticManipulatorCrane",
+        "featureModel": "SurfaceMobilityPhysicalFeatureModel",
+        "evidence": "Product Line\\Physical\\physical_features.sysml:501"
+      },
+      {
+        "variant": "regolithExcavationGradingBlade",
+        "featureName": "regolithExcavationGradingBlade",
+        "featureModel": "SurfaceMobilityPhysicalFeatureModel",
+        "evidence": "Product Line\\Physical\\physical_features.sysml:504"
+      },
+      {
+        "variant": "surfaceGeologicalSampleTongsBox",
+        "featureName": "surfaceGeologicalSampleTongsBox",
+        "featureModel": "SurfaceMobilityPhysicalFeatureModel",
+        "evidence": "Product Line\\Physical\\physical_features.sysml:509"
+      },
+      {
+        "variant": "rotaryPercussiveSubsurfaceDrill",
+        "featureName": "rotaryPercussiveSubsurfaceDrill",
+        "featureModel": "SurfaceMobilityPhysicalFeatureModel",
+        "evidence": "Product Line\\Physical\\physical_features.sysml:512"
+      },
+      {
+        "variant": "cryogenicVolatileSampleFreezer",
+        "featureName": "cryogenicVolatileSampleFreezer",
+        "featureModel": "SurfaceMobilityPhysicalFeatureModel",
+        "evidence": "Product Line\\Physical\\physical_features.sysml:515"
+      },
+      {
+        "variant": "polarVolatilesSpectrometerSuite",
+        "featureName": "polarVolatilesSpectrometerSuite",
+        "featureModel": "SurfaceMobilityPhysicalFeatureModel",
+        "evidence": "Product Line\\Physical\\physical_features.sysml:518"
+      },
+      {
+        "variant": "unpressurizedCrewSeatAndUmbilical",
+        "featureName": "unpressurizedCrewSeatAndUmbilical",
+        "featureModel": "SurfaceMobilityPhysicalFeatureModel",
+        "evidence": "Product Line\\Physical\\physical_features.sysml:523"
+      },
+      {
+        "variant": "pressurizedCabinLifeSupportModule",
+        "featureName": "pressurizedCabinLifeSupportModule",
+        "featureModel": "SurfaceMobilityPhysicalFeatureModel",
+        "evidence": "Product Line\\Physical\\physical_features.sysml:526"
+      }
+    ],
+    "c5_gaps": [],
+    "c6_gaps": [],
+    "c7_architectures": [
+      {
+        "architecture": "ArtemisBaseExplorationFunctionalArchitecture",
+        "status": "REALIZABLE"
+      },
+      {
+        "architecture": "LandingSiteExplorationFunctionalArchitecture",
+        "status": "REALIZABLE"
+      },
+      {
+        "architecture": "BasicBaseBuildingFunctionalArchitecture",
+        "status": "REALIZABLE"
+      },
+      {
+        "architecture": "PermanentlyShadowedRegionExplorationFunctionalArchitecture",
+        "status": "REALIZABLE"
+      },
+      {
+        "architecture": "LongTraverseFunctionalArchitecture",
+        "status": "REALIZABLE"
+      },
+      {
+        "architecture": "LightChasingFunctionalArchitecture",
+        "status": "REALIZABLE"
+      },
+      {
+        "architecture": "IsruDemoFunctionalArchitecture",
+        "status": "REALIZABLE"
+      },
+      {
+        "architecture": "IsruDeploymentFunctionalArchitecture",
+        "status": "REALIZABLE"
+      },
+      {
+        "architecture": "MoonBaseCargoMovementFunctionalArchitecture",
+        "status": "REALIZABLE"
+      },
+      {
+        "architecture": "TerrainPreparationFunctionalArchitecture",
+        "status": "REALIZABLE"
+      },
+      {
+        "architecture": "PolarVolatilesProspectingFunctionalArchitecture",
+        "status": "REALIZABLE"
+      }
+    ]
+  }
+}

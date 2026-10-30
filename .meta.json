@@ -1,0 +1,16 @@
+{
+  "index": {
+    "CoSMAQuantitiesAndUnitsPackage": "Auxiliary_Models/CoSMAQuantitiesAndUnitsPackage.sysml",
+    "CoSMAViewsPackage": "Auxiliary_Models/CoSMAViewsPackage.sysml",
+    "PLEML": "Auxiliary_Models/PLEML.sysml",
+    "CoSMAPackage": "Auxiliary_Models/CoSMAPackage.sysml",
+    "MoonToMarsObjectives": "Product Line Context/MoonToMarsObjectives.sysml",
+    "MoonToMarsUseCases": "Product Line Context/MoonToMarsUseCases.sysml",
+    "MoonToMarsCapabilities": "Product Line Context/MoonToMarsCapabilities.sysml",
+    "SubArchitecturePurpose": "Product Line/Purpose/SubArchitecturePurpose.sysml",
+    "OperationsDefinitions": "Product Line/Operational/OperationsDefinitions.sysml",
+    "SubArchitectureOps": "Product Line/Operational/SubArchitectureOps.sysml",
+    "SubArchitectureFunctional": "Product Line/Functional/functional_features.sysml",
+    "SubArchitecturePhysical": "Product Line/Physical/physical_features.sysml"
+  }
+}

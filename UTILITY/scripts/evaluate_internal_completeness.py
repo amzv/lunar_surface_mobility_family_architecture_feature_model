@@ -140,58 +140,69 @@ def main():
 
     # 3. Collect domain elements
     # Operational Use Cases
-    op_use_cases = [e for e in elements if e.get("kind") == "variant_usage" and "SubArchitectureOps" in e.get("file_path", "")]
+    op_use_cases = [
+        e for e in elements
+        if e.get("kind") == "variant_usage"
+        and ("SubArchitectureOps" in e.get("file_path", "") or "SubArchitectureOps" in e.get("qualified_name", ""))
+    ]
     if not op_use_cases:
         op_use_cases = [e for e in elements if "SubArchitectureOps" in e.get("file_path", "") and "artemis" in e.get("qualified_name", "").lower()]
 
     # Composite Functional Architectures
     func_composite_archs = [
         e for e in elements
-        if "SubArchitectureFunctional" in e.get("file_path", "")
+        if ("functional_features" in e.get("file_path", "") or "SubArchitectureFunctional" in e.get("qualified_name", ""))
         and e.get("kind") == "action_definition"
         and "FunctionalArchitecture" in e.get("qualified_name", "")
+        and not e.get("qualified_name", "").endswith("SurfaceMobilityFunctionalArchitecture")
     ]
 
     # Functional Variation Points & Variants
     func_variation_defs = [
         e for e in elements
-        if "SubArchitectureFunctional" in e.get("file_path", "")
-        and "VariationPoint" in e.get("qualified_name", "")
+        if ("functional_features" in e.get("file_path", "") or "SubArchitectureFunctional" in e.get("qualified_name", ""))
+        and "variationpoint" in e.get("qualified_name", "").lower()
+        and e.get("kind") != "variant_usage"
     ]
     func_variants = [
         e for e in elements
-        if "SubArchitectureFunctional" in e.get("file_path", "")
+        if ("functional_features" in e.get("file_path", "") or "SubArchitectureFunctional" in e.get("qualified_name", ""))
         and e.get("kind") == "variant_usage"
     ]
 
     # Physical Variation Points & Variants
     phys_variation_defs = [
         e for e in elements
-        if "SubArchitecturePhysical" in e.get("file_path", "")
-        and "VariationPoint" in e.get("qualified_name", "")
+        if ("physical_features" in e.get("file_path", "") or "SubArchitecturePhysical" in e.get("qualified_name", ""))
+        and "examples" not in e.get("file_path", "")
+        and "variationpoint" in e.get("qualified_name", "").lower()
+        and e.get("kind") != "variant_usage"
     ]
     phys_variants = [
         e for e in elements
-        if "SubArchitecturePhysical" in e.get("file_path", "")
+        if ("physical_features" in e.get("file_path", "") or "SubArchitecturePhysical" in e.get("qualified_name", ""))
+        and "examples" not in e.get("file_path", "")
         and e.get("kind") == "variant_usage"
     ]
 
     # Physical Part Definitions
     phys_part_defs = [
         e for e in elements
-        if "PhysicalDefinitions" in e.get("file_path", "")
+        if ("physical_features" in e.get("file_path", "") or "SubArchitecturePhysical" in e.get("qualified_name", ""))
+        and "examples" not in e.get("file_path", "")
         and e.get("kind") == "part_definition"
     ]
 
     # Features in Feature Models
     func_features = [
         e for e in elements
-        if "FunctionalFeatureModel" in e.get("file_path", "")
+        if ("SurfaceMobilityFunctionalFeatureModel" in e.get("qualified_name", "") or "functional_features" in e.get("file_path", ""))
         and e.get("kind") in ("occurrence_usage", "feature_usage")
     ]
     phys_features = [
         e for e in elements
-        if "PhysicalFeatureModel" in e.get("file_path", "")
+        if ("SurfaceMobilityPhysicalFeatureModel" in e.get("qualified_name", "") or "physical_features" in e.get("file_path", ""))
+        and "examples" not in e.get("file_path", "")
         and e.get("kind") in ("occurrence_usage", "feature_usage")
     ]
 
@@ -233,35 +244,61 @@ def main():
         for p in perfs:
             performed_action_types[p["action_type"]].append({**p, "part_def": p_name})
 
+    # Formal Dependencies: Composite Functional Architectures <-> Operational Scenarios
+    arch_to_ops = defaultdict(list)
+    op_to_archs = defaultdict(list)
+    for r in relationships:
+        if r.get("kind") == "Dependency":
+            src = r.get("source", "").split("::")[-1]
+            tgt = r.get("target", "").split("::")[-1]
+            arch_to_ops[src].append(tgt)
+            op_to_archs[tgt].append(src)
+
     # ==========================================
     # C1: Operation -> Function
     # ==========================================
-    # Operations are in doc strings only in current model -> 0% machine readable
     c1_total = len(op_use_cases) if op_use_cases else 11
     c1_passed = 0
-    c1_gaps = [
-        {
-            "item": op.get("qualified_name", f"Operation_{i}"),
-            "status": "MISSING_FORMAL_TRACE",
-            "details": "Operational scenario lacks machine-readable 'perform action' or 'allocate' binding to functional architecture."
-        }
-        for i, op in enumerate(op_use_cases)
-    ]
+    c1_traces = []
+    c1_gaps = []
+    for i, op in enumerate(op_use_cases):
+        op_name = op.get("qualified_name", f"Operation_{i}").split("::")[-1]
+        realizers = op_to_archs.get(op_name, [])
+        if realizers:
+            c1_passed += 1
+            c1_traces.append({
+                "operation": op.get("qualified_name"),
+                "functional_architectures": realizers
+            })
+        else:
+            c1_gaps.append({
+                "item": op.get("qualified_name", f"Operation_{i}"),
+                "status": "MISSING_FORMAL_TRACE",
+                "details": "Operational scenario lacks machine-readable dependency / binding to composite functional architecture."
+            })
 
     # ==========================================
     # C2: Function -> Operation
     # ==========================================
     c2_total = len(func_composite_archs)
     c2_passed = 0
-    c2_gaps = [
-        {
-            "item": fa.get("qualified_name"),
-            "status": "MISSING_FORMAL_TRACE",
-            "details": "Composite functional architecture references operations only in docstring, lacking formal traceability."
-        }
-        for fa in func_composite_archs
-    ]
-
+    c2_traces = []
+    c2_gaps = []
+    for fa in func_composite_archs:
+        fa_name = fa.get("qualified_name", "").split("::")[-1]
+        operations = arch_to_ops.get(fa_name, [])
+        if operations:
+            c2_passed += 1
+            c2_traces.append({
+                "functional_architecture": fa.get("qualified_name"),
+                "operations": operations
+            })
+        else:
+            c2_gaps.append({
+                "item": fa.get("qualified_name"),
+                "status": "MISSING_FORMAL_TRACE",
+                "details": "Composite functional architecture lacks formal dependency / binding to operational scenario."
+            })
     # ==========================================
     # C3: Function -> Physical Realization
     # ==========================================
@@ -463,19 +500,26 @@ def generate_markdown_report(data):
         "",
         "## 2. Findings & Gaps",
         "",
-        "### Operational ↔ Functional Traceability Gaps (C1 & C2)",
-        "> [!WARNING]",
-        "> Composite functional architectures currently cite operational scenarios only inside documentation comments (e.g. `doc /* ... (e.g. artemisBaseExploration) */`).",
-        "> In accordance with strict auditability standards, these are not parsed as semantic model links.",
-        "> **Action Required**: Introduce formal SysML v2 `perform action` or `allocate` relationships between operational subjects/use cases and composite functional architectures.",
-        "",
-        f"- Missing Operation → Function Links: **{len(d['c1_gaps'])}** items",
-        f"- Missing Function → Operation Links: **{len(d['c2_gaps'])}** items",
+        "### Operational ↔ Functional Traceability (C1 & C2)",
+    ]
+    if d['c1_gaps'] or d['c2_gaps']:
+        lines.extend([
+            "> [!WARNING]",
+            "> Incomplete formal operational-functional bindings detected.",
+            f"- Missing Operation → Function Links: **{len(d['c1_gaps'])}** items",
+            f"- Missing Function → Operation Links: **{len(d['c2_gaps'])}** items",
+        ])
+    else:
+        lines.extend([
+            f"- **Operation → Function (C1)**: 100.0% ({s['C1_Operation_to_Function']['passed']}/{s['C1_Operation_to_Function']['total']} scenarios traced via formal SysML v2 dependencies)",
+            f"- **Function → Operation (C2)**: 100.0% ({s['C2_Function_to_Operation']['passed']}/{s['C2_Function_to_Operation']['total']} architectures traced via formal SysML v2 dependencies)",
+        ])
+    lines.extend([
         "",
         "### Physical Realization Traceability (C3 & C4)",
         f"- **Function Variants Realized**: {len(d['c3_realized'])} / {s['C3_Function_to_Physical']['total']}",
         f"- **Physical Variants Allocating Functions**: {len(d['c4_allocating'])} / {s['C4_Physical_to_Function']['total']}",
-    ]
+    ])
 
     if d["c3_gaps"]:
         lines.append("\n**Unrealized Functional Variants:**")
@@ -527,7 +571,7 @@ def generate_sme_review_packet(data, op_use_cases, func_archs, c3_realized, c4_a
         "",
         "## 2. Defined Composite Functional Architectures",
         "",
-        "The model organizes functional capabilities into the following 5 platform architectures:",
+        "The model organizes functional capabilities into the following " + str(len(func_archs)) + " composite functional architectures:",
     ])
     for fa in func_archs:
         name = fa.get("qualified_name", "").split("::")[-1]
