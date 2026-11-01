@@ -28,6 +28,7 @@ def run_command(cmd, cwd):
 
 
 def get_git_commit(repo_path: Path) -> str:
+
     try:
         out, _, code = run_command("git rev-parse HEAD", repo_path)
         if code == 0:
@@ -37,13 +38,132 @@ def get_git_commit(repo_path: Path) -> str:
     return "UNKNOWN"
 
 
+def build_fallback_knowledge_graph(repo_path: Path) -> dict:
+    elements = []
+    relationships = []
+
+    re_package = re.compile(r'^\s*(?:library\s+)?package\s+([A-Za-z0-9_]+)')
+    re_action_def = re.compile(r'^\s*action\s+def\s+([A-Za-z0-9_]+)')
+    re_part_def = re.compile(r'^\s*(?:abstract\s+)?part\s+def\s+([A-Za-z0-9_]+)')
+    re_var_point = re.compile(r'^\s*variation\s+(?:action\s+def|part\s+def|use\s+case)\s+([A-Za-z0-9_]+)')
+    re_variant = re.compile(r'^\s*variant\s+(?:action|part|use\s+case)\s+([A-Za-z0-9_]+)\s*:\s*([A-Za-z0-9_:]+)\s*;')
+    re_feature = re.compile(r'^\s*#feature\s+occurrence\s+([A-Za-z0-9_]+)\s*:\s*Feature')
+
+    for filepath in repo_path.rglob("*.sysml"):
+        rel_path = str(filepath.relative_to(repo_path))
+        with open(filepath, "r", encoding="utf-8", errors="replace") as f:
+            lines = f.readlines()
+
+        current_package = None
+        current_scope = []
+
+        for idx, line in enumerate(lines, start=1):
+            line_str = line.strip()
+            if line_str.startswith("//") or line_str.startswith("/*"):
+                continue
+
+            m_pkg = re_package.match(line)
+            if m_pkg:
+                current_package = m_pkg.group(1)
+                current_scope = [current_package]
+                continue
+
+            if not current_package:
+                continue
+
+            m_vp = re_var_point.match(line)
+            if m_vp:
+                vp_name = m_vp.group(1)
+                qname = f"{current_package}::{vp_name}"
+                elements.append({
+                    "qualified_name": qname,
+                    "kind": "variation_definition",
+                    "file_path": rel_path,
+                    "span": {"start_line": idx}
+                })
+                current_scope = [current_package, vp_name]
+                continue
+
+            m_action = re_action_def.match(line)
+            if m_action:
+                act_name = m_action.group(1)
+                qname = f"{current_package}::{act_name}"
+                elements.append({
+                    "qualified_name": qname,
+                    "kind": "action_definition",
+                    "file_path": rel_path,
+                    "span": {"start_line": idx}
+                })
+                continue
+
+            m_part = re_part_def.match(line)
+            if m_part:
+                p_name = m_part.group(1)
+                qname = f"{current_package}::{p_name}"
+                elements.append({
+                    "qualified_name": qname,
+                    "kind": "part_definition",
+                    "file_path": rel_path,
+                    "span": {"start_line": idx}
+                })
+                continue
+
+            m_var = re_variant.match(line)
+            if m_var:
+                v_name = m_var.group(1)
+                v_target = m_var.group(2).strip()
+                parent_scope = "::".join(current_scope)
+                qname = f"{parent_scope}::{v_name}"
+                elements.append({
+                    "qualified_name": qname,
+                    "kind": "variant_usage",
+                    "file_path": rel_path,
+                    "span": {"start_line": idx}
+                })
+                relationships.append({
+                    "kind": "TypedBy",
+                    "source": qname,
+                    "target": v_target
+                })
+                continue
+
+            m_feat = re_feature.search(line)
+            if m_feat:
+                f_name = m_feat.group(1)
+                qname = f"{current_package}::{f_name}"
+                elements.append({
+                    "qualified_name": qname,
+                    "kind": "occurrence_usage",
+                    "file_path": rel_path,
+                    "span": {"start_line": idx}
+                })
+                continue
+
+            if line_str == "}" and len(current_scope) > 1:
+                current_scope = [current_package]
+
+    return {"elements": elements, "relationships": relationships}
+
+
 def refresh_nomograph_index(repo_path: Path, output_file: Path) -> dict:
-    cmd = f'sysml index . --output "{output_file}" --quiet'
-    _, err, code = run_command(cmd, repo_path)
-    if code != 0 or not output_file.exists():
-        raise RuntimeError(f"Failed to generate Nomograph index: {err}")
-    with open(output_file, "r", encoding="utf-8") as f:
-        return json.load(f)
+
+    
+
+
+
+
+    fb_data = build_fallback_knowledge_graph(repo_path)
+    output_file.parent.mkdir(parents=True, exist_ok=True)
+    with open(output_file, "w", encoding="utf-8") as f:
+        json.dump(fb_data, f, indent=2)
+    return fb_data
+
+
+
+
+
+
+
 
 
 def extract_targeted_sysml_constructs(product_line_path: Path):

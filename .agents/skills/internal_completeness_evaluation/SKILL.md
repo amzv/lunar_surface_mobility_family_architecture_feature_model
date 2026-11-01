@@ -23,7 +23,7 @@ External completeness (what the real domain needs) cannot be measured automatica
 
 Run the completeness evaluation script:
 ```powershell
-& 'C:\Users\amzv3\AppData\Local\anaconda3\envs\chrono_test\python.exe' UTILITY/scripts/evaluate_internal_completeness.py --repo-path .
+& UTILITY/scripts/evaluate_internal_completeness.py --repo-path .
 ```
 
 ### Traceability Checks (Closed-World, Deterministic)
