@@ -10,7 +10,7 @@ Whenever you are asked to generate, modify, or refactor SysML v2 (`.sysml`) code
 1. **Write/Modify Code**: Implement the requested SysML v2 code and save it to the appropriate `.sysml` file.
 2. **Validate**: You must verify your code using the repository's validation script. Run the following command in the terminal:
    ```powershell
-   python UTILITY/validate_model.py --repo-path .
+   python UTILITY/scripts/validate_model.py --repo-path .
    ```
    *(If validating action packages or files defining actions/test plans, ensure the visualization uses `--view Action` or `--viz-elements <PackageName>:Action` so that action flows are rendered correctly).*
 3. **Analyze Output**: Carefully review the output of the validation script. Look for any errors reported by the SysML v2 Jupyter Kernel (e.g., syntax errors, reference errors, or failed `%show` / `%viz` commands).
