@@ -1,0 +1,809 @@
+{
+  "metadata": {
+    "timestamp_utc": "2026-11-01T19:34:05.828931+00:00",
+    "git_commit": "db4b3fb09aa52cec7f10977a45cb93e790faebad",
+    "tool": "evaluate_internal_completeness.py",
+    "nomograph_version": "0.2.0",
+    "extractor_used": "targeted_lexical_for_perform_and_FB"
+  },
+  "summary": {
+    "C1_Operation_to_Function": {
+      "passed": 0,
+      "total": 11,
+      "ratio": 0.0,
+      "status": "FAIL"
+    },
+    "C2_Function_to_Operation": {
+      "passed": 0,
+      "total": 11,
+      "ratio": 0.0,
+      "status": "FAIL"
+    },
+    "C3_Function_to_Physical": {
+      "passed": 20,
+      "total": 20,
+      "ratio": 1.0,
+      "status": "PASS"
+    },
+    "C4_Physical_to_Function": {
+      "passed": 20,
+      "total": 20,
+      "ratio": 1.0,
+      "status": "PASS"
+    },
+    "C5_Element_Feature_Binding": {
+      "passed": 40,
+      "total": 40,
+      "ratio": 1.0,
+      "status": "PASS"
+    },
+    "C6_Variation_Integrity": {
+      "passed": 52,
+      "total": 52,
+      "ratio": 1.0,
+      "status": "PASS"
+    },
+    "C7_Per_Architecture_Realizability": {
+      "passed": 11,
+      "total": 11,
+      "ratio": 1.0,
+      "status": "PASS"
+    }
+  },
+  "details": {
+    "c1_gaps": [],
+    "c2_gaps": [
+      {
+        "item": "SubArchitectureFunctional::ArtemisBaseExplorationFunctionalArchitecture",
+        "status": "MISSING_FORMAL_TRACE",
+        "details": "Composite functional architecture references operations only in docstring, lacking formal traceability."
+      },
+      {
+        "item": "SubArchitectureFunctional::LandingSiteExplorationFunctionalArchitecture",
+        "status": "MISSING_FORMAL_TRACE",
+        "details": "Composite functional architecture references operations only in docstring, lacking formal traceability."
+      },
+      {
+        "item": "SubArchitectureFunctional::BasicBaseBuildingFunctionalArchitecture",
+        "status": "MISSING_FORMAL_TRACE",
+        "details": "Composite functional architecture references operations only in docstring, lacking formal traceability."
+      },
+      {
+        "item": "SubArchitectureFunctional::PermanentlyShadowedRegionExplorationFunctionalArchitecture",
+        "status": "MISSING_FORMAL_TRACE",
+        "details": "Composite functional architecture references operations only in docstring, lacking formal traceability."
+      },
+      {
+        "item": "SubArchitectureFunctional::LongTraverseFunctionalArchitecture",
+        "status": "MISSING_FORMAL_TRACE",
+        "details": "Composite functional architecture references operations only in docstring, lacking formal traceability."
+      },
+      {
+        "item": "SubArchitectureFunctional::LightChasingFunctionalArchitecture",
+        "status": "MISSING_FORMAL_TRACE",
+        "details": "Composite functional architecture references operations only in docstring, lacking formal traceability."
+      },
+      {
+        "item": "SubArchitectureFunctional::ISRUDemoFunctionalArchitecture",
+        "status": "MISSING_FORMAL_TRACE",
+        "details": "Composite functional architecture references operations only in docstring, lacking formal traceability."
+      },
+      {
+        "item": "SubArchitectureFunctional::ISRUDeploymentFunctionalArchitecture",
+        "status": "MISSING_FORMAL_TRACE",
+        "details": "Composite functional architecture references operations only in docstring, lacking formal traceability."
+      },
+      {
+        "item": "SubArchitectureFunctional::MoonBaseCargoMovementFunctionalArchitecture",
+        "status": "MISSING_FORMAL_TRACE",
+        "details": "Composite functional architecture references operations only in docstring, lacking formal traceability."
+      },
+      {
+        "item": "SubArchitectureFunctional::TerrainPreparationFunctionalArchitecture",
+        "status": "MISSING_FORMAL_TRACE",
+        "details": "Composite functional architecture references operations only in docstring, lacking formal traceability."
+      },
+      {
+        "item": "SubArchitectureFunctional::PolarVolatilesProspectingFunctionalArchitecture",
+        "status": "MISSING_FORMAL_TRACE",
+        "details": "Composite functional architecture references operations only in docstring, lacking formal traceability."
+      }
+    ],
+    "c3_realized": [
+      {
+        "function_variant": "autonomousNavigation",
+        "action_type": "AutonomousNavigationAction",
+        "realizers": [
+          "VisionLidarAutoNavComputer"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\PhysicalDefinitions.sysml:63"
+        ]
+      },
+      {
+        "function_variant": "teleoperatedNavigation",
+        "action_type": "TeleoperatedNavigationAction",
+        "realizers": [
+          "LowLatencyTeleoperationTransceiver"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\PhysicalDefinitions.sysml:69"
+        ]
+      },
+      {
+        "function_variant": "crewedManualPiloting",
+        "action_type": "CrewPilotedNavigationAction",
+        "realizers": [
+          "CockpitHandControllerAndDashboard"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\PhysicalDefinitions.sysml:75"
+        ]
+      },
+      {
+        "function_variant": "unpressurizedSortie",
+        "action_type": "SupportUnpressurizedSortieAction",
+        "realizers": [
+          "UnpressurizedCrewStationAndRestraints"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\PhysicalDefinitions.sysml:85"
+        ]
+      },
+      {
+        "function_variant": "pressurizedHabitation",
+        "action_type": "SupportPressurizedHabitationAction",
+        "realizers": [
+          "PressurizedCabinECLSSModule"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\PhysicalDefinitions.sysml:92"
+        ]
+      },
+      {
+        "function_variant": "uncrewedRoboticPlatform",
+        "action_type": "ManageUncrewedAutonomousPlatformAction",
+        "realizers": [
+          "RoboticMissionManagementAvionics"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\PhysicalDefinitions.sysml:98"
+        ]
+      },
+      {
+        "function_variant": "solarGeneration",
+        "action_type": "GenerateSolarPowerAction",
+        "realizers": [
+          "ArticulatedTrackingSolarArray"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\PhysicalDefinitions.sysml:108"
+        ]
+      },
+      {
+        "function_variant": "gridPowerInterface",
+        "action_type": "ReceiveSurfaceGridPowerAction",
+        "realizers": [
+          "SurfaceGridConductiveChargeInterface"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\PhysicalDefinitions.sysml:114"
+        ]
+      },
+      {
+        "function_variant": "radioisotopePower",
+        "action_type": "GenerateRadioisotopePowerAction",
+        "realizers": [
+          "RadioisotopeThermoelectricGenerator"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\PhysicalDefinitions.sysml:120"
+        ]
+      },
+      {
+        "function_variant": "extremeCryogenicHeating",
+        "action_type": "RegulateExtremeCryogenicThermalAction",
+        "realizers": [
+          "CryogenicThermalSwitchAndRHUAssembly"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\PhysicalDefinitions.sysml:130"
+        ]
+      },
+      {
+        "function_variant": "continuousSolarRejection",
+        "action_type": "RejectHighSolarThermalAction",
+        "realizers": [
+          "DeployableSpaceRadiatorAndPCMHeatSink"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\PhysicalDefinitions.sysml:136"
+        ]
+      },
+      {
+        "function_variant": "balancedSortieThermal",
+        "action_type": "RegulateStandardThermalAction",
+        "realizers": [
+          "MLIInsulationAndLouverThermalSubsystem"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\PhysicalDefinitions.sysml:142"
+        ]
+      },
+      {
+        "function_variant": "fieldGeologySampling",
+        "action_type": "SampleSurfaceGeologyAction",
+        "realizers": [
+          "GeologicalFieldToolKitAndScoop"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\PhysicalDefinitions.sysml:152"
+        ]
+      },
+      {
+        "function_variant": "heavyCargoHandling",
+        "action_type": "TransferAndSecureCargoAction",
+        "realizers": [
+          "ArticulatedCargoCraneAndTieDownDeck"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\PhysicalDefinitions.sysml:158"
+        ]
+      },
+      {
+        "function_variant": "terrainModificationCivil",
+        "action_type": "ModifyTerrainAndRegolithAction",
+        "realizers": [
+          "RegolithDozerBladeAndDrumCompactor"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\PhysicalDefinitions.sysml:164"
+        ]
+      },
+      {
+        "function_variant": "deepVolatilesProspecting",
+        "action_type": "ProspectDeepVolatilesAction",
+        "realizers": [
+          "RotaryPercussiveCryoDrillMast"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\PhysicalDefinitions.sysml:170"
+        ]
+      },
+      {
+        "function_variant": "infrastructureDeployment",
+        "action_type": "ServiceSurfaceInfrastructureAction",
+        "realizers": [
+          "UtilityCableSpoolerAndFluidRack"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\PhysicalDefinitions.sysml:176"
+        ]
+      },
+      {
+        "function_variant": "unconditionedStowage",
+        "action_type": "StowUnconditionedSamplesAction",
+        "realizers": [
+          "DustTightSampleReturnContainer"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\PhysicalDefinitions.sysml:186"
+        ]
+      },
+      {
+        "function_variant": "refrigeratedPreservation",
+        "action_type": "PreserveRefrigeratedSamplesAction",
+        "realizers": [
+          "ThermoelectricChilledSampleChamber"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\PhysicalDefinitions.sysml:192"
+        ]
+      },
+      {
+        "function_variant": "cryogenicVolatileContainment",
+        "action_type": "ContainCryogenicVolatilesAction",
+        "realizers": [
+          "VacuumCryogenicKnifeEdgeDewar"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\PhysicalDefinitions.sysml:198"
+        ]
+      }
+    ],
+    "c3_gaps": [],
+    "c4_allocating": [
+      {
+        "physical_variant": "autonomousNavComputer",
+        "part_type": "VisionLidarAutoNavComputer",
+        "allocations": [
+          "AutonomousNavigationAction"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\PhysicalDefinitions.sysml:63"
+        ]
+      },
+      {
+        "physical_variant": "teleoperationTransceiver",
+        "part_type": "LowLatencyTeleoperationTransceiver",
+        "allocations": [
+          "TeleoperatedNavigationAction"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\PhysicalDefinitions.sysml:69"
+        ]
+      },
+      {
+        "physical_variant": "cockpitHandController",
+        "part_type": "CockpitHandControllerAndDashboard",
+        "allocations": [
+          "CrewPilotedNavigationAction"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\PhysicalDefinitions.sysml:75"
+        ]
+      },
+      {
+        "physical_variant": "unpressurizedCrewStation",
+        "part_type": "UnpressurizedCrewStationAndRestraints",
+        "allocations": [
+          "SupportUnpressurizedSortieAction"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\PhysicalDefinitions.sysml:85"
+        ]
+      },
+      {
+        "physical_variant": "pressurizedCabinModule",
+        "part_type": "PressurizedCabinECLSSModule",
+        "allocations": [
+          "SupportPressurizedHabitationAction"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\PhysicalDefinitions.sysml:92"
+        ]
+      },
+      {
+        "physical_variant": "roboticAvionicsDeck",
+        "part_type": "RoboticMissionManagementAvionics",
+        "allocations": [
+          "ManageUncrewedAutonomousPlatformAction"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\PhysicalDefinitions.sysml:98"
+        ]
+      },
+      {
+        "physical_variant": "articulatedSolarArray",
+        "part_type": "ArticulatedTrackingSolarArray",
+        "allocations": [
+          "GenerateSolarPowerAction"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\PhysicalDefinitions.sysml:108"
+        ]
+      },
+      {
+        "physical_variant": "conductiveChargeInterface",
+        "part_type": "SurfaceGridConductiveChargeInterface",
+        "allocations": [
+          "ReceiveSurfaceGridPowerAction"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\PhysicalDefinitions.sysml:114"
+        ]
+      },
+      {
+        "physical_variant": "radioisotopePowerSource",
+        "part_type": "RadioisotopeThermoelectricGenerator",
+        "allocations": [
+          "GenerateRadioisotopePowerAction"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\PhysicalDefinitions.sysml:120"
+        ]
+      },
+      {
+        "physical_variant": "cryogenicThermalSwitch",
+        "part_type": "CryogenicThermalSwitchAndRHUAssembly",
+        "allocations": [
+          "RegulateExtremeCryogenicThermalAction"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\PhysicalDefinitions.sysml:130"
+        ]
+      },
+      {
+        "physical_variant": "deployableRadiatorPCM",
+        "part_type": "DeployableSpaceRadiatorAndPCMHeatSink",
+        "allocations": [
+          "RejectHighSolarThermalAction"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\PhysicalDefinitions.sysml:136"
+        ]
+      },
+      {
+        "physical_variant": "passiveMLILouver",
+        "part_type": "MLIInsulationAndLouverThermalSubsystem",
+        "allocations": [
+          "RegulateStandardThermalAction"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\PhysicalDefinitions.sysml:142"
+        ]
+      },
+      {
+        "physical_variant": "geologyFieldToolKit",
+        "part_type": "GeologicalFieldToolKitAndScoop",
+        "allocations": [
+          "SampleSurfaceGeologyAction"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\PhysicalDefinitions.sysml:152"
+        ]
+      },
+      {
+        "physical_variant": "articulatedCargoCrane",
+        "part_type": "ArticulatedCargoCraneAndTieDownDeck",
+        "allocations": [
+          "TransferAndSecureCargoAction"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\PhysicalDefinitions.sysml:158"
+        ]
+      },
+      {
+        "physical_variant": "regolithDozerBlade",
+        "part_type": "RegolithDozerBladeAndDrumCompactor",
+        "allocations": [
+          "ModifyTerrainAndRegolithAction"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\PhysicalDefinitions.sysml:164"
+        ]
+      },
+      {
+        "physical_variant": "rotaryPercussiveDrillMast",
+        "part_type": "RotaryPercussiveCryoDrillMast",
+        "allocations": [
+          "ProspectDeepVolatilesAction"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\PhysicalDefinitions.sysml:170"
+        ]
+      },
+      {
+        "physical_variant": "utilityCableSpooler",
+        "part_type": "UtilityCableSpoolerAndFluidRack",
+        "allocations": [
+          "ServiceSurfaceInfrastructureAction"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\PhysicalDefinitions.sysml:176"
+        ]
+      },
+      {
+        "physical_variant": "ambientSampleReturnContainer",
+        "part_type": "DustTightSampleReturnContainer",
+        "allocations": [
+          "StowUnconditionedSamplesAction"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\PhysicalDefinitions.sysml:186"
+        ]
+      },
+      {
+        "physical_variant": "chilledSampleChamber",
+        "part_type": "ThermoelectricChilledSampleChamber",
+        "allocations": [
+          "PreserveRefrigeratedSamplesAction"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\PhysicalDefinitions.sysml:192"
+        ]
+      },
+      {
+        "physical_variant": "cryogenicVolatileDewar",
+        "part_type": "VacuumCryogenicKnifeEdgeDewar",
+        "allocations": [
+          "ContainCryogenicVolatilesAction"
+        ],
+        "evidence": [
+          "Product Line\\Physical\\PhysicalDefinitions.sysml:198"
+        ]
+      }
+    ],
+    "c4_gaps": [],
+    "c5_bound": [
+      {
+        "variant": "autonomousNavigation",
+        "featureName": "autonomousNavigationFeature",
+        "featureModel": "FunctionalFeatureModel",
+        "evidence": "Product Line\\Functional\\SubArchitectureFunctional.sysml:23"
+      },
+      {
+        "variant": "teleoperatedNavigation",
+        "featureName": "teleoperatedNavigationFeature",
+        "featureModel": "FunctionalFeatureModel",
+        "evidence": "Product Line\\Functional\\SubArchitectureFunctional.sysml:26"
+      },
+      {
+        "variant": "crewedManualPiloting",
+        "featureName": "crewedManualPilotingFeature",
+        "featureModel": "FunctionalFeatureModel",
+        "evidence": "Product Line\\Functional\\SubArchitectureFunctional.sysml:29"
+      },
+      {
+        "variant": "unpressurizedSortie",
+        "featureName": "unpressurizedCrewSortieFeature",
+        "featureModel": "FunctionalFeatureModel",
+        "evidence": "Product Line\\Functional\\SubArchitectureFunctional.sysml:36"
+      },
+      {
+        "variant": "pressurizedHabitation",
+        "featureName": "pressurizedCabinHabitationFeature",
+        "featureModel": "FunctionalFeatureModel",
+        "evidence": "Product Line\\Functional\\SubArchitectureFunctional.sysml:39"
+      },
+      {
+        "variant": "uncrewedRoboticPlatform",
+        "featureName": "uncrewedAutonomousFeature",
+        "featureModel": "FunctionalFeatureModel",
+        "evidence": "Product Line\\Functional\\SubArchitectureFunctional.sysml:42"
+      },
+      {
+        "variant": "solarGeneration",
+        "featureName": "solarPhotovoltaicGenerationFeature",
+        "featureModel": "FunctionalFeatureModel",
+        "evidence": "Product Line\\Functional\\SubArchitectureFunctional.sysml:49"
+      },
+      {
+        "variant": "gridPowerInterface",
+        "featureName": "surfaceInfrastructureGridFeature",
+        "featureModel": "FunctionalFeatureModel",
+        "evidence": "Product Line\\Functional\\SubArchitectureFunctional.sysml:52"
+      },
+      {
+        "variant": "radioisotopePower",
+        "featureName": "radioisotopeEndurancePowerFeature",
+        "featureModel": "FunctionalFeatureModel",
+        "evidence": "Product Line\\Functional\\SubArchitectureFunctional.sysml:55"
+      },
+      {
+        "variant": "extremeCryogenicHeating",
+        "featureName": "extremeCryogenicHeatingFeature",
+        "featureModel": "FunctionalFeatureModel",
+        "evidence": "Product Line\\Functional\\SubArchitectureFunctional.sysml:62"
+      },
+      {
+        "variant": "continuousSolarRejection",
+        "featureName": "continuousSolarRejectionFeature",
+        "featureModel": "FunctionalFeatureModel",
+        "evidence": "Product Line\\Functional\\SubArchitectureFunctional.sysml:65"
+      },
+      {
+        "variant": "balancedSortieThermal",
+        "featureName": "balancedSortieThermalFeature",
+        "featureModel": "FunctionalFeatureModel",
+        "evidence": "Product Line\\Functional\\SubArchitectureFunctional.sysml:68"
+      },
+      {
+        "variant": "fieldGeologySampling",
+        "featureName": "fieldGeologySamplingFeature",
+        "featureModel": "FunctionalFeatureModel",
+        "evidence": "Product Line\\Functional\\SubArchitectureFunctional.sysml:75"
+      },
+      {
+        "variant": "heavyCargoHandling",
+        "featureName": "heavyCargoHandlingFeature",
+        "featureModel": "FunctionalFeatureModel",
+        "evidence": "Product Line\\Functional\\SubArchitectureFunctional.sysml:78"
+      },
+      {
+        "variant": "terrainModificationCivil",
+        "featureName": "terrainModificationCivilFeature",
+        "featureModel": "FunctionalFeatureModel",
+        "evidence": "Product Line\\Functional\\SubArchitectureFunctional.sysml:81"
+      },
+      {
+        "variant": "deepVolatilesProspecting",
+        "featureName": "deepVolatilesProspectingFeature",
+        "featureModel": "FunctionalFeatureModel",
+        "evidence": "Product Line\\Functional\\SubArchitectureFunctional.sysml:84"
+      },
+      {
+        "variant": "infrastructureDeployment",
+        "featureName": "infrastructureDeploymentFeature",
+        "featureModel": "FunctionalFeatureModel",
+        "evidence": "Product Line\\Functional\\SubArchitectureFunctional.sysml:87"
+      },
+      {
+        "variant": "unconditionedStowage",
+        "featureName": "unconditionedSampleStowageFeature",
+        "featureModel": "FunctionalFeatureModel",
+        "evidence": "Product Line\\Functional\\SubArchitectureFunctional.sysml:94"
+      },
+      {
+        "variant": "refrigeratedPreservation",
+        "featureName": "refrigeratedSamplePreservationFeature",
+        "featureModel": "FunctionalFeatureModel",
+        "evidence": "Product Line\\Functional\\SubArchitectureFunctional.sysml:97"
+      },
+      {
+        "variant": "cryogenicVolatileContainment",
+        "featureName": "cryogenicVolatileContainmentFeature",
+        "featureModel": "FunctionalFeatureModel",
+        "evidence": "Product Line\\Functional\\SubArchitectureFunctional.sysml:100"
+      },
+      {
+        "variant": "autonomousNavComputer",
+        "featureName": "autonomousNavComputerFeature",
+        "featureModel": "PhysicalFeatureModel",
+        "evidence": "Product Line\\Physical\\SubArchitecturePhysical.sysml:20"
+      },
+      {
+        "variant": "teleoperationTransceiver",
+        "featureName": "teleoperationTransceiverFeature",
+        "featureModel": "PhysicalFeatureModel",
+        "evidence": "Product Line\\Physical\\SubArchitecturePhysical.sysml:23"
+      },
+      {
+        "variant": "cockpitHandController",
+        "featureName": "cockpitHandControllerFeature",
+        "featureModel": "PhysicalFeatureModel",
+        "evidence": "Product Line\\Physical\\SubArchitecturePhysical.sysml:26"
+      },
+      {
+        "variant": "unpressurizedCrewStation",
+        "featureName": "unpressurizedCrewStationFeature",
+        "featureModel": "PhysicalFeatureModel",
+        "evidence": "Product Line\\Physical\\SubArchitecturePhysical.sysml:33"
+      },
+      {
+        "variant": "pressurizedCabinModule",
+        "featureName": "pressurizedCabinModuleFeature",
+        "featureModel": "PhysicalFeatureModel",
+        "evidence": "Product Line\\Physical\\SubArchitecturePhysical.sysml:36"
+      },
+      {
+        "variant": "roboticAvionicsDeck",
+        "featureName": "roboticAvionicsDeckFeature",
+        "featureModel": "PhysicalFeatureModel",
+        "evidence": "Product Line\\Physical\\SubArchitecturePhysical.sysml:39"
+      },
+      {
+        "variant": "articulatedSolarArray",
+        "featureName": "articulatedSolarArrayFeature",
+        "featureModel": "PhysicalFeatureModel",
+        "evidence": "Product Line\\Physical\\SubArchitecturePhysical.sysml:46"
+      },
+      {
+        "variant": "conductiveChargeInterface",
+        "featureName": "conductiveChargeInterfaceFeature",
+        "featureModel": "PhysicalFeatureModel",
+        "evidence": "Product Line\\Physical\\SubArchitecturePhysical.sysml:49"
+      },
+      {
+        "variant": "radioisotopePowerSource",
+        "featureName": "radioisotopePowerSourceFeature",
+        "featureModel": "PhysicalFeatureModel",
+        "evidence": "Product Line\\Physical\\SubArchitecturePhysical.sysml:52"
+      },
+      {
+        "variant": "cryogenicThermalSwitch",
+        "featureName": "cryogenicThermalSwitchFeature",
+        "featureModel": "PhysicalFeatureModel",
+        "evidence": "Product Line\\Physical\\SubArchitecturePhysical.sysml:59"
+      },
+      {
+        "variant": "deployableRadiatorPCM",
+        "featureName": "deployableRadiatorPCMFeature",
+        "featureModel": "PhysicalFeatureModel",
+        "evidence": "Product Line\\Physical\\SubArchitecturePhysical.sysml:62"
+      },
+      {
+        "variant": "passiveMLILouver",
+        "featureName": "passiveMLILouverFeature",
+        "featureModel": "PhysicalFeatureModel",
+        "evidence": "Product Line\\Physical\\SubArchitecturePhysical.sysml:65"
+      },
+      {
+        "variant": "geologyFieldToolKit",
+        "featureName": "geologyFieldToolKitFeature",
+        "featureModel": "PhysicalFeatureModel",
+        "evidence": "Product Line\\Physical\\SubArchitecturePhysical.sysml:72"
+      },
+      {
+        "variant": "articulatedCargoCrane",
+        "featureName": "articulatedCargoCraneFeature",
+        "featureModel": "PhysicalFeatureModel",
+        "evidence": "Product Line\\Physical\\SubArchitecturePhysical.sysml:75"
+      },
+      {
+        "variant": "regolithDozerBlade",
+        "featureName": "regolithDozerBladeFeature",
+        "featureModel": "PhysicalFeatureModel",
+        "evidence": "Product Line\\Physical\\SubArchitecturePhysical.sysml:78"
+      },
+      {
+        "variant": "rotaryPercussiveDrillMast",
+        "featureName": "rotaryPercussiveDrillMastFeature",
+        "featureModel": "PhysicalFeatureModel",
+        "evidence": "Product Line\\Physical\\SubArchitecturePhysical.sysml:81"
+      },
+      {
+        "variant": "utilityCableSpooler",
+        "featureName": "utilityCableSpoolerFeature",
+        "featureModel": "PhysicalFeatureModel",
+        "evidence": "Product Line\\Physical\\SubArchitecturePhysical.sysml:84"
+      },
+      {
+        "variant": "ambientSampleReturnContainer",
+        "featureName": "ambientSampleReturnContainerFeature",
+        "featureModel": "PhysicalFeatureModel",
+        "evidence": "Product Line\\Physical\\SubArchitecturePhysical.sysml:91"
+      },
+      {
+        "variant": "chilledSampleChamber",
+        "featureName": "chilledSampleChamberFeature",
+        "featureModel": "PhysicalFeatureModel",
+        "evidence": "Product Line\\Physical\\SubArchitecturePhysical.sysml:94"
+      },
+      {
+        "variant": "cryogenicVolatileDewar",
+        "featureName": "cryogenicVolatileDewarFeature",
+        "featureModel": "PhysicalFeatureModel",
+        "evidence": "Product Line\\Physical\\SubArchitecturePhysical.sysml:97"
+      }
+    ],
+    "c5_gaps": [],
+    "c6_gaps": [],
+    "c7_architectures": [
+      {
+        "architecture": "ArtemisBaseExplorationFunctionalArchitecture",
+        "status": "REALIZABLE"
+      },
+      {
+        "architecture": "LandingSiteExplorationFunctionalArchitecture",
+        "status": "REALIZABLE"
+      },
+      {
+        "architecture": "BasicBaseBuildingFunctionalArchitecture",
+        "status": "REALIZABLE"
+      },
+      {
+        "architecture": "PermanentlyShadowedRegionExplorationFunctionalArchitecture",
+        "status": "REALIZABLE"
+      },
+      {
+        "architecture": "LongTraverseFunctionalArchitecture",
+        "status": "REALIZABLE"
+      },
+      {
+        "architecture": "LightChasingFunctionalArchitecture",
+        "status": "REALIZABLE"
+      },
+      {
+        "architecture": "ISRUDemoFunctionalArchitecture",
+        "status": "REALIZABLE"
+      },
+      {
+        "architecture": "ISRUDeploymentFunctionalArchitecture",
+        "status": "REALIZABLE"
+      },
+      {
+        "architecture": "MoonBaseCargoMovementFunctionalArchitecture",
+        "status": "REALIZABLE"
+      },
+      {
+        "architecture": "TerrainPreparationFunctionalArchitecture",
+        "status": "REALIZABLE"
+      },
+      {
+        "architecture": "PolarVolatilesProspectingFunctionalArchitecture",
+        "status": "REALIZABLE"
+      }
+    ]
+  }
+}

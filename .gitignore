@@ -4,4 +4,6 @@
 .svg
 
 __pycache__
-UTILITY/scripts/output
+
+*.svg
+*.ipynb
