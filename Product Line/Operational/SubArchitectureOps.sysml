@@ -11,7 +11,7 @@ package SubArchitectureOps {
     private import ISQ::*;
     private import SI::*;
 
-    variation use case mobilitySubArchectureOperation {
+    variation use case mobilitySubArchitectureOperation {
 
         // =========================================================================
         // 1. artemisBaseExploration (BasicCrewedScientificTraverse)
