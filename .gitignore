@@ -1,7 +1,8 @@
 .agents/AGENTS.md
 .agents/rules
 .nomograph
-.svg
+*.svg
+*.ipynb
 
 __pycache__
 UTILITY/scripts/output
