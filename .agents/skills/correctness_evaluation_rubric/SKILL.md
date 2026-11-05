@@ -40,6 +40,8 @@ To prevent hallucinated citations or dead links:
 ### Step 3: Record Evaluation Attributes Directly in the Feature Model
 Record the grades and verified citation directly on the `#feature occurrence` declaration within the SysML v2 feature model (e.g., `PhysicalFeatureModel.sysml`):
 
+When used in the generation flow, the feedback obtained in this loop should influence modifications in the generated files. The goal is no features with 1 in applicability and evidence grades
+
 ```sysml
 #feature occurrence <featureName> : Feature {
     doc /* Technical description of physical mechanism. */
