@@ -254,7 +254,14 @@ def build_traceability_model(graph_data: dict, repo_root: Path = None) -> dict:
     # ---------------------------------------------------------
     # 4. Extract Variant Operations in SubArchitectureOps
     # ---------------------------------------------------------
-    var_prefix = "SubArchitectureOps::mobilitySubArchectureOperation::"
+    var_prefixes = (
+        "SubArchitectureOps::mobilitySubArchitectureOperation::",
+        "SubArchitectureOps::mobilitySubArchectureOperation::",
+    )
+    var_prefix = next(
+        (p for p in var_prefixes if any(qn.startswith(p) for qn in elements)),
+        var_prefixes[0],
+    )
     variant_elements = [
         e for qn, e in elements.items()
         if qn.startswith(var_prefix) and "::" not in qn[len(var_prefix):]
@@ -574,7 +581,7 @@ def generate_html_report(model: dict, output_path: Path):
     output_path.parent.mkdir(parents=True, exist_ok=True)
     
     # Dump model to JSON for interactive JavaScript client-side search/filtering
-    model_json = json.dumps(model)
+    model_json = json.dumps(model).replace("</", "<\\/")
     navbar_html = render_suite_navbar("report", ".")
 
     html_content = f"""<!DOCTYPE html>
@@ -1355,6 +1362,39 @@ def generate_html_report(model: dict, output_path: Path):
       .ops-grid {{ grid-template-columns: 1fr; }}
       .search-box {{ width: 100%; }}
     }}
+
+    /* A4 Side-by-Side Paper Screenshot Mode */
+    [data-paper="a4"] .title-group h1 {{ font-size: 30px; }}
+    [data-paper="a4"] .title-group p {{ font-size: 17px; }}
+    [data-paper="a4"] .badge-pill {{ font-size: 14px; padding: 4px 12px; }}
+    [data-paper="a4"] .btn {{ font-size: 15.5px; padding: 9px 16px; }}
+    [data-paper="a4"] .kpi-title {{ font-size: 14.5px; }}
+    [data-paper="a4"] .kpi-value {{ font-size: 32px; }}
+    [data-paper="a4"] .kpi-badge {{ font-size: 13.5px; }}
+    [data-paper="a4"] .tab-btn, [data-paper="a4"] .chip-btn, [data-paper="a4"] .search-input {{ font-size: 15.5px; }}
+    [data-paper="a4"] .chip-count {{ font-size: 13.5px; }}
+    [data-paper="a4"] table.matrix-table {{ font-size: 16px; }}
+    [data-paper="a4"] .matrix-table th, [data-paper="a4"] .matrix-table td {{ padding: 11px 14px; }}
+    [data-paper="a4"] .matrix-table thead th.op-col {{ font-size: 15.5px; min-width: 165px; }}
+    [data-paper="a4"] .op-col .op-base {{ font-size: 13.5px; }}
+    [data-paper="a4"] .matrix-table tbody th.sticky-col {{ min-width: 340px; max-width: 420px; }}
+    [data-paper="a4"] .item-id-badge {{ font-size: 15.5px; }}
+    [data-paper="a4"] .item-tag {{ font-size: 12.5px; padding: 2px 7px; }}
+    [data-paper="a4"] .item-name-sub {{ font-size: 14.5px; }}
+    [data-paper="a4"] .trace-badge {{ font-size: 14.5px; padding: 5px 10px; }}
+    [data-paper="a4"] .op-card-title {{ font-size: 22px; }}
+    [data-paper="a4"] .op-base-badge {{ font-size: 14px; }}
+    [data-paper="a4"] .op-doc {{ font-size: 16.5px; }}
+    [data-paper="a4"] .op-actions-box {{ font-size: 15.5px; }}
+    [data-paper="a4"] .actions-label, [data-paper="a4"] .section-title {{ font-size: 14.5px; }}
+    [data-paper="a4"] .item-pill {{ font-size: 15.5px; }}
+    [data-paper="a4"] .item-pill-desc {{ font-size: 14px; }}
+    [data-paper="a4"] .origin-badge {{ font-size: 13px; }}
+    [data-paper="a4"] .catalog-id {{ font-size: 18px; }}
+    [data-paper="a4"] .reuse-count-badge {{ font-size: 14px; }}
+    [data-paper="a4"] .catalog-doc {{ font-size: 16px; }}
+    [data-paper="a4"] .op-tag-link {{ font-size: 14.5px; }}
+    [data-paper="a4"] #global-tooltip {{ font-size: 15px; max-width: 380px; }}
   </style>
 </head>
 <body>
@@ -1543,6 +1583,12 @@ def generate_html_report(model: dict, output_path: Path):
     let currentCatalogFilter = 'all';
     let currentSearchTerm = '';
 
+    function esc(s) {{
+      return String(s ?? '').replace(/[&<>"']/g, m => ({{
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }}[m]));
+    }}
+
     // Initialize application
     document.addEventListener('DOMContentLoaded', () => {{
       renderMatrixHeaders();
@@ -1599,8 +1645,8 @@ def generate_html_report(model: dict, output_path: Path):
         const th = document.createElement('th');
         th.className = 'op-col';
         th.innerHTML = `
-          <span class="op-title">${{op.name}}</span>
-          <span class="op-base">: ${{op.base_definition}}</span>
+          <span class="op-title">${{esc(op.name)}}</span>
+          <span class="op-base">: ${{esc(op.base_definition)}}</span>
         `;
         theadRow.appendChild(th);
       }});
@@ -1676,11 +1722,11 @@ def generate_html_report(model: dict, output_path: Path):
         th.innerHTML = `
           <div style="display:flex; align-items:center; justify-content:space-between;">
             <div>
-              <span class="item-id-badge">${{item.id}}</span>
-              <span class="item-tag ${{item.tagClass}}">${{item.tag}}</span>
+              <span class="item-id-badge">${{esc(item.id)}}</span>
+              <span class="item-tag ${{esc(item.tagClass)}}">${{esc(item.tag)}}</span>
             </div>
           </div>
-          <span class="item-name-sub" title="${{item.sub}}">${{item.sub}}</span>
+          <span class="item-name-sub" title="${{esc(item.sub)}}">${{esc(item.sub)}}</span>
         `;
         tr.appendChild(th);
 
@@ -1715,14 +1761,14 @@ def generate_html_report(model: dict, output_path: Path):
             // Hover Tooltip
             const statusLine = item.type === 'objective'
               ? '<div style="color:var(--accent-emerald); font-weight:600; margin-top:2px;">✓ Relationship: SysML v2 satisfy (Status: Satisfied)</div>'
-              : `<div style="color:var(--text-secondary); margin-top:2px;">Relationship: ${{traceInfo.rel_kind || 'Allocate'}} (${{traceInfo.status || 'Active'}})</div>`;
+              : `<div style="color:var(--text-secondary); margin-top:2px;">Relationship: ${{esc(traceInfo.rel_kind || 'Allocate')}} (${{esc(traceInfo.status || 'Active')}})</div>`;
 
             const tooltipContent = `
-              <strong>${{op.name}}</strong> ➔ <code>${{item.id}}</code><br>
+              <strong>${{esc(op.name)}}</strong> ➔ <code>${{esc(item.id)}}</code><br>
               ${{statusLine}}
-              <div style="color:var(--text-secondary); margin-top:2px; font-size:11px;">Origin: ${{traceInfo.origin}}</div>
+              <div style="color:var(--text-secondary); margin-top:2px; font-size:11px;">Origin: ${{esc(traceInfo.origin)}}</div>
               <div style="margin-top:6px; font-size:11.5px; border-top:1px solid #2e3d66; padding-top:4px;">
-                ${{traceInfo.allocation_doc || traceInfo.m2m_doc || 'No additional rationale provided.'}}
+                ${{esc(traceInfo.allocation_doc || traceInfo.m2m_doc || 'No additional rationale provided.')}}
               </div>
             `;
             badge.addEventListener('mouseenter', (e) => showTooltip(e, tooltipContent));
@@ -1772,15 +1818,15 @@ def generate_html_report(model: dict, output_path: Path):
           <div class="op-card-header">
             <div>
               <div class="op-card-title">
-                ${{op.name}}
+                ${{esc(op.name)}}
               </div>
-              <span class="op-base-badge">Type: ${{op.base_definition}}</span>
+              <span class="op-base-badge">Type: ${{esc(op.base_definition)}}</span>
             </div>
             <span class="badge-pill" style="font-size:10px;">${{Object.keys(op.objectives).length + Object.keys(op.capabilities).length + Object.keys(op.use_cases).length}} Links</span>
           </div>
         `;
 
-        const concept = `<div class="op-doc">${{op.doc || 'Operational traverse variant specializing base scenario.'}}</div>`;
+        const concept = `<div class="op-doc">${{esc(op.doc || 'Operational traverse variant specializing base scenario.')}}</div>`;
 
         // Actions
         let actionsHtml = '';
@@ -1788,42 +1834,42 @@ def generate_html_report(model: dict, output_path: Path):
           actionsHtml = `
             <div class="op-actions-box">
               <span class="actions-label">Redefined Operational Loops & Actions</span>
-              ${{op.actions.map(a => `<div><strong>${{a.name}}</strong>: ${{a.doc || 'Custom loop action'}}</div>`).join('')}}
+              ${{op.actions.map(a => `<div><strong>${{esc(a.name)}}</strong>: ${{esc(a.doc || 'Custom loop action')}}</div>`).join('')}}
             </div>
           `;
         }}
 
         // Objectives List (Satisfactions)
         const objItems = Object.values(op.objectives).map(o => `
-          <div class="item-pill" onclick="openElementModal('objective', '${{o.id}}')">
+          <div class="item-pill" data-modal-type="objective" data-modal-id="${{esc(o.id)}}">
             <div class="item-pill-left">
-              <span class="item-pill-title" style="color:var(--accent-emerald);">${{o.id}}</span>
+              <span class="item-pill-title" style="color:var(--accent-emerald);">${{esc(o.id)}}</span>
               <span class="item-tag tag-satisfied" style="margin-left:4px;">SATISFIED</span>
-              <span class="item-pill-desc" title="${{o.allocation_doc || o.m2m_doc}}">${{o.allocation_doc || o.m2m_doc}}</span>
+              <span class="item-pill-desc" title="${{esc(o.allocation_doc || o.m2m_doc)}}">${{esc(o.allocation_doc || o.m2m_doc)}}</span>
             </div>
-            <span class="origin-badge origin-satisfy">${{o.origin}}</span>
+            <span class="origin-badge origin-satisfy">${{esc(o.origin)}}</span>
           </div>
         `).join('');
 
         // Capabilities List
         const capItems = Object.values(op.capabilities).map(c => `
-          <div class="item-pill" onclick="openElementModal('capability', '${{c.id}}')">
+          <div class="item-pill" data-modal-type="capability" data-modal-id="${{esc(c.id)}}">
             <div class="item-pill-left">
-              <span class="item-pill-title" style="color:var(--accent-purple);">${{c.id}}</span>
-              <span class="item-pill-desc" title="${{c.allocation_doc || c.m2m_doc}}">${{c.allocation_doc || c.m2m_doc}}</span>
+              <span class="item-pill-title" style="color:var(--accent-purple);">${{esc(c.id)}}</span>
+              <span class="item-pill-desc" title="${{esc(c.allocation_doc || c.m2m_doc)}}">${{esc(c.allocation_doc || c.m2m_doc)}}</span>
             </div>
-            <span class="origin-badge ${{c.is_direct ? 'origin-direct' : c.is_redefined ? 'origin-redef' : 'origin-inh'}}">${{c.origin}}</span>
+            <span class="origin-badge ${{c.is_direct ? 'origin-direct' : c.is_redefined ? 'origin-redef' : 'origin-inh'}}">${{esc(c.origin)}}</span>
           </div>
         `).join('');
 
         // Use Cases List
         const useItems = Object.values(op.use_cases).map(u => `
-          <div class="item-pill" onclick="openElementModal('use_case', '${{u.name}}')">
+          <div class="item-pill" data-modal-type="use_case" data-modal-id="${{esc(u.name)}}">
             <div class="item-pill-left">
-              <span class="item-pill-title" style="color:var(--accent-cyan);">${{u.name}}</span>
-              <span class="item-pill-desc" title="${{u.allocation_doc || u.m2m_doc}}">${{u.m2m_id}} [${{u.mode}}/${{u.range}}]</span>
+              <span class="item-pill-title" style="color:var(--accent-cyan);">${{esc(u.name)}}</span>
+              <span class="item-pill-desc" title="${{esc(u.allocation_doc || u.m2m_doc)}}">${{esc(u.m2m_id)}} [${{esc(u.mode)}}/${{esc(u.range)}}]</span>
             </div>
-            <span class="origin-badge ${{u.is_direct ? 'origin-direct' : u.is_redefined ? 'origin-redef' : 'origin-inh'}}">${{u.origin}}</span>
+            <span class="origin-badge ${{u.is_direct ? 'origin-direct' : u.is_redefined ? 'origin-redef' : 'origin-inh'}}">${{esc(u.origin)}}</span>
           </div>
         `).join('');
 
@@ -1853,6 +1899,10 @@ def generate_html_report(model: dict, output_path: Path):
             <div class="items-pill-list">${{useItems}}</div>
           </div>
         `;
+
+        card.querySelectorAll('.item-pill[data-modal-type]').forEach(pill => {{
+          pill.addEventListener('click', () => openElementModal(pill.dataset.modalType, pill.dataset.modalId));
+        }});
 
         grid.appendChild(card);
       }});
@@ -1920,12 +1970,6 @@ def generate_html_report(model: dict, output_path: Path):
         const card = document.createElement('div');
         card.className = 'catalog-card';
 
-        const opsHtml = item.ops.map(o => `
-          <span class="op-tag-link" onclick="openAllocationModal('${{o.op_name}}', {{type:'${{item.type}}', id:'${{item.id}}', name:'${{item.title}}', sub:'${{item.doc}}'}}, {{origin:'${{o.origin}}', rel_kind:'${{o.rel_kind}}', allocation_doc:'${{o.doc}}'}})">
-            ${{o.op_name}}
-          </span>
-        `).join('');
-
         const statusBadge = item.type === 'objective' 
           ? (item.is_satisfied 
               ? `<span class="item-tag tag-satisfied" style="font-size:10px; margin-left:6px;">✓ SATISFIED</span>` 
@@ -1940,18 +1984,31 @@ def generate_html_report(model: dict, output_path: Path):
         card.innerHTML = `
           <div class="catalog-header">
             <div>
-              <span class="catalog-id">${{item.title}}</span>
-              <span class="item-tag ${{item.tagClass}}">${{item.tag}}</span>
+              <span class="catalog-id">${{esc(item.title)}}</span>
+              <span class="item-tag ${{esc(item.tagClass)}}">${{esc(item.tag)}}</span>
               ${{statusBadge}}
             </div>
             <span class="reuse-count-badge ${{item.ops.length >= 4 ? 'high-reuse' : ''}}">
-              ${{reuseLabel}}
+              ${{esc(reuseLabel)}}
             </span>
           </div>
-          <div class="catalog-doc">${{item.doc}}</div>
-          <div style="font-size:11px; font-weight:600; color:var(--text-tertiary); text-transform:uppercase; margin-top:4px;">${{actionLabel}}</div>
-          <div class="catalog-ops-list">${{opsHtml}}</div>
+          <div class="catalog-doc">${{esc(item.doc)}}</div>
+          <div style="font-size:11px; font-weight:600; color:var(--text-tertiary); text-transform:uppercase; margin-top:4px;">${{esc(actionLabel)}}</div>
+          <div class="catalog-ops-list"></div>
         `;
+
+        const opsListEl = card.querySelector('.catalog-ops-list');
+        item.ops.forEach(o => {{
+          const tag = document.createElement('span');
+          tag.className = 'op-tag-link';
+          tag.textContent = o.op_name;
+          tag.addEventListener('click', () => openAllocationModal(
+            o.op_name,
+            {{ type: item.type, id: item.id, name: item.title, sub: item.doc }},
+            {{ origin: o.origin, rel_kind: o.rel_kind, allocation_doc: o.doc }}
+          ));
+          opsListEl.appendChild(tag);
+        }});
 
         grid.appendChild(card);
       }});
@@ -1995,7 +2052,7 @@ def generate_html_report(model: dict, output_path: Path):
 
       const content = document.getElementById('modalContent');
       content.innerHTML = `
-        <h2 style="font-size:20px; font-weight:700; color:#fff; margin-bottom:8px;">${{title}}</h2>
+        <h2 style="font-size:20px; font-weight:700; color:#fff; margin-bottom:8px;">${{esc(title)}}</h2>
         ${{type === 'objective' ? `
           <div style="margin-bottom:10px; display:flex; align-items:center; gap:8px;">
             <span class="item-tag tag-satisfied" style="font-size:11px; padding:3px 8px;">✓ STATUS: SATISFIED IN ARCHITECTURE</span>
@@ -2003,7 +2060,7 @@ def generate_html_report(model: dict, output_path: Path):
           </div>
         ` : ''}}
         <div style="background:var(--bg-surface); padding:14px; border-radius:var(--radius-sm); border-left:3px solid var(--accent-cyan); font-size:13px; color:var(--text-secondary); line-height:1.5;">
-          ${{data.doc || 'No formal description available.'}}
+          ${{esc(data.doc || 'No formal description available.')}}
         </div>
         
         <h3 style="font-size:14px; font-weight:700; text-transform:uppercase; color:var(--accent-amber); margin-top:16px;">
@@ -2013,11 +2070,11 @@ def generate_html_report(model: dict, output_path: Path):
           ${{ops.map(o => `
             <div style="background:var(--bg-surface); border:1px solid var(--border-subtle); padding:12px; border-radius:var(--radius-sm);">
               <div style="display:flex; justify-content:space-between; align-items:center;">
-                <strong style="color:var(--accent-cyan); font-size:14px;">${{o.op_name}}</strong>
-                <span class="origin-badge ${{o.rel_kind === 'Satisfy' ? 'origin-satisfy' : 'origin-direct'}}">${{o.origin}}</span>
+                <strong style="color:var(--accent-cyan); font-size:14px;">${{esc(o.op_name)}}</strong>
+                <span class="origin-badge ${{o.rel_kind === 'Satisfy' ? 'origin-satisfy' : 'origin-direct'}}">${{esc(o.origin)}}</span>
               </div>
               <div style="font-size:12px; color:var(--text-secondary); margin-top:6px;">
-                ${{o.doc || 'Specialized / redefined directly in operational scenario.'}}
+                ${{esc(o.doc || 'Specialized / redefined directly in operational scenario.')}}
               </div>
             </div>
           `).join('')}}
@@ -2035,14 +2092,14 @@ def generate_html_report(model: dict, output_path: Path):
 
       const content = document.getElementById('modalContent');
       content.innerHTML = `
-        <h2 style="font-size:18px; font-weight:700; color:#fff;">${{opName}} ➔ ${{item.id || item.name}}</h2>
-        <div style="font-size:12px; color:var(--accent-cyan); font-family:var(--font-mono); margin-top:2px;">${{relTitle}}</div>
+        <h2 style="font-size:18px; font-weight:700; color:#fff;">${{esc(opName)}} ➔ ${{esc(item.id || item.name)}}</h2>
+        <div style="font-size:12px; color:var(--accent-cyan); font-family:var(--font-mono); margin-top:2px;">${{esc(relTitle)}}</div>
 
         <div style="margin-top:14px; display:flex; flex-direction:column; gap:12px;">
           <div>
-            <div style="font-size:11px; text-transform:uppercase; color:var(--text-tertiary); font-weight:600;">${{typeLabel}}</div>
+            <div style="font-size:11px; text-transform:uppercase; color:var(--text-tertiary); font-weight:600;">${{esc(typeLabel)}}</div>
             <div style="margin-top:4px; display:flex; align-items:center; gap:8px;">
-              <span class="origin-badge ${{badgeClass}}" style="font-size:12px; padding:3px 10px; display:inline-block;">${{traceInfo.origin}} (${{traceInfo.rel_kind || (isSat ? 'Satisfy' : 'Allocate')}})</span>
+              <span class="origin-badge ${{badgeClass}}" style="font-size:12px; padding:3px 10px; display:inline-block;">${{esc(traceInfo.origin)}} (${{esc(traceInfo.rel_kind || (isSat ? 'Satisfy' : 'Allocate'))}})</span>
               ${{isSat ? '<span class="item-tag tag-satisfied" style="font-size:11px; padding:3px 8px;">✓ STATUS: SATISFIED</span>' : ''}}
             </div>
           </div>
@@ -2050,14 +2107,14 @@ def generate_html_report(model: dict, output_path: Path):
           <div>
             <div style="font-size:11px; text-transform:uppercase; color:var(--text-tertiary); font-weight:600;">Operational Rationale / Docstring in SysML</div>
             <div style="background:var(--bg-surface); padding:12px; border-radius:var(--radius-sm); font-size:13px; color:var(--text-primary); margin-top:4px;">
-              ${{traceInfo.allocation_doc || 'Inherited directly from base operational scenario.'}}
+              ${{esc(traceInfo.allocation_doc || 'Inherited directly from base operational scenario.')}}
             </div>
           </div>
 
           <div>
             <div style="font-size:11px; text-transform:uppercase; color:var(--text-tertiary); font-weight:600;">Moon-to-Mars Baseline Specification</div>
             <div style="background:var(--bg-surface); padding:12px; border-radius:var(--radius-sm); font-size:13px; color:var(--text-secondary); margin-top:4px;">
-              ${{item.sub || traceInfo.m2m_doc || 'No additional source specification.'}}
+              ${{esc(item.sub || traceInfo.m2m_doc || 'No additional source specification.')}}
             </div>
           </div>
         </div>

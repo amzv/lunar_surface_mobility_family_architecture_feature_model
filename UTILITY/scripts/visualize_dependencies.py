@@ -40,11 +40,24 @@ SOURCES = [
 def build_index():
     """Parse the SysML files with Nomograph (tree-sitter grammar) into a knowledge-graph index."""
     OUT.mkdir(parents=True, exist_ok=True)
+    rel_sources = [str(p.relative_to(ROOT)) for p in SOURCES]
     subprocess.run(
-        ["sysml", "index", *map(str, SOURCES), "--output", str(INDEX), "--quiet"],
+        ["sysml", "index", *rel_sources, "--output", str(INDEX), "--quiet"],
         check=True, cwd=ROOT,
     )
-    return json.loads(INDEX.read_text(encoding="utf-8"))
+    graph = json.loads(INDEX.read_text(encoding="utf-8"))
+    root_prefix = str(ROOT) + "\\"
+    root_posix = ROOT.as_posix() + "/"
+    for section in ("elements", "relationships"):
+        for item in graph.get(section, []):
+            fp = item.get("file_path")
+            if isinstance(fp, str):
+                if fp.startswith(root_prefix):
+                    item["file_path"] = fp[len(root_prefix):].replace("\\", "/")
+                elif fp.startswith(root_posix):
+                    item["file_path"] = fp[len(root_posix):]
+    INDEX.write_text(json.dumps(graph), encoding="utf-8")
+    return graph
 
 
 def local_name(qualified):
@@ -107,6 +120,14 @@ input:focus{outline:none;border-color:var(--input-focus);box-shadow:0 0 0 2px va
 .tab-btn{background:transparent;border:none;color:var(--text-secondary);padding:6px 14px;border-radius:var(--radius-sm);font-size:12.5px;font-weight:600;cursor:pointer;transition:all 0.2s ease}
 .tab-btn.active{background:var(--nav-tab-active-bg);color:var(--nav-tab-active-color);box-shadow:var(--shadow-sm)}
 .tab-btn:hover:not(.active){color:var(--text-primary)}
+
+/* A4 Side-by-Side Paper Screenshot Mode */
+[data-paper="a4"] h1{font-size:28px;padding:18px 24px 6px}
+[data-paper="a4"] .sub{font-size:17px;line-height:1.45}
+[data-paper="a4"] .stat-card{font-size:16px;padding:12px 18px}
+[data-paper="a4"] .stat-val{font-size:22px}
+[data-paper="a4"] input{font-size:16px;padding:10px 16px;width:450px}
+[data-paper="a4"] .tab-btn{font-size:15.5px;padding:8px 16px}
 """
 
 
@@ -275,6 +296,22 @@ th.c div{{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;p
 .e2e-table td{{height:auto;padding:8px 12px;border:1px solid var(--table-border);background:var(--table-bg);color:var(--text-primary);vertical-align:top;width:auto}}
 .e2e-desc{{color:var(--text-secondary);font-size:11px;margin-top:3px;line-height:1.35}}
 .e2e-row:hover td{{background:var(--table-row-hover)}}
+
+/* A4 Side-by-Side Paper Screenshot Mode */
+[data-theme="light"] .cap-badge{{filter:brightness(0.65) saturate(1.35)}}
+[data-paper="a4"] table{{font-size:16px}}
+[data-paper="a4"] td{{width:24px;height:22px}}
+[data-paper="a4"] th.r{{font-size:16px;padding:2px 10px;left:130px}}
+[data-paper="a4"] td.cap-cell{{width:120px;min-width:120px;max-width:120px}}
+[data-paper="a4"] .cap-badge{{font-size:14px;padding:3px 8px}}
+[data-paper="a4"] .cap-count{{font-size:15px}}
+[data-paper="a4"] .cap-lbl{{font-size:13px}}
+[data-paper="a4"] th.cap-head{{top:0;width:120px;font-size:15.5px;padding:10px 6px}}
+[data-paper="a4"] th.uc-head{{top:0;left:130px;font-size:15.5px;padding:10px 10px}}
+[data-paper="a4"] th.c{{top:0;height:155px;font-size:15px}}
+[data-paper="a4"] .e2e-table{{font-size:17px}}
+[data-paper="a4"] .e2e-table th{{top:0}}
+[data-paper="a4"] .e2e-desc{{font-size:15px;line-height:1.4}}
 </style></head><body>
 {navbar_html}
 <h1>RACER: Architecture Purpose Traceability Matrix</h1>
@@ -414,6 +451,17 @@ font-size:13px;display:none;border:1px solid var(--border-active);box-shadow:var
 .col-labels{{position:sticky;top:45px;background:var(--bg-surface);backdrop-filter:blur(6px);height:38px;border-bottom:1px solid var(--border-subtle);font-size:12px;font-weight:700;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.8px;z-index:20}}
 .col-header{{position:absolute;top:9px;display:flex;align-items:center;gap:6px}}
 .col-pill{{padding:2px 8px;border-radius:12px;font-size:11px;background:var(--accent-cyan-subtle);color:var(--accent-cyan)}}
+
+/* A4 Side-by-Side Paper Screenshot Mode */
+[data-paper="a4"] .col-labels{{top:0;height:48px;font-size:17px}}
+[data-paper="a4"] .col-header{{top:11px;gap:8px}}
+[data-paper="a4"] .col-pill{{font-size:15px;padding:2px 10px}}
+[data-paper="a4"] #info{{width:440px;font-size:16px;padding:18px 20px}}
+[data-paper="a4"] #info .tag{{font-size:14px}}
+[data-paper="a4"] #info .title{{font-size:21px}}
+[data-paper="a4"] #info .doc{{font-size:15px}}
+[data-paper="a4"] #info .links-header{{font-size:14px}}
+[data-paper="a4"] #info .link-chip{{font-size:14px;padding:4px 9px}}
 </style></head><body>
 {navbar_html}
 <h1>RACER: Architecture Purpose Dendrogram Graph</h1>
@@ -436,50 +484,63 @@ font-size:13px;display:none;border:1px solid var(--border-active);box-shadow:var
 <canvas id="c"></canvas>
 
 <script>
-const D = {json.dumps(data)};
+const D = {json.dumps(data).replace("</", "<\\/")};
+const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}}[m]));
 const c = document.getElementById('c'), x = c.getContext('2d'), info = document.getElementById('info');
 const maxLen = Math.max(D.caps.length, D.ucs.length, D.objs.length);
-const H = maxLen * 12 + 80;
-c.width = Math.max(window.innerWidth, 1300);
-c.height = H;
-
-const X_CAP = 260;
-const X_UC = Math.round(c.width * 0.5);
-const X_OBJ = c.width - 260;
-
-// Accurately align sticky column headers with column coordinates
-const hCap = document.getElementById('hdr-cap');
-hCap.style.left = X_CAP + 'px';
-hCap.style.transform = 'translateX(-100%)';
-hCap.style.paddingRight = '14px';
-
-const hUc = document.getElementById('hdr-uc');
-hUc.style.left = X_UC + 'px';
-hUc.style.paddingLeft = '8px';
-
-const hObj = document.getElementById('hdr-obj');
-hObj.style.left = X_OBJ + 'px';
-hObj.style.paddingLeft = '10px';
-
 const nodeMap = {{}};
-D.caps.forEach((n, i) => {{
-  n.x = X_CAP;
-  n.y = 40 + i * (H - 80) / D.caps.length;
-  n.type = 'Capability';
-  nodeMap[n.id] = n;
-}});
-D.ucs.forEach((n, i) => {{
-  n.x = X_UC;
-  n.y = 40 + i * (H - 80) / D.ucs.length;
-  n.type = 'Use Case';
-  nodeMap[n.id] = n;
-}});
-D.objs.forEach((n, i) => {{
-  n.x = X_OBJ;
-  n.y = 40 + i * (H - 80) / D.objs.length;
-  n.type = 'Objective';
-  nodeMap[n.id] = n;
-}});
+
+function isPaperMode() {{
+  return document.documentElement.getAttribute('data-paper') === 'a4';
+}}
+
+function applyLayout() {{
+  const paper = isPaperMode();
+  const rowStep = paper ? 23 : 12;
+  const padY = paper ? 100 : 80;
+  const H = maxLen * rowStep + padY;
+  c.width = Math.max(window.innerWidth, paper ? 1150 : 1300);
+  c.height = H;
+
+  const X_CAP = paper ? 240 : 260;
+  const X_UC = Math.round(c.width * (paper ? 0.48 : 0.5));
+  const X_OBJ = c.width - (paper ? 240 : 260);
+
+  const hCap = document.getElementById('hdr-cap');
+  hCap.style.left = X_CAP + 'px';
+  hCap.style.transform = 'translateX(-100%)';
+  hCap.style.paddingRight = '14px';
+
+  const hUc = document.getElementById('hdr-uc');
+  hUc.style.left = X_UC + 'px';
+  hUc.style.paddingLeft = '8px';
+
+  const hObj = document.getElementById('hdr-obj');
+  hObj.style.left = X_OBJ + 'px';
+  hObj.style.paddingLeft = '10px';
+
+  const topOffset = padY / 2;
+  D.caps.forEach((n, i) => {{
+    n.x = X_CAP;
+    n.y = topOffset + i * (H - padY) / D.caps.length;
+    n.type = 'Capability';
+    nodeMap[n.id] = n;
+  }});
+  D.ucs.forEach((n, i) => {{
+    n.x = X_UC;
+    n.y = topOffset + i * (H - padY) / D.ucs.length;
+    n.type = 'Use Case';
+    nodeMap[n.id] = n;
+  }});
+  D.objs.forEach((n, i) => {{
+    n.x = X_OBJ;
+    n.y = topOffset + i * (H - padY) / D.objs.length;
+    n.type = 'Objective';
+    nodeMap[n.id] = n;
+  }});
+}}
+
+applyLayout();
 
 // Build graph maps for fast traversal
 const outEdges = {{}}, inEdges = {{}};
@@ -541,7 +602,8 @@ function getConnected(id) {{
 
 function draw() {{
   x.clearRect(0, 0, c.width, c.height);
-  x.font = '10px Inter, Segoe UI, sans-serif';
+  const paper = isPaperMode();
+  x.font = (paper ? '18px' : '10px') + ' Inter, Segoe UI, sans-serif';
 
   const isLight = document.documentElement.getAttribute('data-theme') === 'light';
 
@@ -559,13 +621,13 @@ function draw() {{
 
     if (hot && !isHotEdge) {{
       x.strokeStyle = isLight ? 'rgba(100, 116, 139, 0.04)' : 'rgba(100, 120, 180, 0.035)';
-      x.lineWidth = 0.5;
+      x.lineWidth = paper ? 0.8 : 0.5;
     }} else if (isHotEdge) {{
       x.strokeStyle = A.color;
-      x.lineWidth = 2.4;
+      x.lineWidth = paper ? 3.2 : 2.4;
     }} else {{
       x.strokeStyle = isLight ? 'rgba(71, 85, 105, 0.20)' : 'rgba(110, 130, 200, 0.14)';
-      x.lineWidth = 0.6;
+      x.lineWidth = paper ? 1.1 : 0.6;
     }}
 
     x.beginPath();
@@ -586,7 +648,9 @@ function draw() {{
     x.fillStyle = n.color;
 
     // Node Dot
-    const radius = (isHot || isMatch) ? 5.5 : (isConn ? 4.5 : 3.2);
+    const radius = paper
+      ? ((isHot || isMatch) ? 7.5 : (isConn ? 6 : 4.5))
+      : ((isHot || isMatch) ? 5.5 : (isConn ? 4.5 : 3.2));
     x.beginPath();
     x.arc(n.x, n.y, radius, 0, Math.PI * 2);
     x.fill();
@@ -597,17 +661,22 @@ function draw() {{
     }} else {{
       x.fillStyle = (isHot || isMatch) ? '#ffffff' : (isConn ? '#ffffff' : '#b2beea');
     }}
-    x.font = (isHot || isMatch || isConn) ? 'bold 10.5px Inter, Segoe UI' : '9.5px Inter, Segoe UI';
+    if (paper) {{
+      x.font = (isHot || isMatch || isConn) ? 'bold 20px Inter, Segoe UI' : '18px Inter, Segoe UI';
+    }} else {{
+      x.font = (isHot || isMatch || isConn) ? 'bold 10.5px Inter, Segoe UI' : '9.5px Inter, Segoe UI';
+    }}
 
+    const yOff = paper ? 6 : 3.5;
     if (n.type === 'Capability') {{
       x.textAlign = 'right';
-      x.fillText(n.id, n.x - 10, n.y + 3.5);
+      x.fillText(n.id, n.x - (paper ? 12 : 10), n.y + yOff);
     }} else if (n.type === 'Use Case') {{
       x.textAlign = 'left';
-      x.fillText(n.id, n.x + 8, n.y + 3.5);
+      x.fillText(n.id, n.x + (paper ? 10 : 8), n.y + yOff);
     }} else {{
       x.textAlign = 'left';
-      x.fillText(n.id, n.x + 10, n.y + 3.5);
+      x.fillText(n.id, n.x + (paper ? 12 : 10), n.y + yOff);
     }}
 
     x.globalAlpha = 1;
@@ -615,6 +684,11 @@ function draw() {{
 }}
 
 window.onThemeChanged = function() {{
+  draw();
+}};
+
+window.onPaperModeChanged = function() {{
+  applyLayout();
   draw();
 }};
 
@@ -650,30 +724,30 @@ c.onmousemove = e => {{
       if (node.type === 'Capability') {{
         sectionsHtml = `
           <div class="links-header">Direct Use Cases (${{conn.ucs.length}})</div>
-          <div class="links-list">${{conn.ucs.map(u => '<span class="link-chip">' + u + '</span>').join('') || '<i>None</i>'}}</div>
+          <div class="links-list">${{conn.ucs.map(u => '<span class="link-chip">' + esc(u) + '</span>').join('') || '<i>None</i>'}}</div>
           <div class="links-header">Downstream Objectives (${{conn.objs.length}})</div>
-          <div class="links-list">${{conn.objs.map(o => '<span class="link-chip">' + o + '</span>').join('') || '<i>None</i>'}}</div>
+          <div class="links-list">${{conn.objs.map(o => '<span class="link-chip">' + esc(o) + '</span>').join('') || '<i>None</i>'}}</div>
         `;
       }} else if (node.type === 'Use Case') {{
         sectionsHtml = `
           <div class="links-header">Allocated Capabilities (${{conn.caps.length}})</div>
-          <div class="links-list">${{conn.caps.map(c => '<span class="link-chip">' + c + '</span>').join('') || '<i>None</i>'}}</div>
+          <div class="links-list">${{conn.caps.map(c => '<span class="link-chip">' + esc(c) + '</span>').join('') || '<i>None</i>'}}</div>
           <div class="links-header">Target Objectives (${{conn.objs.length}})</div>
-          <div class="links-list">${{conn.objs.map(o => '<span class="link-chip">' + o + '</span>').join('') || '<i>None</i>'}}</div>
+          <div class="links-list">${{conn.objs.map(o => '<span class="link-chip">' + esc(o) + '</span>').join('') || '<i>None</i>'}}</div>
         `;
       }} else {{
         sectionsHtml = `
           <div class="links-header">Connected Use Cases (${{conn.ucs.length}})</div>
-          <div class="links-list">${{conn.ucs.map(u => '<span class="link-chip">' + u + '</span>').join('') || '<i>None</i>'}}</div>
+          <div class="links-list">${{conn.ucs.map(u => '<span class="link-chip">' + esc(u) + '</span>').join('') || '<i>None</i>'}}</div>
           <div class="links-header">Upstream Capabilities (${{conn.caps.length}})</div>
-          <div class="links-list">${{conn.caps.map(c => '<span class="link-chip">' + c + '</span>').join('') || '<i>None</i>'}}</div>
+          <div class="links-list">${{conn.caps.map(c => '<span class="link-chip">' + esc(c) + '</span>').join('') || '<i>None</i>'}}</div>
         `;
       }}
 
       info.innerHTML = `
-        <div class="tag" style="background:${{node.color}}22;color:${{node.color}};border:1px solid ${{node.color}}55">${{node.type}}</div>
-        <div class="title">${{node.id}}</div>
-        <div class="doc">${{node.doc || '<i>No description available</i>'}}</div>
+        <div class="tag" style="background:${{esc(node.color)}}22;color:${{esc(node.color)}};border:1px solid ${{esc(node.color)}}55">${{esc(node.type)}}</div>
+        <div class="title">${{esc(node.id)}}</div>
+        <div class="doc">${{node.doc ? esc(node.doc) : '<i>No description available</i>'}}</div>
         ${{sectionsHtml}}
       `;
     }} else {{
@@ -688,7 +762,7 @@ document.getElementById('q').oninput = e => {{
 }};
 
 window.onresize = () => {{
-  c.width = Math.max(window.innerWidth, 1300);
+  applyLayout();
   draw();
 }};
 

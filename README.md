@@ -214,3 +214,15 @@ python UTILITY/visualize_dependencies.py
 
 * **[Dependency Graph](UTILITY/output/viz/dependency_graph.html)**: 3-column interactive tripartite graph (**Capabilities** | **Use Cases** | **Objectives**) with full transitive hover highlighting and real-time filtering.
 * **[Traceability Matrix](UTILITY/output/viz/traceability_matrix.html)**: Heatmap matrix featuring the Capabilities column, Capabilities × Use Cases allocation matrix, and end-to-end trace explorer.
+
+---
+
+## 5. License & Third-Party Attributions
+
+Unless otherwise noted, original SysML v2 models, scripts, and documentation in this repository are licensed under the **Apache License, Version 2.0** (see [LICENSE](LICENSE)).
+
+Third-party foundation models and reference data retain their original licenses and copyright notices:
+* **CoSMA Ontology (`Auxiliary_Models/CoSMA*.sysml`)**: Copyright (c) 2026 AIRBUS and its affiliates, licensed under the **Mozilla Public License, v. 2.0 (MPL-2.0)**.
+* **PLEML (`Auxiliary_Models/PLEML.sysml`)**: Copyright (c) 2026 Tim Weilkiens, Marco Forlingieri, Vince Molnar, licensed under the **MIT License**.
+* **NASA Moon to Mars Reference Table (`References/NASA_MoonMars_ObjectivesUseCaseFunctions_Table.csv`)**: Derived from public-domain NASA Moon to Mars Architecture documentation.
+

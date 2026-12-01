@@ -11,6 +11,12 @@
       } else {
         document.documentElement.setAttribute('data-theme', 'dark');
       }
+      const savedPaper = localStorage.getItem('smfa-paper-mode');
+      if (savedPaper !== 'screen') {
+        document.documentElement.setAttribute('data-paper', 'a4');
+      } else {
+        document.documentElement.setAttribute('data-paper', 'screen');
+      }
     })();
   </script>
 
@@ -332,6 +338,32 @@ body {
   color: var(--text-inverse);
 }
 
+/* A4 Side-by-Side Paper Screenshot Mode */
+[data-paper="a4"] .smfa-suite-nav {
+  position: static;
+  padding: 10px 20px;
+}
+[data-paper="a4"] .smfa-brand-title {
+  font-size: 16px;
+}
+[data-paper="a4"] .smfa-brand-title span {
+  font-size: 12.5px;
+}
+[data-paper="a4"] .smfa-group-label {
+  font-size: 11.5px;
+}
+[data-paper="a4"] .smfa-tab-link {
+  font-size: 13.5px;
+  padding: 6px 14px;
+}
+[data-paper="a4"] .smfa-theme-btn {
+  font-size: 13.5px;
+  padding: 7px 13px;
+}
+[data-paper="a4"] .smfa-badge-link {
+  font-size: 12.5px;
+}
+
 
 h1{font-weight:700;margin:0;padding:18px 24px 4px;font-size:22px;letter-spacing:-0.3px;color:var(--text-primary)}
 .sub{padding:0 24px 14px;color:var(--text-secondary);font-size:13.5px;line-height:1.5}
@@ -346,6 +378,14 @@ input:focus{outline:none;border-color:var(--input-focus);box-shadow:0 0 0 2px va
 .tab-btn{background:transparent;border:none;color:var(--text-secondary);padding:6px 14px;border-radius:var(--radius-sm);font-size:12.5px;font-weight:600;cursor:pointer;transition:all 0.2s ease}
 .tab-btn.active{background:var(--nav-tab-active-bg);color:var(--nav-tab-active-color);box-shadow:var(--shadow-sm)}
 .tab-btn:hover:not(.active){color:var(--text-primary)}
+
+/* A4 Side-by-Side Paper Screenshot Mode */
+[data-paper="a4"] h1{font-size:28px;padding:18px 24px 6px}
+[data-paper="a4"] .sub{font-size:17px;line-height:1.45}
+[data-paper="a4"] .stat-card{font-size:16px;padding:12px 18px}
+[data-paper="a4"] .stat-val{font-size:22px}
+[data-paper="a4"] input{font-size:16px;padding:10px 16px;width:450px}
+[data-paper="a4"] .tab-btn{font-size:15.5px;padding:8px 16px}
 
 table{border-collapse:separate;border-spacing:0;margin:0 24px 24px;font-size:11px}
 td{width:16px;height:14px;border:1px solid var(--matrix-cell-border);background:var(--matrix-cell-empty)}
@@ -372,6 +412,22 @@ th.c div{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;pa
 .e2e-table td{height:auto;padding:8px 12px;border:1px solid var(--table-border);background:var(--table-bg);color:var(--text-primary);vertical-align:top;width:auto}
 .e2e-desc{color:var(--text-secondary);font-size:11px;margin-top:3px;line-height:1.35}
 .e2e-row:hover td{background:var(--table-row-hover)}
+
+/* A4 Side-by-Side Paper Screenshot Mode */
+[data-theme="light"] .cap-badge{filter:brightness(0.65) saturate(1.35)}
+[data-paper="a4"] table{font-size:16px}
+[data-paper="a4"] td{width:24px;height:22px}
+[data-paper="a4"] th.r{font-size:16px;padding:2px 10px;left:130px}
+[data-paper="a4"] td.cap-cell{width:120px;min-width:120px;max-width:120px}
+[data-paper="a4"] .cap-badge{font-size:14px;padding:3px 8px}
+[data-paper="a4"] .cap-count{font-size:15px}
+[data-paper="a4"] .cap-lbl{font-size:13px}
+[data-paper="a4"] th.cap-head{top:0;width:120px;font-size:15.5px;padding:10px 6px}
+[data-paper="a4"] th.uc-head{top:0;left:130px;font-size:15.5px;padding:10px 10px}
+[data-paper="a4"] th.c{top:0;height:155px;font-size:15px}
+[data-paper="a4"] .e2e-table{font-size:17px}
+[data-paper="a4"] .e2e-table th{top:0}
+[data-paper="a4"] .e2e-desc{font-size:15px;line-height:1.4}
 </style></head><body>
 
 <nav class="smfa-suite-nav" aria-label="RACER Suite Navigation">
@@ -414,6 +470,9 @@ th.c div{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;pa
   </div>
 
   <div class="smfa-nav-actions">
+    <button id="smfaPaperBtn" class="smfa-theme-btn" onclick="togglePaperMode()" title="Toggle A4 Paper Screenshot Font Size">
+      <span>📄 A4 Paper: ON</span>
+    </button>
     <button id="smfaThemeBtn" class="smfa-theme-btn" onclick="toggleTheme()" title="Toggle Dark/Light Mode">
       <span>☀️ Light Mode</span>
     </button>
@@ -551,9 +610,37 @@ document.getElementById('matrixSearch').oninput = function(e){
     }
   }
 
+  function togglePaperMode() {
+    const root = document.documentElement;
+    const current = root.getAttribute('data-paper') || 'a4';
+    const next = current === 'a4' ? 'screen' : 'a4';
+    root.setAttribute('data-paper', next);
+    localStorage.setItem('smfa-paper-mode', next);
+    updatePaperButtonText(next);
+    if (typeof window.onPaperModeChanged === 'function') {
+      window.onPaperModeChanged(next);
+    }
+  }
+
+  function updatePaperButtonText(mode) {
+    const btn = document.getElementById('smfaPaperBtn');
+    if (!btn) return;
+    if (mode === 'a4') {
+      btn.innerHTML = '<span>📄 A4 Paper: ON</span>';
+      btn.setAttribute('title', 'A4 Side-by-Side Paper Screenshot Font Size (Click for Screen Size)');
+      btn.style.borderColor = 'var(--accent-cyan)';
+    } else {
+      btn.innerHTML = '<span>🖥️ Screen Size</span>';
+      btn.setAttribute('title', 'Standard Screen Font Size (Click for A4 Paper Screenshot Size)');
+      btn.style.borderColor = 'var(--border-subtle)';
+    }
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     const current = document.documentElement.getAttribute('data-theme') || 'dark';
     updateThemeButtonText(current);
+    const paper = document.documentElement.getAttribute('data-paper') || 'a4';
+    updatePaperButtonText(paper);
   });
 </script>
 

@@ -871,7 +871,7 @@ class NotebookGenerator:
         cells.append(self._make_markdown_cell(
             f"# {status_emoji} {model_name} SysML v2 Model Validation\n\n"
             f"**Generated**: {report.timestamp}  \n"
-            f"**Repository**: `{report.repo_path}`  \n"
+            f"**Repository**: `{os.path.basename(report.repo_path) or '.'}`  \n"
             f"**Result**: {pass_count}/{total} files passed, "
             f"{fail_count} failed  \n"
             f"**Total Time**: {report.total_time_s:.1f}s\n\n"
@@ -1265,10 +1265,28 @@ def run_validation(
     logger.info("STEP 4: Generating outputs")
     logger.info("=" * 60)
 
-    # JSON report
+    # JSON report (normalize paths to repo-relative to avoid leaking local paths)
+    def _to_rel_path(p: Optional[str]) -> Optional[str]:
+        if not p:
+            return p
+        try:
+            return os.path.relpath(p, report.repo_path).replace("\\", "/")
+        except ValueError:
+            return p
+
+    report_dict = asdict(report)
+    report_dict["repo_path"] = "."
+    for fr in report_dict.get("file_results", []):
+        if fr.get("file_path"):
+            fr["file_path"] = _to_rel_path(fr["file_path"])
+    for vr in report_dict.get("viz_results", []):
+        for key in ("svg_path", "html_path", "pdf_path", "png_path"):
+            if vr.get(key):
+                vr[key] = _to_rel_path(vr[key])
+
     json_path = os.path.join(output_dir, "validation_report.json")
     with open(json_path, "w", encoding="utf-8") as f:
-        json.dump(asdict(report), f, indent=2, default=str)
+        json.dump(report_dict, f, indent=2, default=str)
     logger.info("JSON report saved to %s", json_path)
 
     # Notebook

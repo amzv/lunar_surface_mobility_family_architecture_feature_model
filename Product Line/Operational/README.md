@@ -46,9 +46,9 @@ The operational models sit at **Level 2** of the repository architecture, servin
 ### Module Organization
 The operational layer is partitioned into two complementary SysML v2 packages:
 
-1. **[OperationsDefinitions.sysml](file:///c:/Users/amzv3/Documents/Github/surface_mobility_family_architecture/Product%20Line/Operational/OperationsDefinitions.sysml)** (`package OperationsDefinitions`):
+1. **[OperationsDefinitions.sysml](OperationsDefinitions.sysml)** (`package OperationsDefinitions`):
    Defines reusable, domain-level entities, enumerations, physical payload/implement items, and **6 parameterized base operational scenario use case definitions** containing sequential action flows, decision logic, and control loops.
-2. **[SubArchitectureOps.sysml](file:///c:/Users/amzv3/Documents/Github/surface_mobility_family_architecture/Product%20Line/Operational/SubArchitectureOps.sysml)** (`package SubArchitectureOps`):
+2. **[SubArchitectureOps.sysml](SubArchitectureOps.sysml)** (`package SubArchitectureOps`):
    Defines the product line variation point `variation use case mobilitySubArchectureOperation` and its **11 concrete variant operational scenario usages**. Each usage binds operational parameters, redefines action steps for specific surface locales, and formally allocates satisfied NASA exploration goals, required capabilities, and referred sub-architecture use cases.
 
 ---

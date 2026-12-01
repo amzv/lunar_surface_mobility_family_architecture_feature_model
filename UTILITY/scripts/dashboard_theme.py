@@ -20,6 +20,12 @@ THEME_HEAD_SNIPPET = """
       } else {
         document.documentElement.setAttribute('data-theme', 'dark');
       }
+      const savedPaper = localStorage.getItem('smfa-paper-mode');
+      if (savedPaper !== 'screen') {
+        document.documentElement.setAttribute('data-paper', 'a4');
+      } else {
+        document.documentElement.setAttribute('data-paper', 'screen');
+      }
     })();
   </script>
 """
@@ -340,6 +346,32 @@ body {
   background: var(--accent-cyan);
   color: var(--text-inverse);
 }
+
+/* A4 Side-by-Side Paper Screenshot Mode */
+[data-paper="a4"] .smfa-suite-nav {
+  position: static;
+  padding: 10px 20px;
+}
+[data-paper="a4"] .smfa-brand-title {
+  font-size: 16px;
+}
+[data-paper="a4"] .smfa-brand-title span {
+  font-size: 12.5px;
+}
+[data-paper="a4"] .smfa-group-label {
+  font-size: 11.5px;
+}
+[data-paper="a4"] .smfa-tab-link {
+  font-size: 13.5px;
+  padding: 6px 14px;
+}
+[data-paper="a4"] .smfa-theme-btn {
+  font-size: 13.5px;
+  padding: 7px 13px;
+}
+[data-paper="a4"] .smfa-badge-link {
+  font-size: 12.5px;
+}
 """
 
 THEME_TOGGLE_JS = """
@@ -368,9 +400,37 @@ THEME_TOGGLE_JS = """
     }
   }
 
+  function togglePaperMode() {
+    const root = document.documentElement;
+    const current = root.getAttribute('data-paper') || 'a4';
+    const next = current === 'a4' ? 'screen' : 'a4';
+    root.setAttribute('data-paper', next);
+    localStorage.setItem('smfa-paper-mode', next);
+    updatePaperButtonText(next);
+    if (typeof window.onPaperModeChanged === 'function') {
+      window.onPaperModeChanged(next);
+    }
+  }
+
+  function updatePaperButtonText(mode) {
+    const btn = document.getElementById('smfaPaperBtn');
+    if (!btn) return;
+    if (mode === 'a4') {
+      btn.innerHTML = '<span>📄 A4 Paper: ON</span>';
+      btn.setAttribute('title', 'A4 Side-by-Side Paper Screenshot Font Size (Click for Screen Size)');
+      btn.style.borderColor = 'var(--accent-cyan)';
+    } else {
+      btn.innerHTML = '<span>🖥️ Screen Size</span>';
+      btn.setAttribute('title', 'Standard Screen Font Size (Click for A4 Paper Screenshot Size)');
+      btn.style.borderColor = 'var(--border-subtle)';
+    }
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     const current = document.documentElement.getAttribute('data-theme') || 'dark';
     updateThemeButtonText(current);
+    const paper = document.documentElement.getAttribute('data-paper') || 'a4';
+    updatePaperButtonText(paper);
   });
 </script>
 """
@@ -436,6 +496,9 @@ def render_suite_navbar(active_page: str, relative_to_root: str = ".") -> str:
   </div>
 
   <div class="smfa-nav-actions">
+    <button id="smfaPaperBtn" class="smfa-theme-btn" onclick="togglePaperMode()" title="Toggle A4 Paper Screenshot Font Size">
+      <span>📄 A4 Paper: ON</span>
+    </button>
     <button id="smfaThemeBtn" class="smfa-theme-btn" onclick="toggleTheme()" title="Toggle Dark/Light Mode">
       <span>☀️ Light Mode</span>
     </button>

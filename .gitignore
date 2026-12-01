@@ -1,7 +1,33 @@
+# Agent / Local Tooling Config
 .agents/AGENTS.md
-.agents/rules
-.nomograph
-.svg
+.agents/rules/
+.nomograph/
 
-__pycache__
-UTILITY/scripts/output
+# Secrets & Environment Files
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+*.secret
+credentials.json
+
+# Python Bytecode & Environments
+**/__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Local Generated Outputs
+UTILITY/scripts/output/
+
+# OS & Editor Files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
